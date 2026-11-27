@@ -1381,3 +1381,71 @@ what the next session must know)*
   touch screen is upright (deck-stage.js, never printed). Hub on phones: the identity switch wraps under the
   module name, compact cards without "open →", masthead left-aligned, and it opens on the current term
   (Michaelmas September to December, Hilary January to April).
+
+### 2026-11-27 — LI7862 week 12 lecture (Grammaticalism)
+- weeks-pragmatics/week-12/deck.html built in a chat session, from the week 10 deck's head, style block and sidebar
+  script: 67 slides (62 without the five dividers). Five strands: Empirical (embedded implicatures), Historical,
+  Formal (exh), Comparison and Pragmatics in general; no Applied strand this week. The last two are extra strands
+  with their own colours (classes lens-cmp and lens-gen, set in the deck's week 12 style block). See the last
+  bullets for what was later cut (the Review strand, the slides carried over from week 11, and others).
+- Thomas's additions after the first build: two opening slides on grammaticalism in general (Grammaticalism;
+  Encoded and inferred meaning), a recap of the scalar implicatures met earlier (the week 3 examples), Hurford's
+  constraint and "He ate some or all of the cookies", and a closing Review strand with one slide per earlier topic
+  (data, findings, theories), titled by topic with no week numbers.
+- Then, at his request, the motivation for exh from focus opens the Formal strand: MARY won the race / Mary WON
+  the race / Mary won the RACE (question slide), Focus and alternatives (Rooth; a figure of each sentence's
+  alternatives), Focus and only (a sports-day results card; truth values change with the stress; FINISHED as a
+  scale), Exhaustive answers (Groenendijk & Stokhof; Gotzner 2019; Chevallier et al. 2008; exh as a silent only).
+  Concept 3 and skill 2 were reworded to name focus.
+- Then alternatives and exh made explicit, after Only: Generating alternatives (focus, scales, deletion; Katzir 2007,
+  Fox & Katzir 2011), The symmetry problem (Kroch 1972; worlds figure), Exhaustification step by step (1 generate,
+  2 set aside what the sentence entails, 3 deny the rest, 4 add the denials), Innocent exclusion (Sauerland's
+  alternatives for or; Fox 2007; worlds figure). The exh formula now denies every alternative the sentence does not
+  entail, so it also covers focus alternatives. Concepts 2 and 3 and skill 2 reworded again.
+- Style pass at his request (his voice, no LLM phrasing, clear presentation): labelling leads replaced by terms,
+  sources or example numbers ("Scope", "Subtraction", "Division of labour", "Disagreement", "A silent only",
+  "Describe/Explain/Predict/Apply"); pay-off and punchline sentences cut or rewritten as claims; stock phrases out
+  ("does the work", "extra machinery", "do not decide the matter"); "negates" unified to "denies"; question slide
+  "Students and papers" retitled "Every and some" and "The watch in each framework" retitled "Hyperbole in each
+  framework"; a wrong claim fixed on Focus and only (18a and 18b do not have the same word order); example numbers
+  in rows coloured automatically by the generator's row().
+- Then twelve slides added to Pragmatics in general, at his request for more general and philosophical material
+  on the place of pragmatics in linguistics and on grammar, cognition, reasoning, probability and context, with
+  recursive mind reading: Pragmatics in linguistics (competence and performance, the wastebasket), Code and
+  inference, Language and communication, Inference and language change (since; weil, puisque), Grammar, context,
+  reasoning and probability, Grammar and cognition (modularity), Context, Mind reading (Grice's garage, example 27),
+  Recursive mind reading (orders of intentionality), Depth of reasoning (the two-thirds guessing game: question and
+  answer slides) and Probability. Concept 5 and skill 5 are new, giving seven of each.
+- Their eleven figures have hand-drawn lines (matplotlib's xkcd style) and lettering in the deck's own fonts,
+  NewCM Sans for labels and NewCM italic for example sentences, read from shared/fonts/newcm:
+  images/xk-*.png, made by images/xkcd_figures.py (run it to redraw them). Classes img.xk (full width) and
+  .ph.fig.xkf (beside the rows) are in the deck's style block.
+- Then: (1) repeated on The symmetry problem; Danny Fox's photo (images/fox.jpg, supplied by Thomas) replaces his
+  name plate.
+- Then: examples repeated where a slide cites them from far back ((6)-(8) on Some or all, (2) on Innocent
+  exclusion, (27) on Recursive mind reading, the game on the Depth of reasoning answer slide); label leads replaced
+  by terms (Division of labour, Component view, Crucial experiment, Relevance Theory); the Pragmatics in general
+  divider line shortened; author-year references in table cells bold and coloured (gtab does it).
+- Then, at his request (2026-11-29): a new slide after Reasoning about a whole utterance, Derivations in other
+  frameworks (neo-Gricean, Relevance Theory and RSA derivations of (1) in three numbered columns, class fw3);
+  Hurford's constraint now shows (6a)-(6d) first and the constraint at the next build, with the Paris explanation
+  row cut; Russell (2006) cut from Belief reports; the menu figure cut from Conditionals and disjunction; the
+  Historical, Formal and Comparison divider lines removed; "Exhaustification by hand" retitled "Exhaustification";
+  The programmes side by side retitled "The four frameworks"; Grammar and cognition rewritten around Fodor
+  (modules, encapsulation, Swinney 1979, central systems), with the figure labelling where each framework puts
+  pragmatic inference; Mind reading is one figure carrying (26) in speech bubbles, drawn on Grice's analysis:
+  B's thought bubble holds the exchange as he intends it (B says the sentence, A thinks the garage is open), and
+  A's holds B saying it while picturing that exchange, one level deeper; one row beneath it (Grice 1957, with
+  theory of mind); the ??? entries on Pragmatic phenomena replace "disputed" and "in part".
+- Cut at the same time: the six Comparison slides carried over from the untaught end of week 11 (Grice's derivation
+  and RSA, The maxims in RSA, Defaults or context, Relevance and utility, Differences between Relevance Theory and
+  RSA, Hyperbole in each framework), which Thomas will teach from the week 11 deck; Depth of reasoning (question
+  and answer) and Probability, with their two figures; The goals of pragmatics; and the Review strand (divider and
+  ten slides). Examples renumbered to stay continuous, (1) to (26). images/degen-hu-2023.jpg removed with its slide.
+- exh is defined in a simplified form (it negates the stronger alternatives); innocent exclusion is named on Other
+  notations only. Free choice is shown as a phenomenon, with no derivation.
+- Readings: Schlenker (2008) added to readings.html, five sources. Hub: fig Chierchia · Fox · Spector, deck ready.
+  The catalogue's figures for week 12 stay empty: editing shared/prag-meta.js marks every LI7862 deck PDF as out of
+  date. The data analysis task (exercises.html) is still the scaffold.
+- Built by a generator kept outside the repo; the deck is edited directly from here on.
+
