@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Answers · LIU33008 · Week 12, Modals and Tense · Handout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../shared/handout-classic.css" />
+<link rel="stylesheet" href="../../shared/font-latex.css" />
+<style>
+
+  /* Sections run on without a page break; small units still avoid splitting. */
+  @media print { .sec + .sec { break-before:auto; page-break-before:auto; } }
+  .sec + .sec { margin-top:14pt; }
+  .sec h2 { break-after:avoid; page-break-after:avoid; }
+  .body > h2 + p { break-after:avoid; page-break-after:avoid; break-inside:avoid; page-break-inside:avoid; }
+  .body p { orphans:3; widows:3; }
+  .body > p:has(> .runin) { break-after:avoid; page-break-after:avoid; }
+  @media print { .proc, .defs { break-inside:auto; page-break-inside:auto; } .proc li, .defs .d { break-inside:avoid; page-break-inside:avoid; } .defs .sc, .proc-head { break-after:avoid; page-break-after:avoid; } }
+  .defs + .defs { margin-top:0; border-top:none; }
+  .exs .o { font-style:italic; }
+  .exs .fr { float:right; font-style:normal; margin-left:14pt; }
+  .exs .tag { font-style:normal; font-size:9.6pt; margin-left:6pt; }
+  .tfig { width:86%; height:auto; display:block; margin:6pt auto 4pt; } .treebox { break-inside:avoid; page-break-inside:avoid; }
+  .tfig line, .tfig polyline { stroke:#222; stroke-width:1.6; fill:none; }
+  .tfig .tn { font-family:inherit; font-style:italic; font-size:38px; text-anchor:middle; fill:#111; }
+  .tfig .tc { font-family:inherit; font-style:normal; font-size:38px; text-anchor:middle; fill:#111; }
+  .tfig .roof { stroke:#222; stroke-width:1.6; fill:none; }
+  .wpic { width:100%; height:auto; display:block; margin:6pt 0 8pt; }
+  .wpic .wr { fill:none; stroke:#111; stroke-width:2; }
+  .wpic .wr.dash { stroke-dasharray:9 7; }
+  .wpic .wl { font-style:italic; font-size:30px; fill:#111; }
+  .wpic .wd { fill:#111; }
+  .wpic .wn { font-style:italic; font-size:30px; text-anchor:middle; fill:#111; }
+  .wpic .wn .sb { font-style:normal; font-size:20px; }
+  .wpic .wa { font-style:italic; font-size:26px; text-anchor:middle; fill:#111; }
+  .wpic .wt { font-style:normal; font-size:26px; fill:#111; }
+  .wpic .wh { font-style:italic; font-size:26px; fill:#111; }
+  .wpic .cp { font-style:normal; font-size:26px; text-anchor:middle; fill:#111; }
+  .wpic .dot { fill:none; stroke:#111; stroke-width:2; stroke-dasharray:4 5; }
+  @media print {
+    .proc { break-inside:avoid !important; page-break-inside:avoid !important; }
+    table.rec.anst { break-after:avoid; page-break-after:avoid; }
+    ol.exs { break-inside:avoid; page-break-inside:avoid; }
+    table.rec { break-inside:avoid; page-break-inside:avoid; }
+    .tasks .task { break-after:avoid; page-break-after:avoid; }
+    .tasks .task, .tasks .lines, .tasks .draw { break-inside:avoid; page-break-inside:avoid; }
+    .body > p:has(+ table.rec), .body > p:has(+ ol.exs), .body > p:has(+ .tasks), .body > p:has(+ .wpic) { break-after:avoid; page-break-after:avoid; }
+    .body > ol.exs:has(+ .tasks) { break-after:avoid; page-break-after:avoid; }
+    .sec + .sec { break-before:auto !important; page-break-before:auto !important; margin-top:14pt; }
+    .tfig { width:66% !important; }
+    .tfig.wide { width:84% !important; }
+    .wpic { break-inside:avoid; page-break-inside:avoid; }
+    .figrow, .cboxes, .exbox { break-inside:avoid; page-break-inside:avoid; }
+  }
+  .wcols { display:grid; grid-template-columns:1fr 1fr; gap:0 18pt; align-items:start; }
+  .wcols .proc { margin-top:0; }
+  .wyntk .steps li { font-size:9.4pt; line-height:1.24; margin-bottom:1pt; }
+  .wyntk h2 { margin-bottom:4pt; }
+  .sec.wyntk { margin-top:8pt !important; }
+  .wyntk .proc { margin-bottom:0; } .wyntk .wcols { margin-bottom:0; }
+  @media print { html, body { height:auto !important; } .sheet { padding-bottom:0 !important; } }
+  p.keep { break-inside:avoid; page-break-inside:avoid; }
+  .tasks ol.exs { margin:3pt 0 2pt 22pt; }
+  .tasks .task + ol.exs + .lines { margin-top:4pt; }
+  .tasks p.keep { margin-left:22pt; }
+  .tfig.wide { width:84%; }
+  .tfig.mid { width:74%; }
+  .body > p + .defs { margin-top:4pt; }
+  /* worked example box */
+  .exbox { margin:8pt 0 10pt; }
+  .exbox .sc { margin-bottom:3pt; }
+  .exbox ol { margin:0; padding-left:16pt; }
+  .exbox ol li { margin:0 0 2pt; }
+  /* two figures side by side */
+  .figrow { display:grid; grid-template-columns:1fr 1fr; gap:0 14pt; margin:6pt 0 8pt 22pt; }
+  .figrow .cap { text-align:center; font-size:9.6pt; margin:0 0 2pt; }
+  /* nested clause boxes (week 5, exercise 1c) */
+  .cboxes { display:grid; grid-template-columns:1fr 1fr; gap:0 14pt; margin:6pt 0 10pt 22pt; }
+  .cboxes .cap { text-align:center; font-size:9.6pt; margin:0 0 3pt; }
+  .cbox { border:.8pt solid #111; border-radius:5pt; padding:4pt 7pt 7pt; font-style:italic; font-size:10pt; line-height:1.3; position:relative; }
+  .cbox .cbox { margin-top:4pt; }
+  .cbox .mark { position:absolute; right:6pt; top:3pt; font-style:normal; font-family:var(--sans, sans-serif); font-size:8.2pt; color:#1f4e79; }
+  /* fill-in reference tables */
+  table.rec.fill td, table.rec.fill th { border-right:.5pt solid #000; text-align:center; }
+  table.rec.fill td:first-child, table.rec.fill th:first-child { text-align:left; }
+  table.rec.fill td:last-child, table.rec.fill th:last-child { border-right:none; }
+  table.rec.fill td { height:17pt; border-bottom:.5pt solid #000; }
+  table.rec.fill td.av { color:#1f4e79; font-family:var(--sans, sans-serif); font-size:9pt; white-space:nowrap; }
+  table.rec.fill td.av i { font-style:italic; }
+  table.rec.twin { width:100%; border-collapse:separate; border-spacing:0; }
+  .tabrow { display:grid; grid-template-columns:1fr 1fr; gap:0 18pt; align-items:start; }
+  table.rec.sup td:not(:first-child), table.rec.sup th:not(:first-child) { text-align:center; width:11%; }
+  table.rec.sup td { height:17pt; border-bottom:.5pt solid #000; }
+  table.rec.sup td.av { color:#1f4e79; font-size:11pt; }
+
+  table.rec.fill.nodes td { height:36pt; text-align:left; vertical-align:top; }
+  table.rec.fill.nodes { margin-left:18pt; width:calc(100% - 18pt); }
+</style>
+<style>
+
+  .ans { font-family: var(--sans, sans-serif); font-size: 9pt; line-height: 1.45; color: #1f4e79; margin: 2pt 0 8pt 18pt; }
+  .ans i, .ans em { font-style: italic; }
+  table.rec.anst { margin-left: 18pt; width: calc(100% - 18pt); }
+  table.rec.anst td { color: #1f4e79; font-family: var(--sans, sans-serif); font-size: 8.5pt; }
+  table.rec.anst td:first-child { white-space: nowrap; }
+  table.rec.anst td.q { color:#000; font-family:var(--serif); font-size:10.6pt; }
+  .tfig .at { font-family: var(--sans, sans-serif); font-style: normal; font-size: 33px; fill: #1f4e79; }
+  .tfig .ab { font-family: var(--sans, sans-serif); font-style: normal; font-size: 27px; fill: #1f4e79; text-anchor:middle; }
+  .wpic .ab { font-family: var(--sans, sans-serif); font-style: normal; fill: #1f4e79; text-anchor:middle; }
+  .wpic .ao { fill:none; stroke:#1f4e79; stroke-width:2.6; }
+  .wpic .ao.dash { stroke-dasharray:10 8; }
+  .wpic .al { font-family: var(--sans, sans-serif); font-style: normal; font-size: 27px; fill: #1f4e79; }
+  .wpic .al.c { text-anchor:middle; }
+  .blank { display:inline-block; width:22pt; border-bottom:.8pt solid #000; vertical-align:baseline; }
+  .bonus { display:inline-block; font-size:7.6pt; font-weight:600; letter-spacing:.14em; text-transform:uppercase; border:.8pt solid #000; padding:1pt 5pt 0; margin-left:8pt; vertical-align:middle; }
+  ol.exs .s u { text-decoration:underline; text-underline-offset:2pt; }
+</style>
+</head>
+<style>
+  /* weeks 10 and 12 */
+  .tline { width:100%; height:auto; display:block; margin:4pt 0 6pt; }
+  .tline .ax { stroke:#111; stroke-width:1.6; }
+  .tline .tk { stroke:#111; stroke-width:2.2; }
+  .tline .bx { fill:none; stroke:#111; stroke-width:2.2; }
+  .tline .ev { fill:#111; }
+  .tline .evo { fill:#fff; stroke:#111; stroke-width:2.2; }
+  .tline .x { stroke:#111; stroke-width:2.6; }
+  .tline text { font-size:29px; fill:#111; }
+  .tline .it { font-style:italic; }
+  .ptree .nl { font-size:31px; font-weight:600; text-anchor:middle; }
+  .ptree .nw { font-size:29px; font-style:italic; text-anchor:middle; }
+  .ptree .nd { font-size:29px; text-anchor:middle; }
+  .ptree .br { stroke:#111; stroke-width:1.6; }
+  .tline .sm { font-size:25px; }
+  .tline .abx { fill:none; stroke:#1f4e79; stroke-width:3; }
+  .tline .aev { fill:#1f4e79; }
+  .tline .at { font-family:var(--sans, sans-serif); font-size:24px; fill:#1f4e79; }
+  .ansin { color:#1f4e79; font-family:var(--sans, sans-serif); font-size:9pt; }
+  table.rec.fill td.q { font-style:italic; text-align:left; }
+  table.rec.fill td.w { font-style:italic; text-align:left; white-space:nowrap; }
+  table.rec.fill td.w small { font-style:normal; font-size:8.4pt; margin-left:4pt; }
+  table.rec.fill.given td { height:auto; padding:3pt 6pt 3pt 0; }
+  table.rec.fill th { font-size:7.6pt; }
+  table.rec.fill { table-layout:fixed; }
+  table.rec th i { font-variant:normal; text-transform:none; letter-spacing:0; font-style:italic; }
+  table.rec.fill.given { table-layout:auto; }
+  table.rec.fill.given.narrow th { letter-spacing:.02em; font-size:7pt; padding-left:1pt; padding-right:1pt; }
+  table.rec.fill td.av { white-space:normal; }
+  .exbox ol li .fr { float:right; }
+  .tfig .tn2 { font-size:30px; text-anchor:middle; fill:#111; }
+  .tfig .ti2 { font-size:28px; font-style:italic; text-anchor:middle; fill:#111; }
+  .tfig .slot { fill:none; stroke:#111; stroke-width:1.4; stroke-dasharray:5 6; }
+  .tfig .at2 { font-family:var(--sans, sans-serif); font-size:21px; fill:#1f4e79; }
+  .tfig.full { width:100% !important; }
+  @media print {
+    .tline { break-inside:avoid; page-break-inside:avoid; }
+    table.rec.fill.brk { break-inside:auto !important; page-break-inside:auto !important; }
+    table.rec.fill tr { break-inside:avoid; page-break-inside:avoid; }
+    table.rec.fill thead { display:table-header-group; }
+    .tfig.full { width:100% !important; }
+  }
+</style>
+<style>
+  /* week 12 */
+  .tline .slot { fill:none; stroke:#111; stroke-width:1.4; stroke-dasharray:5 6; }
+  .tline .ln2 { stroke:#111; stroke-width:1.8; fill:none; }
+  .tline .ln2d { stroke:#111; stroke-width:1.8; fill:none; stroke-dasharray:9 7; }
+  .tline .dotk { fill:#111; }
+  .tline .atc { font-family:var(--sans, sans-serif); font-size:22px; fill:#1f4e79; text-anchor:middle; }
+  .fbox { border:.8pt solid #111; padding:5pt 9pt 6pt; margin:6pt 0 8pt; break-inside:avoid; page-break-inside:avoid; }
+  .fbox .f { margin:0; }
+  .fbox .wd { margin:3pt 0 0; font-size:9.8pt; }
+  ol.exs .gl { display:block; font-style:normal; font-size:9.4pt; }
+  ol.exs .tr { display:block; font-style:normal; }
+  ol.exs .jd { font-style:normal; }
+  table.rec.fill.given td.l, table.rec.fill td.l { text-align:left; }
+  table.rec.fill td.q small { font-style:normal; font-size:8.6pt; margin-left:4pt; }
+  .tasks .task .s { font-style:italic; }
+  table.rec.wide { width:calc(100% + 140pt) !important; max-width:none; }
+  .tline.wide { width:calc(100% + 140pt); max-width:none; }
+  .rl { display:inline-block; width:54pt; font-size:9.6pt; }
+  .tasks .lines.lab { display:grid; grid-template-columns:54pt 1fr; align-items:end; margin-left:22pt; }
+  .ptree.small { width:80%; margin:2pt auto 2pt; }
+  .pwide { display:grid; grid-template-columns:repeat(4, 1fr); gap:7pt; margin:4pt 0 8pt; break-inside:avoid; }
+  .pwide figure { margin:0; }
+  .pwide img { display:block; width:100%; height:auto; }
+  .pwide img + img { margin-top:4pt; }
+  .pwide figcaption { font-size:9.6pt; margin-top:3pt; }
+  @media print, (min-width:841px) { .pwide { margin-right:-144pt; } table.pw { width:calc(100% + 144pt) !important; } }
+</style>
+<body>
+
+<div class="sheet">
+
+  <div class="mast">
+    <div>
+      <div class="inst">Trinity College Dublin</div>
+      <div class="ga">Coláiste na Tríonóide, Baile Átha Cliath</div>
+      <div class="sc uni">The University of Dublin</div>
+    </div>
+    <div class="right">
+      <div class="sc code">LIU33008 · Semantics II</div>
+      <div>Dr. Thomas Stephen</div>
+      <div>Semester 1, Michaelmas</div>
+    </div>
+  </div>
+  <div class="mast-rule"></div>
+
+  <div class="sc doc-kicker">Week 12 · Handout · Answers</div>
+  <h1 class="doc-title">Modals and Tense</h1>
+  <!-- Answer sheet for the week 12 Thursday handout. Built from the handout source, with the
+       answers added in navy: the tables filled, the tree annotated, and short answers under each
+       task. The handout's own text is unchanged. -->
+
+  <!-- ══ 0 ══ -->
+  <div class="sec">
+    <div class="num">0</div>
+    <div class="body">
+      <h2>Tense, aspect and modals</h2>
+      <div class="defs">
+        <div class="sc">Definitions</div>
+        <div class="d"><span class="t">S, T, E</span><span class="g">Speech time, topic time, event time. PAST: T &lt; S.</span></div>
+        <div class="d"><span class="t"><i>can</i>, <i>must</i></span><span class="g">⟦<i>can</i>⟧<sup><i>w</i></sup> = λ<i>p</i>. ∃<i>w</i>′ ∈ ∩<i>f</i>(<i>w</i>): <i>p</i>(<i>w</i>′)<br/>⟦<i>must</i>⟧<sup><i>w</i></sup> = λ<i>p</i>. ∀<i>w</i>′ ∈ ∩<i>f</i>(<i>w</i>): <i>p</i>(<i>w</i>′)<br/>∩<i>f</i>(<i>w</i>): the worlds of the modal base. Ordering source left aside.</span></div>
+        <div class="d"><span class="t">Root modal</span><span class="g">Circumstantial modal base. Ability, obligation and permission, goals.</span></div>
+        <div class="d"><span class="t">Epistemic modal</span><span class="g">Modal base of what is known.</span></div>
+      </div>
+      <ol class="exs">
+        <li><span>(1)</span><span><span class="s">She had to be home by 6.</span></span></li>
+      </ol>
+      <div class="pwide">
+        <figure><img src="images/had-to-a-then.svg" alt="Then, 6 pm: the speaker stands by a desk and wonders, Is she home?"><img src="images/had-to-a-now.svg" alt="Now: the speaker looks at a photo on a phone, stamped 6:00 pm, of her house with the light on and her bike outside."><figcaption>(a)</figcaption></figure>
+        <figure><img src="images/had-to-b-then.svg" alt="Then, 6 pm: the speaker sees her bike outside her house and the light on, and thinks, She is home."><img src="images/had-to-b-now.svg" alt="Now: she tells the speaker, I was out!"><figcaption>(b)</figcaption></figure>
+        <figure><img src="images/had-to-c-then.svg" alt="Then: no note on the fridge. She says Back late! and her parent says OK!"><img src="images/had-to-c-now.svg" alt="Now: her parent points to a new note on the fridge that says Home by 6."><figcaption>(c)</figcaption></figure>
+        <figure><img src="images/had-to-d-then.svg" alt="Then: her parent points to a note on the fridge that says Home by 6."><img src="images/had-to-d-now.svg" alt="Now: the note on the fridge that says Home by 6 is crossed out."><figcaption>(d)</figcaption></figure>
+      </div>
+      <p class="keep"><span class="runin">Exercise 1.</span> Each strip shows one situation, then above now. Judge (1) with frame (a) in situation (a), and so on for (b) to (d). Give the modal base the frame names and the time it fixes. Method: a frame about what someone knows names an epistemic modal base. A frame about the curfew names a circumstantial one.</p>
+      <table class="rec fill given pw" style="table-layout:fixed;width:100%">
+        <thead><tr><th style="width:38%">Frame</th><th style="width:16%">Fine or odd</th><th style="width:22%">Modal base</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td class="q">(a) Given what I know now, …</td><td class="av">fine</td><td class="av">epistemic</td><td class="av">speech time</td></tr>
+          <tr><td class="q">(b) Given what I knew then, …</td><td class="av">odd</td><td class="av">epistemic</td><td class="av">a past time</td></tr>
+          <tr><td class="q">(c) Given the curfew now, …</td><td class="av">odd</td><td class="av">circumstantial</td><td class="av">speech time</td></tr>
+          <tr><td class="q">(d) Given the curfew then, …</td><td class="av">fine</td><td class="av">circumstantial</td><td class="av">time of the tense</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <p><b>Kratzer 1998.</b> More structural analogies between pronouns and tenses. <i>SALT</i> 8: 92–110.</p>
+      <p><b>Hacquard 2007.</b> Speaker-oriented vs. subject-oriented modals: a split in implicative behavior. <i>Sinn und Bedeutung</i> 11: 305–319.</p>
+    </div>
+  </div>
+
+  <!-- ══ 1 ══ -->
+  <div class="sec">
+    <div class="num">1</div>
+    <div class="body">
+      <h2>Aspect over the modal</h2>
+      <ol class="exs">
+        <li><span>(2)</span><span><span class="s">Jane a pu soulever cette table, <span class="jd">#</span>mais elle ne l’a pas soulevée.</span><span class="gl">Jane can-<span style="font-variant:small-caps">pfv</span> lift this table, but she didn’t lift it</span><span class="tr">‘Jane was able to lift this table, #but she didn’t lift it.’</span></span></li>
+        <li><span>(3)</span><span><span class="s">Jane pouvait soulever cette table, mais elle ne l’a pas soulevée.</span><span class="gl">Jane can-<span style="font-variant:small-caps">ipfv</span> lift this table, but she didn’t lift it</span><span class="tr">‘Jane could lift this table, but she didn’t lift it.’</span></span></li>
+      </ol>
+      <p class="keep">(2) entails that Jane lifted the table. (3) does not.</p>
+      <div class="defs">
+        <div class="sc">Definitions</div>
+        <div class="d"><span class="t">Perfective</span><span class="g">⟦PFV⟧<sup><i>w</i></sup> = λ<i>P</i>. λ<i>t</i>. ∃<i>e</i> [<i>e</i> in <i>w</i> ∧ E ⊆ <i>t</i> ∧ <i>P</i>(<i>e</i>)]<br/>The event takes place in <i>w</i>, inside the topic time.</span></div>
+        <div class="d"><span class="t">Low modal</span><span class="g">[<sub>TP</sub> T [<sub>AspP</sub> Asp [<sub>ModP</sub> MOD VP]]]</span></div>
+        <div class="d"><span class="t">High modal</span><span class="g">[<sub>ModP</sub> MOD [<sub>TP</sub> T [<sub>AspP</sub> Asp VP]]]</span></div>
+        <div class="d"><span class="t">Actuality entailment</span><span class="g">With perfective aspect, a root modal entails that its complement took place.</span></div>
+        <div class="d"><span class="t">lift(<i>j</i>, <i>e</i>, <i>w</i>)</span><span class="g"><i>e</i> is a lifting of the table by Jane in <i>w</i>.</span></div>
+        <div class="d"><span class="t">Event identification</span><span class="g">If an event occurs in two worlds and is a <i>P</i> event in one of them, it is a <i>P</i> event in the other.</span></div>
+      </div>
+      <div class="exbox">
+        <div class="sc">Example (2)</div>
+      <svg class="tline ptree small" viewBox="0 0 1000 400" role="img" aria-label="A tree. TP branches into PAST and AspP, AspP into PFV and ModP, ModP into can and the verb phrase Jane lift this table.">
+        <text class="nl" x="330" y="36">TP</text>
+        <line class="br" x1="330" y1="48" x2="170" y2="104"/><line class="br" x1="330" y1="48" x2="490" y2="104"/>
+        <text class="nl" x="170" y="136">PAST</text><text class="nl" x="490" y="136">AspP</text>
+        <line class="br" x1="490" y1="148" x2="330" y2="204"/><line class="br" x1="490" y1="148" x2="650" y2="204"/>
+        <text class="nl" x="330" y="236">PFV</text><text class="nl" x="650" y="236">ModP</text>
+        <line class="br" x1="650" y1="248" x2="490" y2="304"/><line class="br" x1="650" y1="248" x2="810" y2="304"/>
+        <text class="nl" x="490" y="336"><tspan class="it">can</tspan></text><text class="nl" x="810" y="336">VP</text>
+        <text class="nw" x="810" y="376">Jane lift this table</text>
+      </svg>
+        <ol>
+          <li>⟦VP⟧<sup><i>w</i></sup> = λ<i>e</i>. lift(<i>j</i>, <i>e</i>, <i>w</i>)</li>
+          <li>⟦ModP⟧<sup><i>w</i><sub>0</sub></sup> = λ<i>e</i>. ∃<i>w</i>′ ∈ ∩<i>f</i>(<i>w</i><sub>0</sub>): lift(<i>j</i>, <i>e</i>, <i>w</i>′)</li>
+          <li>⟦AspP⟧<sup><i>w</i><sub>0</sub></sup> = λ<i>t</i>. ∃<i>e</i> [<i>e</i> in <i>w</i><sub>0</sub> ∧ E ⊆ <i>t</i> ∧ ∃<i>w</i>′ ∈ ∩<i>f</i>(<i>w</i><sub>0</sub>): lift(<i>j</i>, <i>e</i>, <i>w</i>′)]</li>
+          <li>⟦TP⟧<sup><i>w</i><sub>0</sub></sup> = 1 iff ∃<i>e</i> [<i>e</i> in <i>w</i><sub>0</sub> ∧ E ⊆ T ∧ ∃<i>w</i>′ ∈ ∩<i>f</i>(<i>w</i><sub>0</sub>): lift(<i>j</i>, <i>e</i>, <i>w</i>′)], with T &lt; S</li>
+          <li>PFV is above the modal, so its event is in <i>w</i><sub>0</sub>, inside T. The modal says that this event is a lifting by Jane in some world of ∩<i>f</i>(<i>w</i><sub>0</sub>).</li>
+          <li>Event identification. The event is then a lifting by Jane in <i>w</i><sub>0</sub>. Jane lifted the table.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="note">
+      <p><b>Bhatt 1999.</b> <i>Covert Modality in Non-finite Contexts.</i> PhD dissertation, University of Pennsylvania.</p>
+      <p><b>Hacquard 2009.</b> On the interaction of aspect and modal auxiliaries. <i>Linguistics and Philosophy</i> 32: 279–315.</p>
+    </div>
+  </div>
+
+  <!-- ══ 2 ══ -->
+  <div class="sec">
+    <div class="num">2</div>
+    <div class="body">
+      <h2>Modal over aspect</h2>
+      <ol class="exs">
+        <li><span>(4)</span><span><span class="s">Anne a pu s’enfuir.</span><span class="gl">Anne can-<span style="font-variant:small-caps">pfv</span> escape</span></span></li>
+      </ol>
+      <p class="keep">Root reading. ‘Anne was able to escape.’ Entailment.<br/>Epistemic reading. ‘Anne may have escaped.’ No entailment.</p>
+      <div class="fbox">
+        <p class="f">Low modal &emsp; 1 iff ∃<i>e</i> [<i>e</i> in <i>w</i><sub>0</sub> ∧ E ⊆ T ∧ ∃<i>w</i>′ ∈ ∩<i>f</i>(<i>w</i><sub>0</sub>): escape(<i>a</i>, <i>e</i>, <i>w</i>′)], with T &lt; S</p>
+      </div>
+      <div class="fbox">
+        <p class="f">High modal &emsp; 1 iff ∃<i>w</i>′ ∈ ∩<i>f</i>(<i>w</i><sub>0</sub>): ∃<i>e</i> [<i>e</i> in <i>w</i>′ ∧ E ⊆ T ∧ escape(<i>a</i>, <i>e</i>, <i>w</i>′)], with T &lt; S</p>
+      </div>
+      <p class="keep"><span class="runin">Exercise 2.</span> Evaluate both readings of (4) at <i>w</i><sub>0</sub>. Circumstantial ∩<i>f</i>(<i>w</i><sub>0</sub>) = {<i>w</i><sub>0</sub>, <i>w</i><sub>1</sub>}. Epistemic ∩<i>f</i>(<i>w</i><sub>0</sub>) = {<i>w</i><sub>0</sub>, <i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>}. Method: for the low modal start from the events of <i>w</i><sub>0</sub>. For the high modal start from the worlds of the modal base.</p>
+      <table class="rec fill given" style="table-layout:fixed;width:100%">
+        <thead><tr><th style="width:14%">Event</th><th style="width:22%">Occurs in</th><th style="width:20%">Inside T</th><th>An escape by Anne in</th></tr></thead>
+        <tbody>
+          <tr><td class="w"><i>g</i><sub>1</sub></td><td><i>w</i><sub>1</sub></td><td>yes</td><td><i>w</i><sub>1</sub></td></tr>
+          <tr><td class="w"><i>g</i><sub>2</sub></td><td><i>w</i><sub>0</sub></td><td>yes</td><td>no world</td></tr>
+          <tr><td class="w"><i>g</i><sub>3</sub></td><td><i>w</i><sub>0</sub>, <i>w</i><sub>2</sub></td><td>no</td><td><i>w</i><sub>2</sub></td></tr>
+          <tr><td class="w"><i>g</i><sub>4</sub></td><td><i>w</i><sub>0</sub>, <i>w</i><sub>1</sub></td><td>yes</td><td><i>w</i><sub>1</sub></td></tr>
+        </tbody>
+      </table>
+      <div class="tasks">
+        <div class="task"><span>(a)</span><span>Which event makes the root reading true at <i>w</i><sub>0</sub>?</span></div>
+        <div class="ans"><i>g</i><sub>4</sub>. It occurs in <i>w</i><sub>0</sub>, inside T, and is an escape by Anne in <i>w</i><sub>1</sub>, a world of the circumstantial modal base.</div>
+        <div class="task"><span>(b)</span><span>Does Anne escape in <i>w</i><sub>0</sub>? Name the principle you use.</span></div>
+        <div class="ans">Yes. <i>g</i><sub>4</sub> occurs in <i>w</i><sub>0</sub> and <i>w</i><sub>1</sub> and is an escape by Anne in <i>w</i><sub>1</sub>, so by event identification it is one in <i>w</i><sub>0</sub>.</div>
+        <div class="task"><span>(c)</span><span>Which world and event make the epistemic reading true?</span></div>
+        <div class="ans"><i>w</i><sub>1</sub>, with <i>g</i><sub>1</sub>. It occurs in <i>w</i><sub>1</sub>, inside T, and is an escape by Anne there.</div>
+        <div class="task"><span>(d)</span><span>Take <i>g</i><sub>4</sub> out of the model. Say which reading is still true, and why the other is false.</span></div>
+        <div class="ans">The epistemic reading, through <i>g</i><sub>1</sub> in <i>w</i><sub>1</sub>. The root reading is false. <i>g</i><sub>2</sub> is an escape in no world, <i>g</i><sub>3</sub> is outside T, and <i>g</i><sub>1</sub> does not occur in <i>w</i><sub>0</sub>.</div>
+      </div>
+      <ol class="exs" style="margin-top:8pt">
+        <li><span>(5)</span><span><span class="s">Yusuf havaii-jahaaz uṛaa sak-aa, <span class="jd">#</span>lekin us-ne havaii-jahaaz nahĩĩ uṛaa-yaa.</span><span class="gl">Yusuf air-ship fly can-<span style="font-variant:small-caps">pfv</span> but he-<span style="font-variant:small-caps">erg</span> air-ship not fly-<span style="font-variant:small-caps">pfv</span></span><span class="tr">‘Yusuf was able to fly the airplane, #but he didn’t fly the airplane.’ <span class="tag">Hindi</span></span></span></li>
+        <li><span>(6)</span><span><span class="s">Yusuf havaii-jahaaz uṛaa sak-taa thaa, lekin us-ne havaii-jahaaz nahĩĩ uṛaa-yaa.</span><span class="gl">Yusuf air-ship fly can-<span style="font-variant:small-caps">ipfv</span> be.<span style="font-variant:small-caps">pst</span> but he-<span style="font-variant:small-caps">erg</span> air-ship not fly-<span style="font-variant:small-caps">pfv</span></span><span class="tr">‘Yusuf could fly the airplane, but he didn’t fly the airplane.’ <span class="tag">Hindi</span></span></span></li>
+        <li><span>(7)</span><span><span class="s">El Joan va poder cantar, <span class="jd">#</span>però no va cantar en aquell moment.</span><span class="gl">the Joan <span style="font-variant:small-caps">pst.pfv</span> can sing but not <span style="font-variant:small-caps">pst.pfv</span> sing in that moment</span><span class="tr">‘#John managed to sing, but he didn’t sing at that moment.’ <span class="tag">Catalan</span></span></span></li>
+        <li><span>(8)</span><span><span class="s">El Joan podia cantar, però no va cantar en aquell moment.</span><span class="gl">the Joan can.<span style="font-variant:small-caps">pst.ipfv</span> sing but not <span style="font-variant:small-caps">pst.pfv</span> sing in that moment</span><span class="tr">‘John could sing, but he did not sing at that moment.’ <span class="tag">Catalan</span></span></span></li>
+        <li><span>(9)</span><span><span class="s"><span class="jd">#</span>Olga vnezapno mozha da vdigne hladilnika, no ne go napravi.</span><span class="gl">Olga suddenly can-<span style="font-variant:small-caps">pfv</span> <span style="font-variant:small-caps">subj</span> lift-<span style="font-variant:small-caps">pfv</span> fridge-<span style="font-variant:small-caps">def</span> but not it did</span><span class="tr">‘Suddenly, Olga could lift the fridge, but she didn’t.’ <span class="tag">Bulgarian</span></span></span></li>
+        <li><span>(10)</span><span><span class="s">Olga vnezapno mozheshe da vdigne hladilnika, no ne go napravi.</span><span class="gl">Olga suddenly can-<span style="font-variant:small-caps">ipfv</span> <span style="font-variant:small-caps">subj</span> lift-<span style="font-variant:small-caps">pfv</span> fridge-<span style="font-variant:small-caps">def</span> but not it did</span><span class="tr">‘Suddenly, Olga could lift the fridge, but she didn’t.’ <span class="tag">Bulgarian</span></span></span></li>
+      </ol>
+      <p class="keep"><span class="runin">Exercise 3.</span> Test the data for actuality entailments. Method: a continuation that denies the complement is a contradiction only if the complement is entailed.</p>
+      <div class="tasks">
+        <div class="task"><span>(a)</span><span>Which of (5) and (6) has an actuality entailment? Name the morpheme responsible.</span></div>
+        <div class="ans">(5). The perfective <i>-aa</i> on <i>sak</i>. With the imperfective <i>-taa</i> in (6) the continuation is consistent.</div>
+        <div class="task"><span>(b)</span><span>Give the scope order of aspect and modal in (5).</span></div>
+        <div class="ans">PAST &gt; PFV &gt; <i>sak</i> &gt; VP. A low modal.</div>
+        <div class="task"><span>(c)</span><span>Which of (7) and (8), and which of (9) and (10), has an actuality entailment? Name the form responsible in each.</span></div>
+        <div class="ans">(7), with the periphrastic past <i>va poder</i>. (9), with the aorist <i>mozha</i>.</div>
+      </div>
+    </div>
+    <div class="note">
+      <p><b>Hacquard 2009.</b> On the interaction of aspect and modal auxiliaries. <i>Linguistics and Philosophy</i> 32: 279–315.</p>
+      <p><b>Bhatt 1999.</b> <i>Covert Modality in Non-finite Contexts.</i> PhD dissertation, University of Pennsylvania.</p>
+      <p><b>Real Puigdollers 2025.</b> Low applicatives in Catalan: the case of <i>veure-hi</i>. <i>Borealis</i> 14: 47–70.</p>
+      <p><b>Hacquard 2020.</b> Actuality entailments. In D. Gutzmann et al. (eds.), <i>The Wiley Blackwell Companion to Semantics</i>. Wiley.</p>
+    </div>
+  </div>
+
+  <!-- ══ 3 ══ -->
+  <div class="sec" style="break-before:page !important; page-break-before:always !important">
+    <div class="num">3</div>
+    <div class="body">
+      <h2>Modal bases from events</h2>
+      <div class="defs">
+        <div class="sc">Definitions</div>
+        <div class="d"><span class="t"><i>can</i>, <i>must</i></span><span class="g">⟦<i>can</i>⟧ = λ<i>e</i>. λ<i>p</i>. ∃<i>w</i>′ ∈ ∩<i>f</i>(<i>e</i>): <i>p</i>(<i>w</i>′)<br/>⟦<i>must</i>⟧ = λ<i>e</i>. λ<i>p</i>. ∀<i>w</i>′ ∈ ∩<i>f</i>(<i>e</i>): <i>p</i>(<i>w</i>′)<br/>The modal base is computed from an event.</span></div>
+        <div class="d"><span class="t"><i>f</i><sub>epi</sub>(<i>e</i>)</span><span class="g">The content of <i>e</i>: what its holder believes at its time. Speech events and attitude events have content.</span></div>
+        <div class="d"><span class="t"><i>f</i><sub>circ</sub>(<i>e</i>)</span><span class="g">The circumstances of <i>e</i>: the properties of its participants, at its place and time.</span></div>
+        <div class="d"><span class="t">Closest binder</span><span class="g">A modal takes the nearest event above it.</span></div>
+      </div>
+      <table class="rec fill given wide">
+        <thead><tr><th>Position of the modal</th><th>Event</th><th>Person</th><th>Time</th><th>Modal base</th></tr></thead>
+        <tbody>
+          <tr><td class="l">high, main clause</td><td>speech event</td><td>the speaker</td><td>speech time</td><td>epistemic</td></tr>
+          <tr><td class="l">high, under an attitude verb</td><td>attitude event</td><td>the attitude holder</td><td>time of the attitude</td><td>epistemic</td></tr>
+          <tr><td class="l">low, under aspect</td><td>event of the verb phrase</td><td>the subject</td><td>time of the tense</td><td>circumstantial</td></tr>
+        </tbody>
+      </table>
+      <ol class="exs">
+        <li><span>(11)</span><span><span class="s">Mary thought that John had to be at home.</span></span></li>
+      </ol>
+      <div class="exbox">
+        <div class="sc">Example (11)</div>
+        <ol>
+          <li>Epistemic reading. The modal is high in the embedded clause, and the nearest event above it is Mary’s thinking.</li>
+          <li>Person: Mary. Time: the time of her thinking. Modal base: epistemic, the content of her thinking.</li>
+          <li>In every world compatible with what Mary believed then, John was at home.</li>
+        </ol>
+      </div>
+      <p class="keep"><span class="runin">Exercise 4.</span> For the reading named, give the event the modal is relative to, with its person, time and modal base. Method: decide first whether the modal is high or low, then find the nearest event above it.</p>
+      <table class="rec fill given wide" style="table-layout:fixed">
+        <thead><tr><th style="width:33%">Sentence</th><th style="width:15%">Event</th><th style="width:10%">Person</th><th style="width:17%">Time</th><th>Modal base</th></tr></thead>
+        <tbody>
+          <tr><td class="q">(12) Aoife must be at home. <small>epistemic</small></td><td class="av">the speech event</td><td class="av">the speaker</td><td class="av">speech time</td><td class="av">epistemic</td></tr>
+          <tr><td class="q">(13) Yesterday Brian was able to open the safe. <small>root</small></td><td class="av">the opening</td><td class="av">Brian</td><td class="av">yesterday, T</td><td class="av">circumstantial</td></tr>
+          <tr><td class="q">(14) Ciara thought that Declan might be in Cork. <small>epistemic</small></td><td class="av">Ciara’s thinking</td><td class="av">Ciara</td><td class="av">time of the thinking</td><td class="av">epistemic</td></tr>
+          <tr><td class="q">(15) Declan had to pay a fine. <small>root</small></td><td class="av">the paying</td><td class="av">Declan</td><td class="av">the past time T</td><td class="av">circumstantial</td></tr>
+          <tr><td class="q">(16) Niamh said that Omar could have missed the bus. <small>epistemic</small></td><td class="av">Niamh’s saying</td><td class="av">Niamh</td><td class="av">time of the saying</td><td class="av">epistemic</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <p><b>Hacquard 2010.</b> On the event relativity of modal auxiliaries. <i>Natural Language Semantics</i> 18: 79–114.</p>
+    </div>
+  </div>
+
+  <!-- ══ 4 ══ -->
+  <div class="sec wyntk">
+    <div class="num">4</div>
+    <div class="body">
+      <h2>What you need to know</h2>
+      <div class="wcols">
+      <div class="proc">
+        <div class="sc proc-head">Concepts</div>
+        <ol class="steps">
+          <li>Epistemic and root modals; speaker orientation and subject orientation.</li>
+          <li>Temporal perspective and temporal orientation.</li>
+          <li>Scope of a modal over or under tense and aspect.</li>
+          <li>Actuality entailments.</li>
+          <li>Event-relative modal bases; the speech event, attitude events and the event of the verb phrase.</li>
+          <li>Will and the futurate as modals; historical alternatives.</li>
+          <li>Fake past as modal remoteness.</li>
+        </ol>
+      </div>
+      <div class="proc">
+        <div class="sc proc-head">Skills</div>
+        <ol class="steps">
+          <li>Give the modal base of a reading of a modal sentence and the time it depends on.</li>
+          <li>Give the scope order of tense, aspect and modal for a reading.</li>
+          <li>Test glossed data for an actuality entailment.</li>
+          <li>Evaluate the root and the epistemic reading of a perfective modal sentence in a small model.</li>
+          <li>Name the event a modal is relative to.</li>
+        </ol>
+      </div>
+      </div>
+    </div>
+    <div class="note"></div>
+  </div>
+
+</div>
+</body>
+</html>

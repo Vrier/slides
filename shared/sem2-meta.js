@@ -97,7 +97,12 @@ window.WEEKS = [
     figures: ["Boas", "Aikhenvald", "Izvorski", "Faller", "Matthewson", "Murray"], lenses: blankLenses() },
 
   { no: 12, title: "Modals & Tense", section: 7,
-    figures: ["Condoravdi", "Hacquard", "Bhatt"], lenses: blankLenses() },
+    figures: ["Prior", "Cinque", "Bhatt", "Condoravdi", "Hacquard"], lenses: {
+      empirical:   { q: "Modals with tense and aspect", d: "Epistemic and root readings of a past modal, temporal perspective and orientation, and actuality entailments under perfective aspect. Then the future: will about the present, will as a modal, and the futurate." },
+      historical:  { q: "Tense logic and the order of heads", d: "Prior's tense operators and branching time, Cinque's hierarchy, and the work of Bhatt, Condoravdi and Hacquard." },
+      formal:      { q: "Scope and events", d: "High and low modals, aspect over the modal and event identification, modal bases computed from events, an entry for will, the futurate, and the past as a modal." },
+      typological: { q: "Modals and aspect across languages", d: "Actuality entailments in Hindi, Catalan and Bulgarian, and epistemic modals with a past perspective in Dutch and St’át’imcets." },
+  }},
 ];
 
 function blankLenses() {

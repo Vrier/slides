@@ -1449,3 +1449,84 @@ what the next session must know)*
   date. The data analysis task (exercises.html) is still the scaffold.
 - Built by a generator kept outside the repo; the deck is edited directly from here on.
 
+### 2026-11-27 — Semantics II week 12 (Modals & Tense)
+- Deck (45 slides), classic handout (sections 0 to 5, ten exercises), answer sheet and rewritten readings page, built
+  from the text plan agreed in chat: mainly Hacquard (2009, 2010) on modals, tense, aspect and scope, with Condoravdi's
+  temporal perspective and orientation as the bridge, and a shorter part on tense as a modal (will over historical
+  alternatives; fake past). Lens order Empirical, Historical, Typological, Formal, as weeks 10 and 11. The handout
+  covers the formal half of the lecture.
+- Figures: timelines, Cinque's hierarchy, a tile chart of the twelve languages of Chen et al. (2017), two-position
+  trees, the same event in two worlds, the event binders, branching time and exclusion, all drawn in the deck's SVG
+  style. WALS feature 67A as an interactive map (110 / 112 of 222; points from the WALS CLDF dataset on GitHub, CC BY
+  4.0; Equal Earth centred on 11° E, the projection of the week 10 maps). Photos: York station (reused from week 10),
+  a postman (Commons, CC0), Prior (reused from week 2, CC BY-SA 4.0, credited on the source line). Name plates for
+  Bhatt, Condoravdi and Hacquard, replaced on 28 Nov by portraits Thomas supplied (cropped; images/bhatt.jpg,
+  condoravdi.jpg, hacquard.jpg).
+- sem2-meta.js: week 12 lens q/d filled, figures Prior · Cinque · Bhatt · Condoravdi · Hacquard (hub, overview and
+  course plan to match). Hub: deck, handout and answers ready.
+- 28 Nov, at Thomas's request: a slide on the futurate (Arsenal play Brentford on Wednesday); question slides
+  labelled by the construction (Past modals, Might have, Perfective and imperfective, Will) in place of scene names
+  such as "The game"; and, as this is the final lecture, three slides before the closing Concepts and skills slide:
+  The module, Modal analyses 1912 to 2010, Modal analyses beyond the module.
+- 29 Nov, at Thomas's request: a pass for his voice and for clarity across deck and handout. Rewrote stock phrasing
+  ("do the work of", "in language after language", "has no place for", "fills them in its own way", "which a world
+  cannot do", "reports the evidence"), and labelling leads that named no term or source. Fixed: the claim that an
+  epistemic modal is about the speech time "whatever tense it carries" (contradicted by the past-perspective data; now
+  "in a main clause, normally"); the imperfective formula, now Hacquard's GEN over events normal from the
+  perspective of w0; the handout's epistemic paraphrases (necessity "given what the speaker knows", possibility "it is
+  compatible with what the speaker knows that"); Example (1) now names scope, since the perfect is not tense. Dropped
+  Catalan and Bulgarian from the Hindi slide and Schulz (2014) from a source line, as unused or unchecked. The
+  futurate added to the concepts list and to the handout (Exercise 10; old Exercise 10 is now 11). The module slide
+  uses the catalogue's week titles.
+- 29 Nov, at Thomas's request: Catalan and Bulgarian back in, each on a typological slide of its own: Catalan
+  *poder* (Real Puigdollers 2025, Borealis 14: 50), with her *veure-hi* point, and Bulgarian *moga* (Hacquard 2020,
+  Companion to Semantics, ex. 40a and 40c); the Hacquard (2009) language list restored on the Hindi slide. English
+  tests: *She had to be home by 6* under four frames (given what I know now, what I knew then, the curfew now, the
+  curfew then), built on Hacquard's (2007: 308–309) frames, with a judgement slide (The time of the modal base); the
+  question slide has no topic label and opens on the sentence; and *Yesterday / Back then, Jane was able to lift the table,
+  but …* before the actuality-entailment slide. Ten original stick-figure panels for these, drawn in matplotlib's xkcd
+  mode with Comic Relief (OFL) lettering, as SVG in images/ (no xkcd or Franke artwork copied). The frames get four
+  strips of two panels, then above now, each showing the modal base at the time it holds: (a) no evidence then, a
+  photo of her lit window and bike today; (b) the light and the bike seen then, and her saying today that she was
+  out; (c) no rule then, a new HOME BY 6 note today; (d) the note then, crossed out today. The judgement grid uses
+  the panel with the modal base from each strip. Deck examples
+  renumbered: (3) is the frames test, (13) and (14) the English pair, (22) to (25) Catalan and Bulgarian, the rest
+  shifted to end at (39). Handout: the frames as Exercise 2 (exercises now run to 12), with the four strips and
+  the table across the full width of the sheet and tasks on the speaker's evidence and the hedge reading; the
+  Catalan and Bulgarian pairs in Exercise 7 (e), (f).
+- 29 Nov, trees (deck now 54 slides): Cinque's functional heads, a right-branching tree of 37 heads (Cinque 1999: 106
+  down to Mod possibility; Cinque 2006: 93, ex. 64, from Asp habitual), with the ten heads of the lecture
+  highlighted; Cinque's hierarchy redrawn as a five-level tree in place of the row of boxes; The perfect and the
+  modal (might over have and have over might, Condoravdi 2002); The world of the event (PFV over can, GEN over can,
+  can over PFV); Will and would (woll under PRES and PAST, Abusch 1997). No new numbered examples.
+- 29 Nov, trim at Thomas's request: rows, table cells and figure labels cut to the claim; underbrace glosses taken
+  out of the formulas; no references to "this lecture" or "this module" (the notation table is now Notation / Variants).
+- 29 Nov, recap (deck now 58 slides): four slides after Readings under a Recap group, one row per earlier topic
+  with its observation, tools and analysis, and no week numbers: Worlds and modals; Attitudes; Fiction and
+  conditionals; Aspect, evidentials and mood. Content taken from each week's concepts and skills lists.
+- 29 Nov, handout cut at Thomas's request (twelve exercises to four, twelve pages to six; Hacquard only): the
+  frames test; one model for both readings of *Anne a pu s'enfuir* (the earlier Anna and Anne models merged: a
+  fourth event g4 makes the root reading true and carries the event-identification step, and taking it out leaves
+  only the epistemic reading true; the epistemic modal base now contains w0); the actuality-entailment test on the
+  Hindi, Catalan and Bulgarian pairs; the events table. Out: the paraphrase exercise, the perspective and orientation
+  table, the node-by-node denotations, the Italian item, and the whole section on *will*, the futurate and the fake
+  past, which stay in the lecture. Perfective and the two scope structures are now defined in section 1. Skills cut
+  from seven to five to match the sheet (deck slides 3 and 58 with it); the concepts list is unchanged.
+- 29 Nov, deck restructure at Thomas's request (58 slides): the This week slide out; the *had to be home by 6* pair
+  now opens the Empirical section, before the French *a dû* pair (examples renumbered: the frames test is (1), the
+  French (2) and (3)); "(3) is built on her frames" cut from its source line; Epistemic and root modals rebuilt as two
+  definitions and a table of what each is relative to (person, time, attitude report, examples); Temporal perspective
+  and orientation and Orientation and the complement rebuilt as tables (sentence, perspective or complement,
+  orientation) with a small timeline per row; (11) marked # on the question slide; Languages tested out. A second
+  empirical section, The future, between Typological and Formal: The future tense (WALS), Will (question), Futures
+  about the present, Will as a modal (moved from Formal), and a new slide, Presents about the future: (36) Arsenal play
+  Brentford on Wednesday, (37) #Arsenal beat Brentford on Wednesday, (38) #It rains on Wednesday (constructed, the
+  pattern from Lakoff 1971 and Copley 2008). The formal futurate slide now keeps only Kaufmann's truth conditions and
+  settledness. Examples from (33) on renumbered to end at (40). sem2-meta lens descriptions updated to match.
+- To check against the published papers: the Hindi transliteration in (20) and (21) (Bhatt 1999); the example
+  numbers taken from Hacquard's Sinn und Bedeutung 11 paper where the 2010 article was not to hand; the gloss line of
+  Bulgarian (25) (Hacquard 2020, ex. 40c), written by analogy with (40a); the English judgements on (3), which follow
+  Hacquard's frames for French; the label Asp inceptive in Cinque's (64), which may carry a (I) in the book.
+- Print: a content slide filled to the pixel (its source line pushed below y = 911, slide bottom past 957) prints
+  without its source line. Found and fixed on week 12 slides 10, 17 and 47. Week 4 slide 38 and week 9 slides 17
+  and 31 still print without theirs.

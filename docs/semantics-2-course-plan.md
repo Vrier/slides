@@ -41,7 +41,7 @@ Modality precedes conditionals and evidentiality throughout.
 | 9 | Conditionals | **Counterfactuals & Similarity** | similarity ordering / selection fn; variably-strict | Stalnaker; Lewis; Iatridou |
 | 10 | Time & Aspect | **Aspect & the Perfect** | topic time vs event time (AspP); inertia worlds | Klein; Dowty; Vendler |
 | 11 | Evidentiality | **Evidentiality** | not-at-issue content; modal vs illocutionary analyses | Aikhenvald; Faller; Matthewson |
-| 12 | Interactions | **Modals & Tense** *(capstone)* | temporal perspective vs orientation; aspect-over-modality | Condoravdi; Hacquard; Bhatt |
+| 12 | Interactions | **Modals & Tense** *(capstone)* | temporal perspective vs orientation; aspect-over-modality; event-relative modal bases; will as a modal | Prior; Cinque; Bhatt; Condoravdi; Hacquard |
 
 Units: **Modality ×2, Attitudes/Embedding ×3, Conditionals ×2.** The reading week
 falls at the Attitudes → Conditionals section boundary.
@@ -111,7 +111,7 @@ falls at the Attitudes → Conditionals section boundary.
 - **Empirical** — temporal orientation of modals (epistemic vs root); actuality entailments ("Jean a pu soulever la table — et il l'a fait"); modal + aspect interactions.
 - **Historical** — Condoravdi (2002); Bhatt (1999, ability & actuality entailments); Hacquard (2006/2010); Stowell on modal tense.
 - **Formal** — modal temporal perspective vs orientation; aspect scoping over modality → actuality entailment.
-- **Typological** — actuality entailments across French, Hindi, Greek; future-as-modal systems.
+- **Typological** — actuality entailments across French, Hindi, Catalan, Bulgarian; future-as-modal systems.
 
 ---
 
