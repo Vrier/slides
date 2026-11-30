@@ -1523,6 +1523,18 @@ what the next session must know)*
   Brentford on Wednesday, (37) #Arsenal beat Brentford on Wednesday, (38) #It rains on Wednesday (constructed, the
   pattern from Lakoff 1971 and Copley 2008). The formal futurate slide now keeps only Kaufmann's truth conditions and
   settledness. Examples from (33) on renumbered to end at (40). sem2-meta lens descriptions updated to match.
+- 30 Nov, deck edits at Thomas's request (still 58 slides): tables restyled for cleaner line breaks (recap tables
+  now one topic row over three columns, revealed row by row; text-wrap pretty on table cells; citations kept whole on
+  Modal analyses beyond the module); (13) marked ? on its continuation; Epistemic and root modals now sorts the
+  flavours met in the module (epistemic, evidential with a ?, deontic, teleological, bouletic, ability, metaphysical)
+  with an example each, and a new slide, Time and individual relativity, holds the person and time table with (4);
+  new Historical slide, Cartographic syntax (Rizzi 1997, Cinque 1999, Cinque photo supplied by Thomas), before the big
+  tree; the big tree drops its pills and instead shows tense, mood and modal heads in bold, one colour per category,
+  revealed in that order in the build PDF; "Five of them" and the "down to / from" notes cut; Past perspective for
+  epistemic modals and Will as a modal cut (Will and would now names Anna said she would call in its row); new postman
+  photo (supplied by Thomas) and no topic label on that question slide; the Presents about the future examples come in
+  one by one, "With will, all three are fine" cut. Examples renumbered to end at (34). sem2-meta lens text updated.
+  Lecture build PDF (one page per reveal) made by capture, not in the repo.
 - To check against the published papers: the Hindi transliteration in (20) and (21) (Bhatt 1999); the example
   numbers taken from Hacquard's Sinn und Bedeutung 11 paper where the 2010 article was not to hand; the gloss line of
   Bulgarian (25) (Hacquard 2020, ex. 40c), written by analogy with (40a); the English judgements on (3), which follow
