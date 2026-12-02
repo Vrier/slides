@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LIU33008 · Semantics II · Assessment 3</title>
+<link rel="stylesheet" href="../../shared/handout-classic.css" />
+<link rel="stylesheet" href="../../shared/font-latex.css" />
+<style>
+  /* Assessment 3 (weeks 8 to 12), in the same frame as Assessments 1 and 2. NB no subscript digits in the face: w<sub>1</sub>, never w₁. */
+  @page { size:A4; margin:25.4mm 25.4mm 25.4mm 25.4mm; }
+  body { font-size:10.95pt; line-height:1.245; }
+  .sheet { padding:25.4mm; }
+  h1.paper { font-size:14.3pt; font-weight:700; text-align:center; margin:4pt 0 0; padding-bottom:3pt; border-bottom:.5pt solid #000; }
+  .instr { margin:14pt 0 0; }
+  .q { margin-top:22pt; }
+  .q h2 { display:flex; justify-content:space-between; font-size:10.95pt; font-weight:700; margin:0 0 1pt; line-height:1.245; }
+  .q h2 .pts { font-weight:700; }
+  .q p { margin:0 0 6.5pt; }
+  ul.facts { margin:9pt 0 9pt; padding-left:21pt; list-style:none; }
+  ul.facts li { position:relative; margin:0 0 1.9pt; }
+  ul.facts li::before { content:'•'; position:absolute; left:-10pt; }
+  ol.items { margin:12pt 0 6pt; padding-left:22pt; }
+  ol.items > li { margin:0 0 9.1pt; padding-left:3pt; }
+  ol.items.pairs > li { margin-bottom:9.2pt; }
+  ol.roman { list-style:none; margin:12pt 0 6pt; padding-left:22pt; }
+  ol.roman > li { margin:0 0 9.1pt; position:relative; }
+  ol.roman > li > .rn { position:absolute; right:calc(100% + 4pt); }
+  .part { margin:0 0 6.5pt; }
+  .part b.pl { margin-right:4pt; }
+  .sp { margin-top:11pt; }
+  table.bk { border-collapse:collapse; margin:12pt auto 14pt; font-size:10pt; }
+  table.bk th, table.bk td { padding:1pt 9pt; text-align:center; font-weight:400; }
+  table.bk thead tr:first-child th { border-top:.8pt solid #000; padding-top:3pt; }
+  table.bk thead tr:last-child th { border-bottom:.5pt solid #000; padding-bottom:2pt; }
+  table.bk tbody tr:last-child td { border-bottom:.8pt solid #000; padding-bottom:3pt; }
+  table.bk td.l, table.bk th.l { text-align:left; }
+  .disp { text-align:center; margin:10pt 0; }
+  .disp span + span { margin-left:22pt; }
+  .q7fig { display:flex; gap:12pt; align-items:flex-start; margin:14pt 0 14pt 22pt; }
+  .q7fig table.bk { margin:4pt 0 0; font-size:10.95pt; }
+  .q7fig .ideals p { margin:0 0 3pt; }
+  .q7fig .ideals p.gw { margin-bottom:7pt; }
+  .big { font-size:120%; line-height:0; }
+  @media print {
+    .sheet { padding:0; }
+    .q { break-inside:auto; }
+    .q h2 { break-after:avoid; page-break-after:avoid; }
+    .pb { break-before:page; page-break-before:always; margin-top:0; }
+    .q.newpage { break-before:page; page-break-before:always; margin-top:0; }
+    ol.items > li, ol.roman > li, table.bk, .q7fig { break-inside:avoid; page-break-inside:avoid; }
+  }
+</style>
+<style>
+  .part .mk { float:right; margin-left:10pt; }
+  ol.roman.ex > li { margin-bottom:4pt; }
+  .gl { margin:4pt 0 9pt 22pt; position:relative; }
+  .gl .n { position:absolute; left:-25pt; top:0; }
+  .gl .lang { position:absolute; right:0; top:0; font-style:italic; margin:0; }
+  .gl .ws { display:flex; flex-wrap:wrap; column-gap:9pt; row-gap:3pt; }
+  .gl .lang + .ws { padding-right:4.5em; }
+  .gl .w { display:flex; flex-direction:column; white-space:nowrap; }
+  .gl .w .o { font-style:italic; }
+  .gl .ctx { margin-bottom:2pt; }
+  .gl table { border-collapse:collapse; }
+  .gl td { padding:0 9pt 0 0; vertical-align:top; white-space:nowrap; }
+  .gl tr.o td { font-style:italic; }
+  .gl .tr { margin-top:1pt; }
+  .gl .jd { margin-top:1pt; }
+  .wfig { display:flex; gap:26pt; align-items:center; justify-content:center; margin:12pt 0 12pt; }
+  table.grid { border-collapse:collapse; font-size:10pt; }
+  table.grid td, table.grid th { padding:3pt 10pt; text-align:center; font-weight:400; }
+  table.grid td.c { border:.6pt solid #000; width:46pt; height:22pt; font-style:italic; }
+  table.grid th.r { text-align:right; padding-right:8pt; }
+  .doxl div { margin:0 0 1pt; }
+  .entries { border:.6pt solid #000; padding:4pt 10pt 5pt; margin:8pt 0 9pt; }
+  .entries .dl { font-size:10.5pt; line-height:1.22; }
+  .entries .h { font-variant:small-caps; letter-spacing:.06em; margin-bottom:3pt; }
+  .entries div.e { margin:0 0 2pt; }
+  .entries .dl { display:grid; grid-template-columns:max-content 1fr; column-gap:14pt; row-gap:2.5pt; }
+  .entries .dl .t { font-weight:700; }
+  .entries .dl .d p { margin:0; }
+  .entries .dl .d p + p { margin-top:1pt; }
+  .entries .note { font-size:10pt; }
+  .entries .gloss { font-size:10pt; margin-left:9pt; white-space:nowrap; }
+  .entries .gloss::before { content:"("; } .entries .gloss::after { content:")"; }
+  .entries .tree { letter-spacing:.01em; }
+  .entries .h { font-weight:700; }
+  u { text-underline-offset:2pt; }
+</style>
+<style>
+  .help { margin:0 0 6.5pt; }
+  ol.roman.ex > li .tr { display:block; }
+  ol.roman.ex.fr > li { margin-bottom:6pt; }
+  ol.essay { margin:8pt 0 8pt; padding-left:22pt; }
+  ol.essay > li { margin:0 0 6pt; padding-left:3pt; }
+  ol.sub { list-style:none; margin:2pt 0 6pt; padding-left:22pt; }
+  ol.sub > li { position:relative; margin:0 0 4pt; }
+  ol.sub > li > .rn { position:absolute; right:calc(100% + 4pt); }
+  ol.sub > li .mk { float:right; margin-left:10pt; }
+  table.bk.fill td.e { min-width:70pt; }
+  .struct { margin:4pt 0 6pt 22pt; }
+  .struct div { margin:0 0 4pt; }
+  .gl .n { left:auto; right:calc(100% + 4pt); }
+  @media print {
+    .gl, ol.sub > li, .struct, ol.essay > li { break-inside:avoid; page-break-inside:avoid; }
+    p.part, p.help { break-after:avoid; page-break-after:avoid; }
+    .q.keep, .keepd { break-inside:avoid; page-break-inside:avoid; }
+    table.bk, ul.facts, ol.roman.ex > li { break-inside:avoid; page-break-inside:avoid; }
+    .q > h2 { break-after:avoid; page-break-after:avoid; }
+    .q > p { orphans:3; widows:3; }
+    p.part { break-inside:avoid; page-break-inside:avoid; }
+    .entries { break-inside:avoid; page-break-inside:avoid; }
+  }
+</style>
+<style>
+  body, .sheet { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; }
+</style>
+</head>
+<body>
+<!-- Data sources (kept off the paper).
+     (10)-(11) Mandarin: the write-a-letter pair, after Tai (1984), Verbs and times in Chinese, CLS parasession on lexical semantics.
+     (5)-(6) Breaking Dawn Part 2 (2012); (8) constructed.
+     (16)-(19) Eastern Pomo: McLendon (2003), Evidentials in Eastern Pomo, as given in Aikhenvald (2004), Evidentiality.
+     (20)-(22) German: constructed. The conditional test follows the lecture's sollen example.
+     (23)-(24) and the table, Romanian: constructed, on the pattern in Farkas (1992), On the semantics of subjunctive complements.
+     (25)-(30) French: constructed on the pattern of Hacquard (2009), On the interaction of aspect and modal auxiliaries, L&P 32.
+     (31)-(32) Bangla: Lahiri, Modal-Aspect interactions in Bangla, examples 20 and 21.
+     Hidden marker strings are added to the PDF only, after printing, by add_tags.py. They are not in this file. -->
+<div class="sheet">
+
+  <h1 class="paper">Semantics II: Assessment 3</h1>
+  <p class="instr"><b>Instructions.</b> Answer <b>all 5</b> questions (only one of the short essay questions). Show working where appropriate. Use the entries and definitions from the course materials unless a question gives its own.</p>
+  <p class="instr"><b>Generative AI.</b> The use of generative AI is not permitted in this assessment. Do not use any generative AI tool to answer, draft or check any part of your submission. A random sample of students, and any student whose submission raises questions, will be asked to explain their answers in a short conversation after the deadline.</p>
+  <!-- ══ Q1 ══ -->
+  <div class="q">
+    <h2><span>Q1. Counterfactuals and fiction</span><span class="pts">(17 points)</span></h2>
+    <p>Cara did not revise for her exam. It was quiet next door the night before, she slept well, and she failed. A speaker who knows this can accept (1) and reject (2). Assume that (3) is judged to be consistent.</p>
+    <ol class="roman ex">
+      <li><span class="rn">(1)</span>If Cara had revised, she would have passed.</li>
+      <li><span class="rn">(2)</span>If Cara had revised and not slept well, she would have passed.</li>
+      <li><span class="rn">(3)</span>If Cara had revised, she would have passed. But if she had revised and not slept well, she would have failed.</li>
+    </ol>
+    <p class="part sp"><b class="pl">1.1</b> On the strict conditional, <i>if A, C</i> is true iff every accessible <i>A</i>-world is a <i>C</i>-world. What does it predict about (2) for a speaker who accepts (1)? Why are the judgements about (2) and (3) a problem for it?<span class="mk">[4]</span></p>
+    <p class="part sp"><b class="pl">1.2</b> The table gives six worlds, where <i>w</i><sub>0</sub> is the actual world. Count a world as closer to <i>w</i><sub>0</sub> the more of the four propositions it agrees with <i>w</i><sub>0</sub> on. Evaluate (1), (2) and (4) at <i>w</i><sub>0</sub>, giving the closest antecedent worlds each time. Then leave out the column for the party and evaluate (1) again. What does the change show about measuring closeness by counting propositions?<span class="mk">[6]</span></p>
+    <ol class="roman ex">
+      <li><span class="rn">(4)</span>If Cara had not slept well, she might have passed.</li>
+    </ol>
+    <table class="bk">
+      <thead><tr><th></th><th>Cara revises</th><th>Party next door</th><th>Cara sleeps well</th><th>Cara passes</th></tr></thead>
+      <tbody>
+        <tr><td><i>w</i><sub>0</sub></td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+        <tr><td><i>w</i><sub>1</sub></td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+        <tr><td><i>w</i><sub>2</sub></td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+        <tr><td><i>w</i><sub>3</sub></td><td>T</td><td>T</td><td>F</td><td>T</td></tr>
+        <tr><td><i>w</i><sub>4</sub></td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+        <tr><td><i>w</i><sub>5</sub></td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+      </tbody>
+    </table>
+    <div class="entries"><div class="h">Definitions</div>
+      <div class="dl">
+        <div class="t">Min<sub><i>w</i></sub>(<i>p</i>)</div><div class="d"><p>the <i>p</i>-worlds to which no <i>p</i>-world is more similar to <i>w</i>. Here, a world is more similar to <i>w</i><sub>0</sub> the more propositions in the table it agrees with <i>w</i><sub>0</sub> on.</p></div>
+        <div class="t"><i>would</i></div><div class="d"><p>⟦<i>A</i> □→ <i>C</i>⟧<sup><i>w</i></sup> = 1 iff Min<sub><i>w</i></sub>(⟦<i>A</i>⟧) ⊆ ⟦<i>C</i>⟧</p><p class="note">Every closest <i>A</i>-world is a <i>C</i>-world.</p></div>
+        <div class="t"><i>might</i></div><div class="d"><p>⟦<i>A</i> ◇→ <i>C</i>⟧<sup><i>w</i></sup> = 1 iff Min<sub><i>w</i></sub>(⟦<i>A</i>⟧) ∩ ⟦<i>C</i>⟧ ≠ ∅</p><p class="note">At least one closest <i>A</i>-world is a <i>C</i>-world.</p></div>
+      </div>
+    </div>
+    <p class="part sp"><b class="pl">1.3</b> In the <i>Twilight</i> saga film <i>Breaking Dawn Part 2</i> (2012), the Volturi come to destroy the Cullens. The film shows a long battle in which Carlisle dies. It then shows that the battle was a vision. Alice was showing Aro, the leader of the Volturi, what would happen if he attacked. Aro withdraws, and nobody fights. Despite its name, the film never states where the sun rises. Assume (5) is false and (6) and (7) are true.</p>
+    <ol class="roman ex">
+      <li><span class="rn">(5)</span>In <i>Breaking Dawn</i>, Carlisle dies in battle.</li>
+      <li><span class="rn">(6)</span>In <i>Breaking Dawn</i>, if the Volturi had attacked, Carlisle would have died.</li>
+      <li><span class="rn">(7)</span>In <i>Breaking Dawn</i>, the sun rises in the east.</li>
+    </ol>
+    <div class="entries"><div class="h">Two of Lewis’s analyses of truth in fiction</div>
+      <div class="dl">
+        <div class="t"><i>T</i><sub><i>f</i></sub></div><div class="d"><p>the worlds where <i>f</i> is told as a report of known fact</p></div>
+        <div class="t">Analysis 0</div><div class="d"><p>⟦<i>In f</i>, φ⟧<sup><i>w</i></sup> = 1 iff <i>T</i><sub><i>f</i></sub> ⊆ ⟦φ⟧</p><p class="note">φ is true in every world where <i>f</i> is told as known fact.</p></div>
+        <div class="t">Analysis 1</div><div class="d"><p>⟦<i>In f</i>, φ⟧<sup><i>w</i></sup> = 1 iff Min<sub><i>w</i></sub>(<i>T</i><sub><i>f</i></sub>) ⊆ ⟦φ⟧</p><p class="note">φ is true in the <i>T</i><sub><i>f</i></sub>-worlds closest to the actual world.</p></div>
+      </div>
+    </div>
+    <ol class="sub">
+      <li><span class="rn">a.</span>Do Analysis 0 and Analysis 1 make (5) false, though the film shows Carlisle dying? Say why.<span class="mk">[2]</span></li>
+      <li><span class="rn">b.</span>Which of the two analyses makes (7) true? Why?<span class="mk">[2]</span></li>
+      <li><span class="rn">c.</span>(6) contains a counterfactual. Take Analysis 1, so (6) is true iff the counterfactual is true at every world <i>w</i>′ in Min<sub><i>w</i></sub>(<i>T</i><sub><i>f</i></sub>). Closeness for the counterfactual is now measured from the story-world <i>w</i>′, not from the actual world. Using the definition of <i>would</i> in 1.2, say what has to hold at each <i>w</i>′ for (6) to be true. What does Alice’s vision tell the viewer about the worlds closest to <i>w</i>′?<span class="mk">[3]</span></li>
+    </ol>
+  </div>
+
+  <!-- ══ Q2 ══ -->
+  <div class="q">
+    <h2><span>Q2. Aspect</span><span class="pts">(16 points)</span></h2>
+    <p class="part"><b class="pl">2.1</b> For (8) and (9), give the class of the verb phrase (state, activity or accomplishment) and say whether the sentence entails its simple past. Say in a few sentences why the two differ.<span class="mk">[4]</span></p>
+    <ol class="roman ex">
+      <li><span class="rn">(8)</span>At noon, Ben was pushing a pram.</li>
+      <li><span class="rn">(9)</span>At noon, Ben was painting the gate.</li>
+    </ol>
+    <p class="part sp"><b class="pl">2.2</b> The Mandarin suffix <i>-le</i> marks perfective aspect. The verb <i>xiě</i> ‘write’ can be compounded with <i>wán</i> ‘finish’.</p>
+    <div class="gl"><span class="n">(10)</span><div class="lang">Mandarin</div><table><tr class="o"><td>Tā</td><td>zuótiān</td><td>xiě-le</td><td>yì-fēng</td><td>xìn,</td><td>kěshì</td><td>méi</td><td>xiě-wán.</td></tr><tr><td><span class="sc">3sg</span></td><td>yesterday</td><td>write-<span class="sc">pfv</span></td><td>one-<span class="sc">clf</span></td><td>letter</td><td>but</td><td><span class="sc">neg</span></td><td>write-finish</td></tr></table><div class="tr">‘He wrote a letter yesterday, but he didn’t finish writing it.’ Judged fine.</div></div>
+    <div class="gl"><span class="n">(11)</span><table><tr class="o"><td>#Tā</td><td>zuótiān</td><td>xiě-wán-le</td><td>yì-fēng</td><td>xìn,</td><td>kěshì</td><td>méi</td><td>xiě-wán.</td></tr><tr><td><span class="sc">3sg</span></td><td>yesterday</td><td>write-finish-<span class="sc">pfv</span></td><td>one-<span class="sc">clf</span></td><td>letter</td><td>but</td><td><span class="sc">neg</span></td><td>write-finish</td></tr></table><div class="tr">‘He finished writing a letter yesterday, but he didn’t finish writing it.’ Judged a contradiction.</div></div>
+    <ol class="roman ex">
+      <li><span class="rn">(12)</span>#He wrote a letter yesterday, but he didn’t finish it.</li>
+    </ol>
+    <ol class="sub">
+      <li><span class="rn">a.</span>Does <i>xiě-le</i> in (10) entail that the letter was finished? Which form in (11) carries that entailment? How does the English simple past in (12) compare?<span class="mk">[2]</span></li>
+      <li><span class="rn">b.</span>Suppose <i>-le</i> does not entail that the event was completed. Say in words what it could mean instead, and how it would still differ from the English progressive, which does not entail completion either.<span class="mk">[3]</span></li>
+    </ol>
+    <p class="part sp"><b class="pl">2.3</b> Finn wants to reach a lighthouse. In none of these situations does he reach it.</p>
+    <ul class="facts">
+      <li>Situation A. The lighthouse is at the end of a pier. Finn sets out along the pier, and after a few steps a friend calls him back.</li>
+      <li>Situation B. As in A, but a section of the pier ahead has collapsed in the dark. Finn does not know.</li>
+      <li>Situation C. The lighthouse is on a rock forty kilometres out to sea. Finn is a weak swimmer. He swims a few strokes, and a friend calls him back.</li>
+    </ul>
+    <ol class="roman ex">
+      <li><span class="rn">(13)</span>Finn was walking to the lighthouse. Judged true in A and in B.</li>
+      <li><span class="rn">(14)</span>Finn was swimming to the lighthouse. Judged false in C.</li>
+      <li><span class="rn">(15)</span>Finn was walking into the sea. Judged true in B.</li>
+    </ol>
+    <p class="help">Assume a progressive in English is true iff its event goes on to completion in every best world. The best worlds are those where the circumstances of the event hold and it is interrupted as little as possible.</p>
+    <ol class="sub">
+      <li><span class="rn">a.</span>Say how this analysis makes (13) true in A and (14) false in C. Which facts are circumstances, and what is the interruption?<span class="mk">[3]</span></li>
+      <li><span class="rn">b.</span>In B, (13) and (15) are both true of the same steps. Is the gap in the pier among the circumstances for (13)? For (15)? What does this show about the circumstances of an event?<span class="mk">[4]</span></li>
+    </ol>
+  </div>
+
+  <!-- ══ Q3 ══ -->
+  <div class="q">
+    <h2><span>Q3. Evidentials and mood</span><span class="pts">(21 points)</span></h2>
+    <p class="part"><b class="pl">3.1</b> Eastern Pomo, a language of California, has four evidential suffixes. (16) to (19) are four forms of the verb ‘burn’, each with the situation in which it is used. Evidence is direct when the speaker perceived the event, and indirect otherwise. Classify each suffix by its kind of evidence: direct or indirect, then the most specific kind you can name. Then give an English translation of each form that keeps the source of information.<span class="mk">[4]</span></p>
+    <ol class="roman ex">
+      <li><span class="rn">(16)</span><i>pʰa·békʰ-ink’e</i> ‘burned’. The speaker felt the burn.</li>
+      <li><span class="rn">(17)</span><i>pʰa·bék-ine</i> ‘burned’. The speaker did not see it happen, but later saw the burnt remains.</li>
+      <li><span class="rn">(18)</span><i>pʰa·békʰ-·le</i> ‘burned’. Someone told the speaker about it.</li>
+      <li><span class="rn">(19)</span><i>pʰa·bék-a</i> ‘burned’. The speaker saw it burn.</li>
+    </ol>
+    <p class="part sp"><b class="pl">3.2</b> German <i>sollen</i> has a reportative use, as in (20). (21) and (22) are both judged fine.</p>
+    <div class="gl"><span class="n">(20)</span><div class="lang">German</div><table><tr class="o"><td>Anna</td><td>soll</td><td>krank</td><td>sein.</td></tr><tr><td>Anna</td><td><i>sollen</i>.<span class="sc">3sg</span></td><td>ill</td><td>be</td></tr></table><div class="tr">‘Anna is said to be ill.’</div></div>
+    <div class="gl"><span class="n">(21)</span><table><tr class="o"><td>Wenn</td><td>es</td><td>morgen</td><td>regnen</td><td>soll,</td><td>bleiben</td><td>wir</td><td>zu Hause.</td></tr><tr><td>if</td><td>it</td><td>tomorrow</td><td>rain</td><td><i>sollen</i>.<span class="sc">3sg</span></td><td>stay</td><td>we</td><td>at home</td></tr></table><div class="tr">‘If it is said to rain tomorrow, we will stay at home.’</div></div>
+    <div class="gl"><span class="n">(22)</span><table><tr class="o"><td>Anna</td><td>soll</td><td>krank</td><td>sein,</td><td>aber</td><td>ich</td><td>glaube</td><td>es</td><td>nicht.</td></tr><tr><td>Anna</td><td><i>sollen</i>.<span class="sc">3sg</span></td><td>ill</td><td>be</td><td>but</td><td>I</td><td>believe</td><td>it</td><td>not</td></tr></table><div class="tr">‘Anna is said to be ill, but I don’t believe it.’</div></div>
+    <p class="help"><b>Conditional test.</b> Can the evidential occur in an if-clause? The Quechua reportative <i>=si</i> cannot. <b>Disbelief test.</b> Can the speaker go on to deny believing the proposition? With Quechua <i>=si</i> the speaker can. With the St’át’imcets reportative <i>ku7</i> the speaker cannot.</p>
+    <ol class="sub">
+      <li><span class="rn">a.</span>Which test does (21) apply, and which does (22)? What does each result suggest about whether <i>sollen</i> is part of the proposition or modifies the speech act?<span class="mk">[3]</span></li>
+      <li><span class="rn">b.</span>Suppose <i>sollen</i> is a modal, as (21) suggests. For (22) to be consistent, is its modal base what the speaker knows or what has been said? Say why.<span class="mk">[2]</span></li>
+      <li><span class="rn">c.</span>Apply the disbelief test to English <i>must</i> and to <i>reportedly</i>, with <i>Anna is ill</i>. Give your two test sentences with your judgements. Which patterns with <i>sollen</i>?<span class="mk">[3]</span></li>
+    </ol>
+    <p class="part sp"><b class="pl">3.3</b> Romanian marks the subjunctive with the particle <i>să</i> and a subjunctive verb form.</p>
+    <div class="gl"><span class="n">(23)</span><div class="lang">Romanian</div><table><tr class="o"><td>Maria</td><td>crede</td><td>că</td><td>Ion</td><td>pleacă.</td></tr><tr><td>Maria</td><td>believe.<span class="sc">3sg</span></td><td>that</td><td>Ion</td><td>leave.<span class="sc">ind.3sg</span></td></tr></table><div class="tr">‘Maria believes that Ion is leaving.’</div></div>
+    <div class="gl"><span class="n">(24)</span><table><tr class="o"><td>Maria</td><td>vrea</td><td>ca</td><td>Ion</td><td>să</td><td>plece.</td></tr><tr><td>Maria</td><td>want.<span class="sc">3sg</span></td><td>that</td><td>Ion</td><td><span class="sc">sbjv</span></td><td>leave.<span class="sc">sbjv.3sg</span></td></tr></table><div class="tr">‘Maria wants Ion to leave.’</div></div>
+    <table class="bk">
+      <thead><tr><th class="l">Verb</th><th class="l">Mood of the complement</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><i>a crede</i> ‘believe’</td><td class="l">indicative</td></tr>
+        <tr><td class="l"><i>a dori</i> ‘wish’</td><td class="l">subjunctive</td></tr>
+        <tr><td class="l"><i>a regreta</i> ‘regret’</td><td class="l">indicative</td></tr>
+        <tr><td class="l"><i>a-și imagina</i> ‘imagine’</td><td class="l">indicative</td></tr>
+        <tr><td class="l"><i>a cere</i> ‘demand’</td><td class="l">subjunctive</td></tr>
+        <tr><td class="l"><i>a ști</i> ‘know’</td><td class="l">indicative</td></tr>
+        <tr><td class="l"><i>a se bucura</i> ‘be glad’</td><td class="l">indicative</td></tr>
+        <tr><td class="l"><i>a spera</i> ‘hope’</td><td class="l">indicative or subjunctive</td></tr>
+        <tr><td class="l"><i>a vrea</i> ‘want’</td><td class="l">subjunctive</td></tr>
+      </tbody>
+    </table>
+    <div class="entries"><div class="h">Hypotheses</div>
+      <div class="dl">
+        <div class="t">Irrealis</div><div class="d"><p>The subjunctive marks a complement that is <b>not presented as real</b>.</p></div>
+        <div class="t">Truth-based theory</div><div class="d"><p>The complement is <b>indicative</b> iff it is <b>true in every world the verb quantifies over</b>. <span class="note">For <i>imagine</i> these are the worlds the subject imagines, and for the other verbs the subject’s belief worlds. A person who regrets <i>p</i>, or is glad that <i>p</i>, believes <i>p</i>. A person who wishes, demands, hopes for or wants <i>p</i> does not yet believe <i>p</i>.</span></p></div>
+        <div class="t">Comparison-based theory</div><div class="d"><p>The complement is <b>subjunctive</b> iff the verb <b>ranks worlds with an ordering source</b>. <span class="note">Verbs of desire, demand and emotion do. <i>Believe</i>, <i>know</i> and <i>imagine</i> do not.</span></p></div>
+      </div>
+    </div>
+    <ol class="sub">
+      <li><span class="rn">a.</span>Which verbs in the table are a problem for the irrealis hypothesis? Say why.<span class="mk">[2]</span></li>
+      <li><span class="rn">b.</span>For which verbs do the truth-based and the comparison-based theory predict different moods? Which theory does Romanian support? What do the two theories predict for <i>a spera</i>, and what is left unexplained?<span class="mk">[4]</span></li>
+      <li><span class="rn">c.</span>French <i>regretter</i> ‘regret’ takes the subjunctive. Which theory does French support? What does the contrast between French and Romanian show about whether either theory can hold for every language?<span class="mk">[3]</span></li>
+    </ol>
+  </div>
+
+  <!-- ══ Q4 ══ -->
+  <div class="q">
+    <h2><span>Q4. Modals, tense and aspect</span><span class="pts">(16 points)</span></h2>
+    <p>French marks perfective and imperfective aspect in the past. The <i>passé composé</i>, built from <i>avoir</i> ‘have’ and a participle, is perfective, so <i>a pu</i> and <i>a dû</i> are perfective forms of <i>pouvoir</i> ‘can’ and <i>devoir</i> ‘must’. The imperfect <i>pouvait</i> is imperfective. Both verbs have root and epistemic readings.</p>
+    <div class="gl gw"><span class="n">(25)</span><div class="lang">French</div><div class="ws"><span class="w"><span class="o">Anna</span><span class="g">Anna</span></span><span class="w"><span class="o">a</span><span class="g">have.<span class="sc">3sg</span></span></span><span class="w"><span class="o">pu</span><span class="g">can.<span class="sc">ptcp</span></span></span><span class="w"><span class="o">ouvrir</span><span class="g">open.<span class="sc">inf</span></span></span><span class="w"><span class="o">la</span><span class="g">the</span></span><span class="w"><span class="o">porte,</span><span class="g">door</span></span><span class="w"><span class="o">#mais</span><span class="g">but</span></span><span class="w"><span class="o">elle</span><span class="g">she</span></span><span class="w"><span class="o">ne</span><span class="g"><span class="sc">neg</span></span></span><span class="w"><span class="o">l’a</span><span class="g">it=have.<span class="sc">3sg</span></span></span><span class="w"><span class="o">pas</span><span class="g"><span class="sc">neg</span></span></span><span class="w"><span class="o">ouverte.</span><span class="g">open.<span class="sc">ptcp.f</span></span></span></div><div class="tr">‘Anna could-<span class="sc">pfv</span> open the door, #but she didn’t open it.’</div></div>
+    <div class="gl gw"><span class="n">(26)</span><div class="ws"><span class="w"><span class="o">Anna</span><span class="g">Anna</span></span><span class="w"><span class="o">pouvait</span><span class="g">can.<span class="sc">ipfv.3sg</span></span></span><span class="w"><span class="o">ouvrir</span><span class="g">open.<span class="sc">inf</span></span></span><span class="w"><span class="o">la</span><span class="g">the</span></span><span class="w"><span class="o">porte,</span><span class="g">door</span></span><span class="w"><span class="o">mais</span><span class="g">but</span></span><span class="w"><span class="o">elle</span><span class="g">she</span></span><span class="w"><span class="o">ne</span><span class="g"><span class="sc">neg</span></span></span><span class="w"><span class="o">l’a</span><span class="g">it=have.<span class="sc">3sg</span></span></span><span class="w"><span class="o">pas</span><span class="g"><span class="sc">neg</span></span></span><span class="w"><span class="o">ouverte.</span><span class="g">open.<span class="sc">ptcp.f</span></span></span></div><div class="tr">‘Anna could-<span class="sc">ipfv</span> open the door, but she didn’t open it.’</div></div>
+    <div class="gl gw"><span class="n">(27)</span><div class="ws"><span class="w"><span class="o">Ben</span><span class="g">Ben</span></span><span class="w"><span class="o">a</span><span class="g">have.<span class="sc">3sg</span></span></span><span class="w"><span class="o">dû</span><span class="g">must.<span class="sc">ptcp</span></span></span><span class="w"><span class="o">prendre</span><span class="g">take.<span class="sc">inf</span></span></span><span class="w"><span class="o">le</span><span class="g">the</span></span><span class="w"><span class="o">bus</span><span class="g">bus</span></span><span class="w"><span class="o">pour</span><span class="g">for</span></span><span class="w"><span class="o">aller</span><span class="g">go.<span class="sc">inf</span></span></span><span class="w"><span class="o">à</span><span class="g">to</span></span><span class="w"><span class="o">Lyon,</span><span class="g">Lyon</span></span><span class="w"><span class="o">#mais</span><span class="g">but</span></span><span class="w"><span class="o">il</span><span class="g">he</span></span><span class="w"><span class="o">a</span><span class="g">have.<span class="sc">3sg</span></span></span><span class="w"><span class="o">pris</span><span class="g">take.<span class="sc">ptcp</span></span></span><span class="w"><span class="o">le</span><span class="g">the</span></span><span class="w"><span class="o">train.</span><span class="g">train</span></span></div><div class="tr">‘Ben had-to-<span class="sc">pfv</span> take the bus to get to Lyon, #but he took the train.’</div></div>
+    <div class="gl gw"><span class="n">(28)</span><div class="ws"><span class="w"><span class="o">Cara</span><span class="g">Cara</span></span><span class="w"><span class="o">a</span><span class="g">have.<span class="sc">3sg</span></span></span><span class="w"><span class="o">pu</span><span class="g">can.<span class="sc">ptcp</span></span></span><span class="w"><span class="o">rater</span><span class="g">miss.<span class="sc">inf</span></span></span><span class="w"><span class="o">son</span><span class="g">her</span></span><span class="w"><span class="o">train,</span><span class="g">train</span></span><span class="w"><span class="o">comme</span><span class="g">as</span></span><span class="w"><span class="o">elle</span><span class="g">she</span></span><span class="w"><span class="o">a</span><span class="g">have.<span class="sc">3sg</span></span></span><span class="w"><span class="o">pu</span><span class="g">can.<span class="sc">ptcp</span></span></span><span class="w"><span class="o">ne</span><span class="g"><span class="sc">neg</span></span></span><span class="w"><span class="o">pas</span><span class="g"><span class="sc">neg</span></span></span><span class="w"><span class="o">le</span><span class="g">it</span></span><span class="w"><span class="o">rater.</span><span class="g">miss.<span class="sc">inf</span></span></span></div><div class="tr">‘Cara may have missed her train, just as she may not have missed it.’</div></div>
+    <div class="gl gw"><span class="n">(29)</span><div class="ws"><span class="w"><span class="o">Ben</span><span class="g">Ben</span></span><span class="w"><span class="o">a</span><span class="g">have.<span class="sc">3sg</span></span></span><span class="w"><span class="o">dû</span><span class="g">must.<span class="sc">ptcp</span></span></span><span class="w"><span class="o">prendre</span><span class="g">take.<span class="sc">inf</span></span></span><span class="w"><span class="o">le</span><span class="g">the</span></span><span class="w"><span class="o">bus.</span><span class="g">bus</span></span></div></div>
+    <div class="gl gw"><span class="n">(30)</span><div class="ws"><span class="w"><span class="o">Marie</span><span class="g">Marie</span></span><span class="w"><span class="o">a</span><span class="g">have.<span class="sc">3sg</span></span></span><span class="w"><span class="o">dit</span><span class="g">say.<span class="sc">ptcp</span></span></span><span class="w"><span class="o">que</span><span class="g">that</span></span><span class="w"><span class="o">Ben</span><span class="g">Ben</span></span><span class="w"><span class="o">a</span><span class="g">have.<span class="sc">3sg</span></span></span><span class="w"><span class="o">dû</span><span class="g">must.<span class="sc">ptcp</span></span></span><span class="w"><span class="o">prendre</span><span class="g">take.<span class="sc">inf</span></span></span><span class="w"><span class="o">le</span><span class="g">the</span></span><span class="w"><span class="o">bus.</span><span class="g">bus</span></span></div><div class="tr">‘Marie said that Ben must have taken the bus.’</div></div>
+    <p class="part sp"><b class="pl">4.1</b> (29) has a root reading and an epistemic reading. One is natural if the speaker knows how Ben travelled and adds <i>The trains were on strike</i>. The other is natural if the speaker has just found a used bus ticket in Ben’s coat. Give an English paraphrase of each. For each, say whose circumstances or knowledge the modal depends on, and at what time. Whose knowledge does the modal depend on in (30)?<span class="mk">[4]</span></p>
+    <div class="keepd">
+    <p class="part sp"><b class="pl">4.2</b> An actuality entailment is the entailment that the event described under the modal took place.</p>
+    <ol class="sub">
+      <li><span class="rn">a.</span>Complete the table for French, using the French data in (25) to (28). Write <i>yes</i> or <i>no</i> in each cell and cite the example it comes from.<span class="mk">[3]</span></li>
+    </ol>
+    <table class="bk fill">
+      <thead><tr><th class="l">Actuality entailment?</th><th>Perfective</th><th>Imperfective</th></tr></thead>
+      <tbody>
+        <tr><td class="l">Root</td><td class="e"></td><td class="e"></td></tr>
+        <tr><td class="l">Epistemic</td><td class="e"></td><td class="e">(no data)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="part sp">Bangla is an Indo-Aryan language, spoken mainly in Bangladesh and in the Indian state of West Bengal. Like French, it marks perfective and imperfective aspect. In (31) and (32) the aspect is marked on the modal <i>par-</i> ‘can’ itself.</p>
+    <div class="gl"><span class="n">(31)</span><div class="lang">Bangla</div><table><tr class="o"><td>Antara</td><td>naʧ-t̪e</td><td>par-∅-l-o,</td><td>(#kint̪u</td><td>naʧ-∅-l-o</td><td>na).</td></tr><tr><td>Antara</td><td>dance-<span class="sc">inf</span></td><td>can-<span class="sc">pfv-pst-3</span></td><td>(#but</td><td>dance-<span class="sc">pfv-pst-3</span></td><td>not)</td></tr></table><div class="tr">‘Antara was able to dance (#but didn’t dance).’</div></div>
+    <div class="gl"><span class="n">(32)</span><table><tr class="o"><td>Antara</td><td>naʧ-t̪e</td><td>par-t̪-o,</td><td>(kint̪u</td><td>naʧ-∅-l-o</td><td>na).</td></tr><tr><td>Antara</td><td>dance-<span class="sc">inf</span></td><td>can-<span class="sc">ipfv.pst-3</span></td><td>(but</td><td>dance-<span class="sc">pfv-pst-3</span></td><td>not)</td></tr></table><div class="tr">‘Antara could dance (but didn’t dance).’</div></div>
+    <ol class="sub">
+      <li><span class="rn">b.</span>Does Bangla <i>par-</i> fit the pattern in your table? Say which cell (31) belongs in and which (32) belongs in.<span class="mk">[2]</span></li>
+    </ol>
+    <p class="part sp"><b class="pl">4.3</b> Use the structures below to explain, in words, why (25) entails that Anna opened the door and (28) does not entail that Cara missed her train. Say for each in which world PFV puts its event.<span class="mk">[4]</span></p>
+    <div class="entries"><div class="h">Structures</div>
+      <div class="dl">
+        <div class="t">Root reading</div><div class="d"><p><span class="tree">[ PAST [ PFV [ Mod VP ] ] ]</span> <span class="gloss">aspect above the modal</span></p></div>
+        <div class="t">Epistemic reading</div><div class="d"><p><span class="tree">[ Mod [ PAST [ PFV VP ] ] ]</span> <span class="gloss">the modal above tense and aspect</span></p></div>
+        <div class="t">PFV</div><div class="d"><p>There is an event inside the topic time, in the world where PFV is evaluated.</p></div>
+        <div class="t">Event identification</div><div class="d"><p>An event in two worlds that is a <i>P</i> event in one is a <i>P</i> event in the other.</p></div>
+      </div>
+    </div>
+    <p class="part sp"><b class="pl">4.4</b> English does not mark perfective and imperfective aspect on <i>was able to</i> or <i>had to</i>. Write a pair of English sentences of your own with one of them, one with an actuality entailment and one without. Use a continuation to show the difference. What does the work in your pair that aspect does in French?<span class="mk">[3]</span></p>
+  </div>
+
+  <!-- ══ Q5 ══ -->
+  <div class="q newpage">
+    <h2><span>Q5. Essay</span><span class="pts">(30 points)</span></h2>
+    <p>Answer <b>one</b> of the four questions below in one contiguous essay of at most 1000 words. The ideas and theories in brackets are meant as guidance on things to think about when addressing the question. You are not required to address all of them, or even any of them.</p>
+    <ol class="essay">
+      <li>Is truth in a fiction a kind of counterfactual truth? (similarity to the actual world, what a story’s first readers believed, impossible stories, unreliable narrators)</li>
+      <li>Is the progressive a modal? (the imperfective paradox, interrupted events, events that were never going to be completed, one event under two descriptions)</li>
+      <li>Are evidentials epistemic modals? (evidence as a modal base, variable force, reports the speaker does not believe, evidentials in if-clauses)</li>
+      <li>What does the subjunctive mark? (wanting and believing, emotive factives, comparing alternatives, variation across the Romance languages)</li>
+    </ol>
+  </div>
+
+</div>
+</body>
+</html>

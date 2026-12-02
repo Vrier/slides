@@ -101,6 +101,7 @@ window.PDF_LIST = {
   "weeks-semantics1/week-12/handout.html": "ca6d1f80922f5268",
   "weeks-semantics1/week-12/readings.html": "8a2adf65edf83d9c",
   "weeks-semantics2/assessments/liu33008-a1.html": "4c583a074864214f",
+  "weeks-semantics2/assessments/liu33008-a3.html": "2ea66fe5534797ca",
   "weeks-semantics2/overview-liu33008.html": "60e6e650da3a837c",
   "weeks-semantics2/semantics-i-exercises.html": "fc6366f78f563002",
   "weeks-semantics2/semantics-i-summary.html": "2a3d5fbcc2ee9bf4",
