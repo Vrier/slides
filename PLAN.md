@@ -1551,6 +1551,12 @@ what the next session must know)*
   theme (worlds and modals, attitudes, fiction and conditionals, tense and aspect, evidentials and mood), initials where
   no portrait is in the repo; rows revealed one per build. Portrait crops in week-12/images/tl/, from the week 2, 3, 4,
   9, 10 and 12 portraits.
+- 2 Dec, two closing slides from Kratzer (2013), "Modality for the 21st century" (Anderson, Moeschler & Reboul
+  eds., The Language-Cognition Interface, Droz: 179-199; the copy Thomas supplied is the pre-proceedings, paginated
+  181-201), after the timeline and before Concepts and skills, as rail group Modality for the 21st century. Modal
+  anchors: Lewis's sorcerer, (35) This glass is fragile vs (36) This glass can break easily, the anchor of each and
+  the worlds projected from it, the Modal Anchor Hypothesis. Factual and content modality: [[can]] with f_fact(s), the
+  two domain-fixing functions, German reportative sollen (37), Hacquard's events as one kind of anchor.
 - To check against the published papers: the Hindi transliteration in (20) and (21) (Bhatt 1999); the example
   numbers taken from Hacquard's Sinn und Bedeutung 11 paper where the 2010 article was not to hand; the gloss line of
   Bulgarian (25) (Hacquard 2020, ex. 40c), written by analogy with (40a); the English judgements on (3), which follow

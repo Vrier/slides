@@ -616,6 +616,12 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
   .tlkey .tlk{ display:inline-flex; align-items:center; gap:10px; }
   .tlkey i{ width:18px; height:18px; border-radius:50%; display:inline-block; }
   .tfg .lbp{ font-family:var(--sans); font-size:27px; font-weight:700; letter-spacing:.04em; fill:var(--lens); }
+  .wtab.anc{ grid-template-columns:230px 470px 1fr; margin:8px 0 6px; }
+  .wtab.anc > div:not(.h){ font-size:31px; padding:7px 14px; }
+  .wtab.anc .w{ font-weight:700; } .wtab.anc .w em{ font-weight:700; }
+  .eg .ex .jg{ font-family:var(--sans); font-style:normal; font-size:22px; color:var(--tcd-grey-100); margin-left:28px; }
+  .qctx.kr{ font-size:31px; margin:0 0 10px; }
+  .parts.kr > div{ font-size:31px; }
   .wtab.bind{ grid-template-columns:1.25fr 1fr 1fr .8fr; }
   .wtab.bind > div:not(.h){ font-size:33px; padding:7px 14px; }
   .egpanel .fx.sm3{ font-size:31px; }
@@ -1787,7 +1793,55 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 </section>
 
 
-<section class="slide" data-label="Concepts and skills" data-screen-label="53">
+<section class="slide" data-label="Formal ·Modal anchors" data-screen-label="53">
+  <div class="b-slide pal-a lens-formal dB" data-sec="anc">
+    <aside class="mrail"></aside>
+    <div class="b-main dB dense">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal</div>
+      <h2 class="b-h">Modal anchors</h2>
+      <div class="qctx kr" data-step="1">A sorcerer guards a fragile glass. If it is ever struck, his spell stops it breaking.</div>
+      <div class="egpanel" data-step="2" style="margin:2px 0 8px">
+        <div class="eg"><span class="no">(35)</span><span class="ex">This glass is fragile.<span class="jg">True</span></span></div>
+        <div class="eg"><span class="no">(36)</span><span class="ex">This glass can break easily.<span class="jg">False on one reading</span></span></div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="3"><div class="tx tight"><strong class="ld">Anchor</strong>: the part of the world of evaluation that a modal domain is projected from.</div></div>
+      <div class="wtab anc" data-step="4">
+        <div class="h"></div><div class="h">Anchor</div><div class="h">Worlds in the domain</div>
+        <div class="w"><em>fragile</em> <span class="xr">(35)</span></div><div>the glass</div><div>a counterpart of the glass; the sorcerer may be absent</div>
+        <div class="w"><em>can</em> <span class="xr">(36)</span></div><div>the glass and its circumstances</div><div>counterparts of the glass and the sorcerer</div>
+      </div>
+      <div class="erow nolb" data-step="5"><div class="tx tight"><strong class="ld">Modal Anchor Hypothesis</strong>: a modal expression&rsquo;s anchor is one of its arguments. <em>fragile</em>: its subject. <em>can</em>, a raising verb: its situation argument.</div></div>
+      <div class="srcline">Kratzer (2013), &ldquo;Modality for the 21st century&rdquo;, in Anderson, Moeschler &amp; Reboul (eds.), <em>The Language&ndash;Cognition Interface</em>, Droz: 179&ndash;199: (35), (36); Lewis (1997), &ldquo;Finkish dispositions&rdquo;, <em>Philosophical Quarterly</em> 47.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-label="Formal ·Factual and content modality" data-screen-label="54">
+  <div class="b-slide pal-a lens-formal dB" data-sec="fcm">
+    <aside class="mrail"></aside>
+    <div class="b-main dB dense">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal</div>
+      <h2 class="b-h">Factual and content modality</h2>
+      <div class="egpanel" data-step="1" style="margin:4px 0 6px">
+        <div class="fx sm2">\(\sem{\textit{can}} = \lambda p.\ \lambda s.\ \exists w\,(w \in f_{\mathrm{fact}}(s) \wedge p(w))\)</div>
+      </div>
+      <div class="parts kr" data-step="2">
+        <div class="pl">\(f_{\mathrm{fact}}(a)\)<small>factual</small></div><div>The worlds with a counterpart of \(a\). Anchors: an individual <span class="xr">(35)</span>, a situation <span class="xr">(36)</span>, the actual past.</div>
+        <div class="pl">\(f_{\mathrm{content}}(a)\)<small>content</small></div><div>The worlds compatible with the content of \(a\). Anchors with content only: a book, a newspaper <span class="xr">(37)</span>, a belief, a speech event.</div>
+      </div>
+      <div class="egpanel" data-step="3" style="margin:6px 0 6px">
+        <div class="eg"><span class="no">(37)</span><span class="ex" style="font-style:normal"><span class="igl sm"><span class="wd2"><b>Der</b><i>the</i></span><span class="wd2"><b>Hampshire</b><i>Hampshire</i></span><span class="wd2"><b>Gazette</b><i>Gazette</i></span><span class="wd2"><b>nach</b><i>according</i></span><span class="wd2"><b>soll</b><i><span class="sc2">soll</span></i></span><span class="wd2"><b>Clyde</b><i>Clyde</i></span><span class="wd2"><b>geheiratet</b><i>married</i></span><span class="wd2"><b>haben.</b><i>have</i></span></span><span class="tr">&lsquo;According to the Hampshire Gazette, Clyde supposedly got married.&rsquo;</span></span></div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="4"><div class="tx tight"><strong class="ld"><em>sollen</em></strong>: <span class="xr">(37)</span> is true just in case Clyde married in every world compatible with the Gazette.</div></div>
+      <div class="erow nolb" data-step="5"><div class="tx tight"><strong class="ld">Kratzer (2013)</strong>: Hacquard&rsquo;s events are one kind of anchor. Any expression with an individual, event or situation argument can introduce a modal domain.</div></div>
+      <div class="srcline">Kratzer (2013), &ldquo;Modality for the 21st century&rdquo;: (37); Arregui (2009), <em>Linguistics and Philosophy</em> 32; Hacquard (2010), <em>Natural Language Semantics</em> 18.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-label="Concepts and skills" data-screen-label="55">
   <div class="b-slide pal-a dB" data-sec="cs2">
     <aside class="mrail"></aside>
     <div class="b-main dB">
@@ -1825,7 +1879,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
    Same pattern as weeks-semantics2/week-02 and week-04. */
 (function () {
   var TITLES = {
-    cs:"Concepts and skills", road:"Roadmap", rd:"Readings", cs2:"Concepts and skills", rc1:"Worlds and modals", rc2:"Attitudes", rc3:"Fiction and conditionals", rc4:"Aspect, evidentials and mood", two:"Two readings of a past modal", cur:"The time of the modal base", er:"Epistemic and root modals", tir:"Time and individual relativity", tpo:"Temporal perspective and orientation", ori:"Orientation and the complement", ae:"Actuality entailments", flav:"Root flavours and epistemic modals", pri:"Prior", crt:"Cartographic syntax", cqh:"Cinque's functional heads", cin:"Cinque's hierarchy", bch:"Bhatt, Condoravdi, Hacquard", hin:"Actuality entailments in Hindi", cat:"Actuality entailments in Catalan", bul:"Actuality entailments in Bulgarian", wals:"The future tense", fut:"Futures about the present", prs:"Presents about the future", ent:"Tense, aspect and modal", pos:"Two positions for a modal", sct:"Scope and time", pm:"The perfect and the modal", aom:"Aspect above the modal", same:"The same event in two worlds", moa:"Modal above tense and aspect", ipf:"The imperfective", woe:"The world of the event", mbe:"Modal bases from events", bind:"Speech, attitude and verb-phrase events", ww:"Will and would", went:"An entry for will", futr:"The futurate", past:"The past as a modal", nota:"Other notations", mod:"The module", tl:"The module, 1892 to 2010", bey:"Modal analyses beyond the module"
+    cs:"Concepts and skills", road:"Roadmap", rd:"Readings", cs2:"Concepts and skills", rc1:"Worlds and modals", rc2:"Attitudes", rc3:"Fiction and conditionals", rc4:"Aspect, evidentials and mood", two:"Two readings of a past modal", cur:"The time of the modal base", er:"Epistemic and root modals", tir:"Time and individual relativity", tpo:"Temporal perspective and orientation", ori:"Orientation and the complement", ae:"Actuality entailments", flav:"Root flavours and epistemic modals", pri:"Prior", crt:"Cartographic syntax", cqh:"Cinque's functional heads", cin:"Cinque's hierarchy", bch:"Bhatt, Condoravdi, Hacquard", hin:"Actuality entailments in Hindi", cat:"Actuality entailments in Catalan", bul:"Actuality entailments in Bulgarian", wals:"The future tense", fut:"Futures about the present", prs:"Presents about the future", ent:"Tense, aspect and modal", pos:"Two positions for a modal", sct:"Scope and time", pm:"The perfect and the modal", aom:"Aspect above the modal", same:"The same event in two worlds", moa:"Modal above tense and aspect", ipf:"The imperfective", woe:"The world of the event", mbe:"Modal bases from events", bind:"Speech, attitude and verb-phrase events", ww:"Will and would", went:"An entry for will", futr:"The futurate", past:"The past as a modal", nota:"Other notations", mod:"The module", tl:"The module, 1892 to 2010", bey:"Modal analyses beyond the module", anc:"Modal anchors", fcm:"Factual and content modality"
   };
   var GROUPS = [
     { t:"Introduction", sc:null, keys:["cs","road","rd"] },
@@ -1836,6 +1890,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
     { t:"The future", sc:"--lens-emp", keys:["wals","fut","prs"] },
     { t:"Formal", sc:"--lens-for", keys:["ent","pos","sct","pm","aom","same","moa","ipf","woe","mbe","bind","ww","went","futr","past","nota"] },
     { t:"The module", sc:null, keys:["mod","bey","tl"] },
+    { t:"Modality for the 21st century", sc:"--lens-for", keys:["anc","fcm"] },
     { t:"Concepts and skills", sc:null, keys:["cs2"] }
   ];
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
