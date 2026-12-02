@@ -1546,6 +1546,11 @@ what the next session must know)*
   now named as aspect above the modal (root reading) and the modal above tense and aspect (epistemic reading), in the
   handout definitions, section and slide titles; the handout says where PFV puts its event under each reading. Handout
   now 7 pages (Exercise 2 kept on one page).
+- 2 Dec, new closing slide, The module, 1892 to 2010 (before Concepts and skills; replaces Modal analyses, 1912 to
+  2010): a two-row timeline of 22 figures and works from Frege 1892 to Hacquard 2010, portraits in coloured rings by
+  theme (worlds and modals, attitudes, fiction and conditionals, tense and aspect, evidentials and mood), initials where
+  no portrait is in the repo; rows revealed one per build. Portrait crops in week-12/images/tl/, from the week 2, 3, 4,
+  9, 10 and 12 portraits.
 - To check against the published papers: the Hindi transliteration in (20) and (21) (Bhatt 1999); the example
   numbers taken from Hacquard's Sinn und Bedeutung 11 paper where the 2010 article was not to hand; the gloss line of
   Bulgarian (25) (Hacquard 2020, ex. 40c), written by analogy with (40a); the English judgements on (3), which follow
