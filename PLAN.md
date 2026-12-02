@@ -1541,6 +1541,11 @@ what the next session must know)*
   worlds by counting agreements, which makes the Example sentence false; Fine 1975 and Lewis 1979 on why); section 1
   gains Counterfactual in a fiction and Exercise 2(e), (f) on a counterfactual inside The Lord of the Rings, with
   closeness measured from the story worlds (Frodo's failure at the Crack of Doom). Week 8 handout now 10 pages.
+- 2 Dec, week 12 wording matched to Assessment 3 Q4: actuality entailment defined neutrally (the entailment that the
+  event described under the modal took place), with the perfective-root pattern stated as a finding; low and high modal
+  now named as aspect above the modal (root reading) and the modal above tense and aspect (epistemic reading), in the
+  handout definitions, section and slide titles; the handout says where PFV puts its event under each reading. Handout
+  now 7 pages (Exercise 2 kept on one page).
 - To check against the published papers: the Hindi transliteration in (20) and (21) (Bhatt 1999); the example
   numbers taken from Hacquard's Sinn und Bedeutung 11 paper where the 2010 article was not to hand; the gloss line of
   Bulgarian (25) (Hacquard 2020, ex. 40c), written by analogy with (40a); the English judgements on (3), which follow
