@@ -1535,6 +1535,12 @@ what the next session must know)*
   photo (supplied by Thomas) and no topic label on that question slide; the Presents about the future examples come in
   one by one, "With will, all three are fine" cut. Examples renumbered to end at (34). sem2-meta lens text updated.
   Lecture build PDF (one page per reveal) made by capture, not in the repo.
+- 2 Dec, Assessment 3 checked against the taught materials. Q2 (week 10), Q3 (week 11 deck) and Q4 (week 12) are
+  covered. Q1 had two gaps, filled in the week 8 handout and answers: section 0 gains Strict conditional and Similarity
+  by counting definitions and Exercise 1(b) to (d) (strengthening against a strict conditional; ranking the match
+  worlds by counting agreements, which makes the Example sentence false; Fine 1975 and Lewis 1979 on why); section 1
+  gains Counterfactual in a fiction and Exercise 2(e), (f) on a counterfactual inside The Lord of the Rings, with
+  closeness measured from the story worlds (Frodo's failure at the Crack of Doom). Week 8 handout now 10 pages.
 - To check against the published papers: the Hindi transliteration in (20) and (21) (Bhatt 1999); the example
   numbers taken from Hacquard's Sinn und Bedeutung 11 paper where the 2010 article was not to hand; the gloss line of
   Bulgarian (25) (Hacquard 2020, ex. 40c), written by analogy with (40a); the English judgements on (3), which follow
