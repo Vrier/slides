@@ -616,6 +616,9 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
   .tlkey .tlk{ display:inline-flex; align-items:center; gap:10px; }
   .tlkey i{ width:18px; height:18px; border-radius:50%; display:inline-block; }
   .tfg .lbp{ font-family:var(--sans); font-size:27px; font-weight:700; letter-spacing:.04em; fill:var(--lens); }
+  .wtab.cmp{ grid-template-columns:150px 1fr; margin:4px 0 8px; }
+  .wtab.cmp > div{ font-size:29px; padding:6px 14px; }
+  .wtab.cmp .w{ font-family:var(--sans); font-weight:700; font-size:24px; color:var(--lens-for); }
   .wtab.anc{ grid-template-columns:230px 470px 1fr; margin:8px 0 6px; }
   .wtab.anc > div:not(.h){ font-size:31px; padding:7px 14px; }
   .wtab.anc .w{ font-weight:700; } .wtab.anc .w em{ font-weight:700; }
@@ -756,7 +759,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
         <div class="stop lens-historical"><div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></div><span class="lab">Historical</span></div><div class="track"></div><ul class="rmb"><li>Prior</li><li>Cartographic syntax</li><li>Cinque&rsquo;s functional heads</li><li>Cinque&rsquo;s hierarchy</li><li>Bhatt, Condoravdi, Hacquard</li></ul></div>
         <div class="stop lens-typological"><div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></div><span class="lab">Typological</span></div><div class="track"></div><ul class="rmb"><li>Actuality entailments in Hindi</li><li>Actuality entailments in Catalan</li><li>Actuality entailments in Bulgarian</li></ul></div>
         <div class="stop lens-empirical"><div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></div><span class="lab">The future</span></div><div class="track"></div><ul class="rmb"><li>The future tense</li><li>Futures about the present</li><li>Presents about the future</li></ul></div>
-        <div class="stop lens-formal"><div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></div><span class="lab">Formal</span></div><div class="track"></div><ul class="rmb"><li>Tense, aspect and modal</li><li>Two positions for a modal</li><li>Scope and time</li><li>The perfect and the modal</li><li>Aspect above the modal</li><li>The same event in two worlds</li><li>Modal above tense and aspect</li><li>The imperfective</li><li>The world of the event</li><li>Modal bases from events</li><li>Speech, attitude and verb-phrase events</li><li>Will and would</li><li>An entry for will</li><li>Other notations</li></ul></div>
+        <div class="stop lens-formal"><div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></div><span class="lab">Formal</span></div><div class="track"></div><ul class="rmb"><li>Tense, aspect and modal</li><li>Two positions for a modal</li><li>Scope and time</li><li>The perfect and the modal</li><li>Aspect above the modal</li><li>The same event in two worlds</li><li>Modal above tense and aspect</li><li>The imperfective</li><li>The world of the event</li><li>Modal bases from events</li><li>Speech, attitude and verb-phrase events</li><li>Composing the root reading</li><li>Will and would</li><li>An entry for will</li><li>Other notations</li></ul></div>
       </div>
     </div>
   </div>
@@ -1383,9 +1386,10 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
         <div class="fx sm2 lft">PAST: \(T &lt; S\) &emsp;&emsp;&emsp; \(\sem{\mathrm{PFV}}^{w} = \lambda P.\,\lambda t.\ \exists e\,[\,e \text{ in } w \wedge E \subseteq t \wedge P(e)\,]\)</div>
         <div class="fx sm2 lft">\(\sem{\textit{can}}^{w} = \lambda p.\ \exists w' \in \textstyle\bigcap f(w):\ p(w')\) &emsp;&emsp;&emsp; \(\sem{\textit{must}}^{w} = \lambda p.\ \forall w' \in \textstyle\bigcap f(w):\ p(w')\)</div>
       </div>
-      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx"><strong class="ld">Tense and aspect</strong>: PAST puts the topic time T before S. PFV puts the event time E inside T, in world <em>w</em>.</div></div>
-      <div class="erow nolb" data-step="3"><div class="tx"><strong class="ld">Modals</strong>: <em>can</em> and <em>must</em> quantify over the modal base \(\bigcap f(w)\). No ordering source.</div></div>
-      <div class="erow nolb" data-step="4"><div class="tx"><strong class="ld">Verb phrase</strong>: \(\mathrm{lift}(j, e, w)\), <em>e</em> is a lifting of the table by Jane in <em>w</em>.</div></div>
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx"><strong class="ld">Times</strong>: S is the speech time. T, the topic time, is the time the sentence is about. E is the time the event takes up.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx"><strong class="ld">Tense and aspect</strong>: PAST puts the topic time T before S. PFV puts the event time E inside T, in world <em>w</em>.</div></div>
+      <div class="erow nolb" data-step="4"><div class="tx"><strong class="ld">Modals</strong>: <em>can</em> and <em>must</em> quantify over the modal base \(\bigcap f(w)\), the worlds where every proposition in \(f(w)\) is true. No ordering source.</div></div>
+      <div class="erow nolb" data-step="5"><div class="tx"><strong class="ld">Verb phrase</strong>: \(\mathrm{lift}(j, e, w)\), <em>e</em> is a lifting of the table by Jane in <em>w</em>.</div></div>
       <div class="srcline">Kratzer (1981), &ldquo;The notional category of modality&rdquo;; Kratzer (1998), <em>SALT</em> 8; Hacquard (2009), <em>Linguistics and Philosophy</em> 32.</div>
     </div>
   </div>
@@ -1423,8 +1427,8 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
         <div class="fx sm3 lft"><span class="xr">(3)</span>&ensp; high &ensp; \(\forall w' \in \textstyle\bigcap f(w_0, S):\ T &lt; S \ \wedge\ \text{Anne takes the train at } T \text{ in } w'\)</div>
       </div>
       <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx"><strong class="ld">Modal base at a time</strong>: \(f(w, t)\), the circumstances or the evidence in \(w\) at \(t\).</div></div>
-      <div class="erow nolb" data-step="3"><div class="tx"><strong class="ld">Low modal</strong>: tense above the modal, base at T. Past perspective, the root reading <span class="xr">(2)</span>.</div></div>
-      <div class="erow nolb" data-step="4"><div class="tx"><strong class="ld">High modal</strong>: no tense above, base at S. PAST in the complement gives past orientation <span class="xr">(3)</span>.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx"><strong class="ld">Low modal</strong>: tense above the modal, base at T. Past perspective, the root reading <span class="xr">(2)</span>: Anne&rsquo;s circumstances back then required the train.</div></div>
+      <div class="erow nolb" data-step="4"><div class="tx"><strong class="ld">High modal</strong>: no tense above, base at S. PAST in the complement gives past orientation <span class="xr">(3)</span>: the evidence now points to a past train journey.</div></div>
       <div class="srcline">Condoravdi (2002), &ldquo;Temporal interpretation of modals&rdquo;; Hacquard (2010), <em>Natural Language Semantics</em> 18.</div>
     </div>
   </div>
@@ -1467,6 +1471,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
         <div class="fx sm3 lft">\(\sem{\mathrm{TP}}^{w_0} = 1\) iff \(\exists e\,[\,e \text{ in } w_0 \wedge E \subseteq T \wedge\ \exists w' \in \textstyle\bigcap f(w_0):\ \mathrm{lift}(j, e, w')\,]\), with \(T &lt; S\)</div>
       </div>
       <div class="erow nolb" style="border-top:none" data-step="3"><div class="tx"><strong class="ld">Aspect above the modal</strong>: PFV outside the modal puts its event in \(w_0\). In some accessible \(w'\) that event is a lifting by Jane.</div></div>
+      <div class="erow nolb" data-step="4"><div class="tx"><strong class="ld">ModP</strong>: a property of events. The modal leaves its event open, and PFV binds it, inside T and before S.</div></div>
       <div class="srcline">Hacquard (2009), <em>Linguistics and Philosophy</em> 32.</div>
     </div>
   </div>
@@ -1493,6 +1498,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
       </svg>
       <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx"><strong class="ld">Event identification</strong>: an event in two worlds that is a P event in one is a P event in the other.</div></div>
       <div class="erow nolb" data-step="3"><div class="tx"><strong class="ld">Entailment</strong>: the event of <span class="xr">(11)</span> is in \(w_0\) and a lifting by Jane in \(w'\), so in \(w_0\) too.</div></div>
+      <div class="erow nolb" data-step="4"><div class="tx"><strong class="ld">Actuality entailment</strong>: <span class="xr">(11)</span> entails that Jane lifted the table.</div></div>
       <div class="srcline">Hacquard (2009), <em>Linguistics and Philosophy</em> 32.</div>
     </div>
   </div>
@@ -1514,6 +1520,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
       </div>
       <div class="erow nolb" style="border-top:none" data-step="3"><div class="tx"><strong class="ld">Epistemic reading</strong>: PFV inside the modal puts the escape in \(w'\). Nothing about \(w_0\), no entailment.</div></div>
       <div class="erow nolb" data-step="4"><div class="tx"><strong class="ld">Root reading</strong>: aspect above the modal. Anne was able to escape, and did.</div></div>
+      <div class="erow nolb" data-step="5"><div class="tx"><strong class="ld">Scope</strong>: with the modal on top, tense and aspect are evaluated in each accessible world \(w'\).</div></div>
       <div class="srcline">Hacquard (2007), <em>Sinn und Bedeutung</em> 11: (33); Hacquard (2009), <em>Linguistics and Philosophy</em> 32.</div>
     </div>
   </div>
@@ -1533,7 +1540,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
         <div class="fx sm3 lft">[<sub>TP</sub> PAST [ GEN [<sub>ModP</sub> <em>can</em> [<sub>VP</sub> Jane lift this table]]]]</div>
         <div class="fx sm3 lft">\(\forall e\,[\,e \text{ is normal from } w_0 \text{ at } T \ \rightarrow\ \exists w' \in \textstyle\bigcap f(w_0):\ \mathrm{lift}(j, e, w')\,]\), with \(T &lt; S\)</div>
       </div>
-      <div class="erow nolb" style="border-top:none" data-step="3"><div class="tx tight"><strong class="ld">Imperfective</strong>: a modal operator of its own. In <span class="xr">(12)</span>, GEN over the events normal from \(w_0\).</div></div>
+      <div class="erow nolb" style="border-top:none" data-step="3"><div class="tx tight"><strong class="ld">Imperfective</strong>: a modal operator of its own. In <span class="xr">(12)</span>, GEN over the events normal from \(w_0\). GEN quantifies over the events that would normally occur, as in a habitual.</div></div>
       <div class="erow nolb" data-step="4"><div class="tx tight"><strong class="ld">GEN over the modal</strong>: each such event is a lifting by Jane in some accessible world. None need be in \(w_0\). No entailment.</div></div>
       <div class="erow nolb" data-step="5"><div class="tx tight"><strong class="ld">The progressive</strong>: another such operator. Its event need only culminate in the best worlds.</div></div>
       <div class="srcline">Hacquard (2009), <em>Linguistics and Philosophy</em> 32; Bhatt (1999), <em>Covert Modality in Non-finite Contexts</em>.</div>
@@ -1557,7 +1564,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
         <text class="lbss" x="1146" y="78" text-anchor="middle">ModP</text><line class="ln" x1="1146" y1="90" x2="1074" y2="127"/><line class="ln" x1="1146" y1="90" x2="1218" y2="127"/><text class="lbls" x="1074" y="158" text-anchor="middle">can</text><text class="lbss" x="1218" y="158" text-anchor="middle">TP</text><line class="ln" x1="1218" y1="170" x2="1146" y2="207"/><line class="ln" x1="1218" y1="170" x2="1290" y2="207"/><text class="lbss" x="1146" y="238" text-anchor="middle">PAST</text><text class="lbss" x="1290" y="238" text-anchor="middle">AspP</text><line class="ln" x1="1290" y1="250" x2="1218" y2="287"/><line class="ln" x1="1290" y1="250" x2="1362" y2="287"/><text class="lbss" x="1218" y="318" text-anchor="middle">PFV</text><text class="nt" x="1177" y="318" text-anchor="end"><tspan font-style="italic">e</tspan> in <tspan font-style='italic'>w′</tspan></text><text class="lbss" x="1362" y="318" text-anchor="middle">VP</text><text class="lbis" x="1362" y="354" text-anchor="middle">Anne escape</text>
       </svg>
       <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight"><strong class="ld">Aspect</strong>: binds the event and fixes its world. Above the modal, PFV puts it in \(w_0\). GEN takes the events normal from \(w_0\).</div></div>
-      <div class="erow nolb" data-step="3"><div class="tx tight"><strong class="ld">Modal above aspect</strong>: in <span class="xr">(33)</span> the event is in a world of the modal base.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight"><strong class="ld">Modal above aspect</strong>: in <span class="xr">(33)</span> the event is in a world of the modal base. Nothing follows about \(w_0\).</div></div>
       <div class="srcline">Hacquard (2009), <em>Linguistics and Philosophy</em> 32; Hacquard (2010), <em>Natural Language Semantics</em> 18.</div>
     </div>
   </div>
@@ -1577,7 +1584,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
         <div class="pl">\(f_{\mathrm{epi}}(e)\)<small>epistemic</small></div><div>The content of \(e\). A speech event or a belief state has content: what its holder believes at its time.</div>
         <div class="pl">\(f_{\mathrm{circ}}(e)\)<small>circumstantial</small></div><div>The circumstances of \(e\): the properties of its participants, at its place and time.</div>
       </div>
-      <div class="erow nolb" style="border-top:none" data-step="3"><div class="tx"><strong class="ld">Hacquard (2010)</strong>: the modal base is computed from an event. Its participants and running time supply the person and the time. Kratzer&rsquo;s <em>f</em> takes a world.</div></div>
+      <div class="erow nolb" style="border-top:none" data-step="3"><div class="tx"><strong class="ld">Hacquard (2010)</strong>: the modal base is computed from an event. Its participants and running time supply the person and the time. Kratzer&rsquo;s <em>f</em> takes a world. Hacquard&rsquo;s takes an event, which brings its world, time and participants with it.</div></div>
       <div class="erow nolb" data-step="4"><div class="tx"><strong class="ld">Content</strong>: a lifting or an escape has none. Circumstantial base only.</div></div>
       <div class="srcline">Hacquard (2010), <em>Natural Language Semantics</em> 18; Kratzer (1981), &ldquo;The notional category of modality&rdquo;.</div>
     </div>
@@ -1616,7 +1623,33 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 </section>
 
 
-<section class="slide" data-label="Formal ·Will and would" data-screen-label="45">
+<section class="slide" data-label="Formal ·Composing the root reading" data-screen-label="45">
+  <div class="b-slide pal-a lens-formal dB" data-sec="cmp">
+    <aside class="mrail"></aside>
+    <div class="b-main dB dense">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal</div>
+      <h2 class="b-h">Composing the root reading</h2>
+      <div class="egpanel" data-step="1" style="margin:4px 0 8px">
+        <div class="fx sm3 lft">[<sub>TP</sub> PAST [<sub>AspP</sub> PFV [<sub>ModP</sub> <em>can</em> [<sub>VP</sub> Jane lift this table]]]] &emsp; <span class="xr">(11)</span></div>
+      </div>
+      <div class="wtab cmp">
+        <div class="w" data-step="2">VP</div><div data-step="3">\(\lambda e.\,\lambda w.\ \mathrm{lift}(j, e, w)\)</div>
+        <div class="w" data-step="4"><em>can</em></div><div data-step="5">\(\lambda P.\,\lambda e.\,\lambda w.\ \exists w' \in \textstyle\bigcap f_{\mathrm{circ}}(e):\ P(e)(w')\)</div>
+        <div class="w" data-step="6">ModP</div><div data-step="7">\(\lambda e.\,\lambda w.\ \exists w' \in \textstyle\bigcap f_{\mathrm{circ}}(e):\ \mathrm{lift}(j, e, w')\)</div>
+        <div class="w" data-step="8">PFV</div><div data-step="9">\(\lambda P.\,\lambda t.\,\lambda w.\ \exists e\,[\,e \text{ in } w \wedge E \subseteq t \wedge P(e)(w)\,]\)</div>
+        <div class="w" data-step="10">AspP</div><div data-step="11">\(\lambda t.\,\lambda w.\ \exists e\,[\,e \text{ in } w \wedge E \subseteq t \wedge \exists w' \in \textstyle\bigcap f_{\mathrm{circ}}(e):\ \mathrm{lift}(j, e, w')\,]\)</div>
+        <div class="w" data-step="12">TP</div><div data-step="13">\(\lambda w.\ \exists e\,[\,e \text{ in } w \wedge E \subseteq T \wedge \exists w' \in \textstyle\bigcap f_{\mathrm{circ}}(e):\ \mathrm{lift}(j, e, w')\,]\), with \(T &lt; S\)</div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="14"><div class="tx tight"><strong class="ld">Worlds as arguments</strong>: every node ends in \(\lambda w\). The modal checks the verb phrase in its own worlds \(w'\).</div></div>
+      <div class="erow nolb" data-step="15"><div class="tx tight"><strong class="ld"><em>can</em></strong>: takes the verb phrase and leaves the event open. The modal base comes from that event, \(f_{\mathrm{circ}}(e)\).</div></div>
+      <div class="erow nolb" data-step="16"><div class="tx tight"><strong class="ld">PFV</strong>: binds the event and puts it in \(w\), inside T. At \(w_0\), event identification makes it a lifting in \(w_0\) too.</div></div>
+      <div class="srcline">Hacquard (2009), <em>Linguistics and Philosophy</em> 32; Hacquard (2010), <em>Natural Language Semantics</em> 18.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-label="Formal ·Will and would" data-screen-label="46">
   <div class="b-slide pal-a lens-formal dB" data-sec="ww">
     <aside class="mrail"></aside>
     <div class="b-main dB dense">
@@ -1628,7 +1661,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
         <text class="lbi" x="730" y="40" style="fill:var(--lens);font-weight:700">would</text>
         <text class="lb" x="1000" y="40" text-anchor="middle">TP</text><line class="ln" x1="1000" y1="52" x2="905" y2="96"/><line class="ln" x1="1000" y1="52" x2="1095" y2="96"/><text class="lb" x="905" y="132" text-anchor="middle">PAST</text><text class="lb" x="1095" y="132" text-anchor="middle">ModP</text><line class="ln" x1="1095" y1="144" x2="1000" y2="188"/><line class="ln" x1="1095" y1="144" x2="1190" y2="188"/><text class="lbl" x="1000" y="224" text-anchor="middle">woll</text><text class="lb" x="1190" y="224" text-anchor="middle">VP</text><text class="lbi" x="1190" y="266" text-anchor="middle">Anna call</text>
       </svg>
-      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx"><strong class="ld">Abusch (1997)</strong>: <em>will</em> and <em>would</em> are one modal, <em>woll</em>, under PRES and under PAST.</div></div>
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx"><strong class="ld">Abusch (1997)</strong>: <em>will</em> and <em>would</em> are one modal, <em>woll</em>, under PRES and under PAST. PRES plus <em>woll</em> is pronounced <em>will</em>; PAST plus <em>woll</em> is pronounced <em>would</em>.</div></div>
       <div class="erow nolb" data-step="3"><div class="tx"><strong class="ld">Tense above the modal</strong>: tense fixes where the futures start. S for <em>will</em>. For <em>would</em> in <em>Anna said she would call</em>, the time of saying.</div></div>
       <div class="srcline">Abusch (1997), <em>Linguistics and Philosophy</em> 20; Condoravdi (2002), &ldquo;Temporal interpretation of modals&rdquo;.</div>
     </div>
@@ -1636,7 +1669,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 </section>
 
 
-<section class="slide" data-label="Formal ·An entry for will" data-screen-label="46">
+<section class="slide" data-label="Formal ·An entry for will" data-screen-label="47">
   <div class="b-slide pal-a lens-formal dB" data-sec="went">
     <aside class="mrail"></aside>
     <div class="b-main dB dense">
@@ -1656,15 +1689,16 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
       <div class="egpanel" data-step="2" style="margin:2px 0 6px">
         <div class="fx sm3"><em>will</em> &phi; is true at \(w\) and \(t\) iff \(\forall w' \in \mathrm{Best}(\mathrm{Hist}(w, t),\ g(w, t))\ \exists t' &gt; t:\ \varphi \text{ is true at } w' \text{ and } t'\)</div>
       </div>
-      <div class="erow nolb" style="border-top:none" data-step="3"><div class="tx tight"><strong class="ld">Historical alternatives</strong>: \(\mathrm{Hist}(w, t)\), the worlds exactly like \(w\) up to \(t\). \(g(w, t)\), the normal course of events.</div></div>
-      <div class="erow nolb" data-step="4"><div class="tx tight"><strong class="ld">Cariani &amp; Santorio (2018)</strong>: <em>will</em> selects one continuation, like a Stalnaker selection function. <em>Will not</em> and <em>not will</em> coincide.</div></div>
+      <div class="erow nolb" style="border-top:none" data-step="3"><div class="tx tight"><strong class="ld"><em>will</em></strong>: in every normal continuation of the history up to \(t\), \(\varphi\) is true at some later time.</div></div>
+      <div class="erow nolb" data-step="4"><div class="tx tight"><strong class="ld">Historical alternatives</strong>: \(\mathrm{Hist}(w, t)\), the worlds exactly like \(w\) up to \(t\). \(g(w, t)\), the normal course of events.</div></div>
+      <div class="erow nolb" data-step="5"><div class="tx tight"><strong class="ld">Cariani &amp; Santorio (2018)</strong>: <em>will</em> selects one continuation, like a Stalnaker selection function. <em>Will not</em> and <em>not will</em> coincide.</div></div>
       <div class="srcline">Thomason (1970), <em>Theoria</em> 36; Condoravdi (2002); Kaufmann (2005), <em>Journal of Semantics</em> 22; Cariani &amp; Santorio (2018), &ldquo;Will done better&rdquo;, <em>Mind</em> 127.</div>
     </div>
   </div>
 </section>
 
 
-<section class="slide" data-label="Formal ·Other notations" data-screen-label="47">
+<section class="slide" data-label="Formal ·Other notations" data-screen-label="48">
   <div class="b-slide pal-a lens-formal dB" data-sec="nota">
     <aside class="mrail"></aside>
     <div class="b-main dB dense">
@@ -1685,7 +1719,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 </section>
 
 
-<section class="slide" data-label="The module" data-screen-label="48">
+<section class="slide" data-label="The module" data-screen-label="49">
   <div class="b-slide pal-a dB" data-sec="mod">
     <aside class="mrail"></aside>
     <div class="b-main dB dense">
@@ -1702,7 +1736,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 </section>
 
 
-<section class="slide" data-label="Modal analyses beyond the module" data-screen-label="49">
+<section class="slide" data-label="Modal analyses beyond the module" data-screen-label="50">
   <div class="b-slide pal-a dB lens-formal" data-sec="bey">
     <aside class="mrail"></aside>
     <div class="b-main dB dense">
@@ -1721,7 +1755,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 </section>
 
 
-<section class="slide" data-label="The module, 1892 to 2010" data-screen-label="50">
+<section class="slide" data-label="The module, 1892 to 2010" data-screen-label="51">
   <div class="b-slide pal-a dB" data-sec="tl">
     <aside class="mrail"></aside>
     <div class="b-main dB dense">
@@ -1734,7 +1768,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 </section>
 
 
-<section class="slide" data-label="Formal ·Modal anchors" data-screen-label="51">
+<section class="slide" data-label="Formal ·Modal anchors" data-screen-label="52">
   <div class="b-slide pal-a lens-formal dB" data-sec="anc">
     <aside class="mrail"></aside>
     <div class="b-main dB dense">
@@ -1758,7 +1792,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 </section>
 
 
-<section class="slide" data-label="Formal ·Factual and content modality" data-screen-label="52">
+<section class="slide" data-label="Formal ·Factual and content modality" data-screen-label="53">
   <div class="b-slide pal-a lens-formal dB" data-sec="fcm">
     <aside class="mrail"></aside>
     <div class="b-main dB dense">
@@ -1782,7 +1816,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 </section>
 
 
-<section class="slide" data-label="Concepts and skills" data-screen-label="53">
+<section class="slide" data-label="Concepts and skills" data-screen-label="54">
   <div class="b-slide pal-a dB" data-sec="cs2">
     <aside class="mrail"></aside>
     <div class="b-main dB">
@@ -1819,7 +1853,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
    Same pattern as weeks-semantics2/week-02 and week-04. */
 (function () {
   var TITLES = {
-    cs:"Concepts and skills", road:"Roadmap", rd:"Readings", cs2:"Concepts and skills", rc1:"Worlds and modals", rc2:"Attitudes", rc3:"Fiction and conditionals", rc4:"Aspect, evidentials and mood", two:"Two readings of a past modal", cur:"The time of the modal base", er:"Epistemic and root modals", tir:"Time and individual relativity", tpo:"Temporal perspective and orientation", ori:"Orientation and the complement", ae:"Actuality entailments", flav:"Root flavours and epistemic modals", pri:"Prior", crt:"Cartographic syntax", cqh:"Cinque's functional heads", cin:"Cinque's hierarchy", bch:"Bhatt, Condoravdi, Hacquard", hin:"Actuality entailments in Hindi", cat:"Actuality entailments in Catalan", bul:"Actuality entailments in Bulgarian", wals:"The future tense", fut:"Futures about the present", prs:"Presents about the future", ent:"Tense, aspect and modal", pos:"Two positions for a modal", sct:"Scope and time", pm:"The perfect and the modal", aom:"Aspect above the modal", same:"The same event in two worlds", moa:"Modal above tense and aspect", ipf:"The imperfective", woe:"The world of the event", mbe:"Modal bases from events", bind:"Speech, attitude and verb-phrase events", ww:"Will and would", went:"An entry for will", nota:"Other notations", mod:"The module", tl:"The module, 1892 to 2010", bey:"Modal analyses beyond the module", anc:"Modal anchors", fcm:"Factual and content modality"
+    cs:"Concepts and skills", road:"Roadmap", rd:"Readings", cs2:"Concepts and skills", rc1:"Worlds and modals", rc2:"Attitudes", rc3:"Fiction and conditionals", rc4:"Aspect, evidentials and mood", two:"Two readings of a past modal", cur:"The time of the modal base", er:"Epistemic and root modals", tir:"Time and individual relativity", tpo:"Temporal perspective and orientation", ori:"Orientation and the complement", ae:"Actuality entailments", flav:"Root flavours and epistemic modals", pri:"Prior", crt:"Cartographic syntax", cqh:"Cinque's functional heads", cin:"Cinque's hierarchy", bch:"Bhatt, Condoravdi, Hacquard", hin:"Actuality entailments in Hindi", cat:"Actuality entailments in Catalan", bul:"Actuality entailments in Bulgarian", wals:"The future tense", fut:"Futures about the present", prs:"Presents about the future", ent:"Tense, aspect and modal", pos:"Two positions for a modal", sct:"Scope and time", pm:"The perfect and the modal", aom:"Aspect above the modal", same:"The same event in two worlds", moa:"Modal above tense and aspect", ipf:"The imperfective", woe:"The world of the event", mbe:"Modal bases from events", bind:"Speech, attitude and verb-phrase events", cmp:"Composing the root reading", ww:"Will and would", went:"An entry for will", nota:"Other notations", mod:"The module", tl:"The module, 1892 to 2010", bey:"Modal analyses beyond the module", anc:"Modal anchors", fcm:"Factual and content modality"
   };
   var GROUPS = [
     { t:"Introduction", sc:null, keys:["cs","road","rd"] },
@@ -1828,7 +1862,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
     { t:"Historical", sc:"--lens-his", keys:["pri","crt","cqh","cin","bch"] },
     { t:"Typological", sc:"--lens-typ", keys:["hin","cat","bul"] },
     { t:"The future", sc:"--lens-emp", keys:["wals","fut","prs"] },
-    { t:"Formal", sc:"--lens-for", keys:["ent","pos","sct","pm","aom","same","moa","ipf","woe","mbe","bind","ww","went","nota"] },
+    { t:"Formal", sc:"--lens-for", keys:["ent","pos","sct","pm","aom","same","moa","ipf","woe","mbe","bind","cmp","ww","went","nota"] },
     { t:"The module", sc:null, keys:["mod","bey","tl"] },
     { t:"Modality for the 21st century", sc:"--lens-for", keys:["anc","fcm"] },
     { t:"Concepts and skills", sc:null, keys:["cs2"] }

@@ -138,7 +138,7 @@ window.PDF_LIST = {
   "weeks-semantics2/week-10/handout.html": "d443741283baa42a",
   "weeks-semantics2/week-10/readings.html": "13db56daecfcd5f5",
   "weeks-semantics2/week-11/readings.html": "e0fae7053dd9c3d2",
-  "weeks-semantics2/week-12/deck.html": "557f110e9bb33921",
+  "weeks-semantics2/week-12/deck.html": "dd2414d988b74345",
   "weeks-semantics2/week-12/handout-answers.html": "dd1a1dc17bb7154d",
   "weeks-semantics2/week-12/handout.html": "d9860a3f2ed8f337",
   "weeks-semantics2/week-12/readings.html": "a33e9f6828d634e4",

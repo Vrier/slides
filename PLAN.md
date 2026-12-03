@@ -1562,6 +1562,12 @@ what the next session must know)*
   alternatives; the futurate." (Fake past dropped), in the deck and the handout; sem2-meta formal lens text to match.
   Kratzer examples renumbered (34) to (36). Deck now 58 slides. Stale Pragmatics II deck PDFs (weeks 1, 2, 3, 5)
   reprinted in the same run.
+- 3 Dec, formal section at Thomas's request: a short explanatory sentence or row added to most formal slides (the
+  three times S, T, E; the modal base as the worlds where every proposition in f(w) is true; what (2) and (3) are
+  about; ModP as a property of events; the actuality entailment of (11); scope of a high modal; GEN as habitual-like;
+  Hacquard's f taking an event; PRES/PAST plus woll; will in words). New slide after Speech, attitude and verb-phrase
+  events: Composing the root reading, the node-by-node lambda derivation of (11) after Hacquard (2009, 2010), with
+  f_circ(e) and every node ending in lambda w, revealed row by row. Deck now 59 slides.
 - To check against the published papers: the Hindi transliteration in (20) and (21) (Bhatt 1999); the example
   numbers taken from Hacquard's Sinn und Bedeutung 11 paper where the 2010 article was not to hand; the gloss line of
   Bulgarian (25) (Hacquard 2020, ex. 40c), written by analogy with (40a); the English judgements on (3), which follow
