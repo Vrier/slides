@@ -34,9 +34,25 @@ structure.*
 
 Catalogue: `shared/prag1-meta.js`; rail: `shared/prag1-rail.js`; theme:
 `shared/theme-burgundy.css` (shared with LI7862 until Pragmatics I has its own);
-folder: `weeks-pragmatics1/`. As of 2026-12-07 the folder holds the module overview
-only. Build each week there; where a week carries over, copy the LI7862 week and
-relabel it LIU22012.
+folder: `weeks-pragmatics1/`. Card rows on the hub are LI7862's (lecture, optional
+handout, readings, data analysis task, optional answers).
+
+**Drafts copied from LI7862 (2026-12-07).** Weeks 1, 2, 3, 5, 6, 9 and 11 are copies of
+LI7862 weeks 1, 2, 3, 4, 5, 6 and 8, all marked draft on the hub. In the HTML copies:
+module code and name, term (Semester 2, Hilary 2027), rail wiring (`prag1-meta.js`,
+`prag1-rail.js`), `data-week`, and every "week N" reference mapped to the new numbering
+(4→5, 5→6, 6→9, 8→11, 9–12→12). Content otherwise unchanged. Not relabelled:
+
+- the lecture PDFs for weeks 9 and 11 and the week 11 task PDF (LI7862 has no HTML
+  for them), which still say LI7862 week 6 and week 8;
+- the week 1 deck's housekeeping block, still LI7862's (Mondays 10:00 to 12:00 in
+  PX113; one research project of 3,500 words due 14 December 2026; learning
+  outcomes), and its tour of the module, which still presents the four frameworks as
+  separate topics (now all tagged week 12) and has no games, questions or efficiency
+  weeks.
+
+Copied HTML pages have no premade PDFs; `npm run pdfs` prints them when a week turns
+ready.
 
 ---
 
@@ -90,5 +106,4 @@ the earlier week whose machinery it uses: neo-Gricean in week 10, RSA in weeks 4
 - Conversation structure (turn-taking, adjacency pairs) was considered and left out.
 - The overview (`weeks-pragmatics1/overview-liu22012.html`) has the new week table.
   Its assessment section still describes coverage by the old week ranges.
-- Card rows on the hub are the default four (presentation, handout, readings,
-  homework), following the overview. Change `CARD_ROWS` if the weekly format differs.
+- Weeks 4, 8, 10 and 12 are not built.

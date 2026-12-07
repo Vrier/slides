@@ -74,6 +74,36 @@ Every other week composes one sentence of its own in COMPOSE. The engine in
 `shared/compose-kit/` has function application, predicate modification and predicate
 abstraction.
 
+## Last year's material (2025–26), added 2026-12-07
+
+Thomas's Semantics I (LIU11011) lecture and handout PDFs from Hilary 2026, placed in the
+week each one feeds and listed on the hub as draft rows (`l25`/`h25`, and `l25b`/`h25b` for a
+second set). They are sources to build the Hilary 2027 weeks from; the hub's other rows are
+unchanged.
+
+| WS wk | Files | 2025–26 source |
+|---|---|---|
+| 1 | `lecture-2025-26.pdf`, `handout-2025-26.pdf` | Week 1 lecture (What is Meaning?) and workshop handout |
+| 2 | `lecture-2025-26.pdf`, `handout-2025-26.pdf` | Week 2 lecture (Sentences and Connectives); week 3 seminar handout on truth tables |
+| 3 | `lecture-2025-26.pdf` | Week 3 lecture (Predicates and Individuals) |
+| 5 | (links to week 3's lecture) | Its intersective modification section |
+| 6 | `lecture-2025-26.pdf`, `handout-2025-26.pdf` | Week 5 lecture and handout (Determiners and Generalised Quantifiers) |
+| 8 | `lecture-2025-26.pdf`, `handout-2025-26.pdf` | Week 6 lecture and exercises (Quantifiers and Scope) |
+| 9 | `lecture-2025-26.pdf`; `lecture-2025-26-roles.pdf`, `handout-2025-26-roles.pdf` | Week 8 lecture (Event Semantics); week 9 lecture and handout (Thematic Roles) |
+| 10 | `lecture-2025-26.pdf`, `handout-2025-26.pdf` | Week 4 lecture and handout (Stuff and Things) |
+| 11 | `lecture-2025-26.pdf`, `handout-2025-26.pdf` | Week 10 lecture and handout (Aktionsart) |
+| 12 | `lecture-2025-26.pdf` | Week 11 lecture (Tense and Aspect) |
+
+Not uploaded: the week 8 events handout, the week 11 tense handout and the week 12
+modality lecture (the Describing Meaning versions are in `pdfs/`).
+
+**No λ-calculus in last year's course.** None of the 2025–26 Semantics I or Describing
+Meaning PDFs uses λ or types; the λ material in `weeks-semantics2/semantics-i-summary.html`
+was added for the Semantics II refresher. Week 4 (Types, λ and Binding) has no source from
+last year, and week 5 has only the week 3 lecture's section on intersective modification.
+Coppock and Champollion and the COMPOSE worksheets for the ESSLLI course are the nearest
+starting points.
+
 ## Open points
 
 - Week 9's files are still the Verbs & Events week as taught; the roles material is

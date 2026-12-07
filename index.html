@@ -299,18 +299,19 @@
    ============================================================ */
 const WEEKS = [
   // ── Semantics · LI7869 ──
-  { m:'sem', no:1,  sec:'Foundations',       title:'What is Meaning?',            deck:'ready', handout:'ready', ex:'none' },
-  { m:'sem', no:2,  sec:'Logic & Sets',      title:'Sentences and Connectives',   deck:'none', handout:'none', ex:'none', rd:'none' },
-  { m:'sem', no:3,  sec:'Logic & Sets',      title:'Predicates and Set Theory',   deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
+  // l25/h25 rows: last year's Semantics I PDFs, drafts to rebuild from (2026-12-07).
+  { m:'sem', no:1,  sec:'Foundations',       title:'What is Meaning?',            deck:'ready', handout:'ready', ex:'none', l25:'draft', h25:'draft', labels:{h25:'2025–26 workshop handout'} },
+  { m:'sem', no:2,  sec:'Logic & Sets',      title:'Sentences and Connectives',   deck:'none', handout:'none', ex:'none', rd:'none', l25:'draft', h25:'draft', labels:{h25:'2025–26 seminar handout'} },
+  { m:'sem', no:3,  sec:'Logic & Sets',      title:'Predicates and Set Theory',   deck:'ready', handout:'ready', ex:'ready', rd:'ready', l25:'draft' },
   { m:'sem', no:4,  sec:'Composition',       title:'Types, λ and Binding',        deck:'none', handout:'none', ex:'none', rd:'none' },
-  { m:'sem', no:5,  sec:'Composition',       title:'Modification',                deck:'none', handout:'none', ex:'none', rd:'none' },
-  { m:'sem', no:6,  sec:'Quantification',    title:'Generalised Quantifiers',     deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
+  { m:'sem', no:5,  sec:'Composition',       title:'Modification',                deck:'none', handout:'none', ex:'none', rd:'none', l25:'draft', files:{l25:'../week-03/lecture-2025-26.pdf'}, labels:{l25:'2025–26 week 3 lecture (modification)'} },
+  { m:'sem', no:6,  sec:'Quantification',    title:'Generalised Quantifiers',     deck:'ready', handout:'ready', ex:'ready', rd:'ready', l25:'draft', h25:'draft' },
   { m:'sem', no:7,  sec:'Reading Week',      title:'Reading Week',                reading:true },
-  { m:'sem', no:8,  sec:'Scope',             title:'Quantifiers and Scope',       deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
-  { m:'sem', no:9,  sec:'Events & Roles',    title:'Events and Thematic Roles',   deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
-  { m:'sem', no:10, sec:'Nouns & Plurality', title:'Stuff and Things',            deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
-  { m:'sem', no:11, sec:'Time & Aspect',     title:'Aktionsart and Time',         deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
-  { m:'sem', no:12, sec:'Time & Aspect',     title:'Tense and Aspect',            deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
+  { m:'sem', no:8,  sec:'Scope',             title:'Quantifiers and Scope',       deck:'ready', handout:'ready', ex:'ready', rd:'ready', l25:'draft', h25:'draft', labels:{h25:'2025–26 exercises'} },
+  { m:'sem', no:9,  sec:'Events & Roles',    title:'Events and Thematic Roles',   deck:'ready', handout:'ready', ex:'ready', rd:'ready', l25:'draft', l25b:'draft', h25b:'draft', files:{l25b:'lecture-2025-26-roles.pdf', h25b:'handout-2025-26-roles.pdf'}, labels:{l25:'2025–26 lecture: events', l25b:'2025–26 lecture: thematic roles', h25b:'2025–26 handout: thematic roles'} },
+  { m:'sem', no:10, sec:'Nouns & Plurality', title:'Stuff and Things',            deck:'ready', handout:'ready', ex:'ready', rd:'ready', l25:'draft', h25:'draft' },
+  { m:'sem', no:11, sec:'Time & Aspect',     title:'Aktionsart and Time',         deck:'ready', handout:'ready', ex:'ready', rd:'ready', l25:'draft', h25:'draft' },
+  { m:'sem', no:12, sec:'Time & Aspect',     title:'Tense and Aspect',            deck:'ready', handout:'ready', ex:'ready', rd:'ready', l25:'draft' },
   // ── Semantics II · LIU33008 ──
   { m:'sem2', no:1,  sec:'Foundations',           title:'Recap & the Intensional Turn',         fig:'Frege · Carnap · Montague',   deck:'ready', handout:'ready', ans:'ready', rd:'ready' },
   { m:'sem2', no:2,  sec:'Modality',              title:'Worlds, Intensions & Modal Logic',     fig:'C. I. Lewis · Carnap · Kripke', deck:'ready', handout:'ready', ans:'ready', rd:'ready' },
@@ -337,18 +338,19 @@ const WEEKS = [
   { m:'sem3', no:10, sec:'Presentations',        title:'Student Presentations',          present:true },
   { m:'sem3', no:11, sec:'Presentations',        title:'Student Presentations',          present:true },
   { m:'sem3', no:12, sec:'Presentations',        title:'Student Presentations',          present:true },
-  // ── Pragmatics I · LIU22012 (own structure from Hilary 2027; no materials yet) ──
-  { m:'prag1', no:1, sec:'Foundations', title:'Pragmatic Meaning', fig:'Logical Positivism · Wittgenstein', deck:'none', handout:'none', ex:'none', rd:'none' },
-  { m:'prag1', no:2, sec:'Speech Acts', title:'Speech Acts', fig:'Austin · Searle', deck:'none', handout:'none', ex:'none', rd:'none' },
-  { m:'prag1', no:3, sec:'Implicature', title:'Implicature', fig:'Grice', deck:'none', handout:'none', ex:'none', rd:'none' },
+  // ── Pragmatics I · LIU22012 (own structure from Hilary 2027). Weeks 1, 2, 3, 5, 6, 9, 11 are
+  //    drafts copied from LI7862 weeks 1, 2, 3, 4, 5, 6, 8 and relabelled; 4, 8, 10, 12 not built ──
+  { m:'prag1', no:1, sec:'Foundations', title:'Pragmatic Meaning', fig:'Logical Positivism · Wittgenstein', deck:'draft', handout:'none', ex:'draft', rd:'draft' },
+  { m:'prag1', no:2, sec:'Speech Acts', title:'Speech Acts', fig:'Austin · Searle', deck:'draft', handout:'draft', ex:'draft', rd:'draft' },
+  { m:'prag1', no:3, sec:'Implicature', title:'Implicature', fig:'Grice', deck:'draft', handout:'none', ex:'draft', rd:'draft' },
   { m:'prag1', no:4, sec:'Games', title:'Games & Mind Reading', fig:'Nash · Lewis', deck:'none', handout:'none', ex:'none', rd:'none' },
-  { m:'prag1', no:5, sec:'Presupposition & Common Ground', title:'Presupposition', fig:'Russell · Frege · Strawson', deck:'none', handout:'none', ex:'none', rd:'none' },
-  { m:'prag1', no:6, sec:'Presupposition & Common Ground', title:'Common Ground & Projection', fig:'Stalnaker · Heim', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:5, sec:'Presupposition & Common Ground', title:'Presupposition', fig:'Russell · Frege · Strawson', deck:'draft', handout:'none', ex:'draft', rd:'draft' },
+  { m:'prag1', no:6, sec:'Presupposition & Common Ground', title:'Common Ground & Projection', fig:'Stalnaker · Heim', deck:'draft', handout:'draft', ex:'draft', ans:'draft', rd:'draft', labels:{ans:'Handout answers'} },
   { m:'prag1', no:7,  sec:'Reading Week', title:'Reading Week', reading:true },
   { m:'prag1', no:8, sec:'Discourse Structure', title:'Questions & Information Structure', fig:'Roberts · Rooth · Potts', deck:'none', handout:'none', ex:'none', rd:'none' },
-  { m:'prag1', no:9, sec:'Information', title:'Information', fig:'Bayes · Shannon', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:9, sec:'Information', title:'Information', fig:'Bayes · Shannon', deck:'draft', handout:'none', ex:'draft', ans:'draft', rd:'draft', files:{deck:'deck.pdf', ans:'exercises-answers.html'}, labels:{ex:'Exercises', ans:'Exercise answers'} },
   { m:'prag1', no:10, sec:'Information', title:'Efficient Communication', fig:'Zipf · Horn', deck:'none', handout:'none', ex:'none', rd:'none' },
-  { m:'prag1', no:11, sec:'Politeness', title:'Politeness', fig:'Brown · Levinson', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:11, sec:'Politeness', title:'Politeness', fig:'Brown · Levinson', deck:'draft', handout:'none', ex:'draft', rd:'draft', files:{deck:'deck.pdf', ex:'exercises.pdf'} },
   { m:'prag1', no:12, sec:'Frameworks', title:'Pragmatic Frameworks', fig:'Horn · Sperber & Wilson · Frank & Goodman · Chierchia', deck:'none', handout:'none', ex:'none', rd:'none' },
   // ── Linguistic Pragmatics · LI7862 ──
   { m:'prag', no:1,  sec:'Foundations',                    title:'Pragmatic Meaning',          fig:'Logical Positivism · Wittgenstein', deck:'ready', handout:'none', ex:'ready', rd:'ready' },
@@ -383,6 +385,10 @@ const DIR = { sem:'weeks-semantics1', sem2:'weeks-semantics2', sem3:'weeks-seman
 // data analysis task from October 2026, with no handout. Semantics II (sem2) has
 // no separate homework: the Thursday handout is the week's exercise sheet, and its
 // answer sheet (handout-answers.html) is listed beside it.
+// Pragmatics I (prag1) uses the same rows: its drafts are copies of LI7862 weeks.
+// Semantics I (sem) adds optional rows for last year's (2025–26) lecture and handout
+// PDFs, kept as drafts to build the Hilary 2027 weeks from (l25/h25; l25b/h25b for a
+// second set, as in week 9 where events and thematic roles merge).
 // Other modules keep four rows.
 // A fifth entry `true` marks an optional slot, shown only on weeks that have it
 // (LI7862 weeks with a handout or exercise sheet and its answer sheet). A week can
@@ -396,12 +402,19 @@ const CARD_ROWS = {
   prag:    [ ['deck','deck.html','Lecture','i-deck'], ['handout','handout.html','Handout','i-handout',true],
              ['rd','readings.html','Readings','i-read'], ['ex','exercises.html','Data analysis task','i-hw'],
              ['ans','handout-answers.html','Answers','i-ans',true] ],
+  sem:     [ ['deck','deck.html','Presentation','i-deck'], ['handout','handout.html','Handout','i-handout'],
+             ['rd','readings.html','Readings','i-read'], ['ex','exercises.html','Homework','i-hw'],
+             ['l25','lecture-2025-26.pdf','2025–26 lecture','i-deck',true], ['h25','handout-2025-26.pdf','2025–26 handout','i-handout',true],
+             ['l25b','lecture-2025-26-b.pdf','2025–26 lecture (2)','i-deck',true], ['h25b','handout-2025-26-b.pdf','2025–26 handout (2)','i-handout',true] ],
+  prag1:   [ ['deck','deck.html','Lecture','i-deck'], ['handout','handout.html','Handout','i-handout',true],
+             ['rd','readings.html','Readings','i-read'], ['ex','exercises.html','Data analysis task','i-hw'],
+             ['ans','handout-answers.html','Answers','i-ans',true] ],
 };
 const rowsFor = m => CARD_ROWS[m] || CARD_ROWS.default;
 // The two artifacts a week's overall status keys off.
-const STATUS_KEYS = { default:['deck','handout'], prag:['deck','ex'] };
+const STATUS_KEYS = { default:['deck','handout'], prag:['deck','ex'], prag1:['deck','ex'] };
 // Card notes for reading weeks and presentation weeks.
-const READING_NOTE = { default:'No lecture, handout or homework', sem2:'No lecture or handout', prag:'No lecture or data analysis task' };
+const READING_NOTE = { default:'No lecture, handout or homework', sem2:'No lecture or handout', prag:'No lecture or data analysis task', prag1:'No lecture or data analysis task' };
 const PRESENT_NOTE = { default:'From the topic pool. Student presentations, no lecture materials.',
                        prag2:'Two student presentations, one on Thursday and one on Friday, from the topics sheet.' };
 

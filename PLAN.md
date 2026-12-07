@@ -1608,3 +1608,19 @@ what the next session must know)*
   quantification; Events, things & time). Figure gallery section titles renumbered.
 - To do: build Semantics I weeks 4 and 5; merge the roles material into week 9; build the Pragmatics I
   weeks; revisit the Pragmatics I assessment text.
+
+### 2026-12-07 (later) — Pragmatics I drafts copied from LI7862; last year's Semantics I PDFs added as drafts
+- **Pragmatics I**: weeks 1, 2, 3, 5, 6, 9, 11 copied from LI7862 weeks 1, 2, 3, 4, 5, 6, 8 into
+  `weeks-pragmatics1/` and marked draft on the hub. HTML relabelled (LIU22012, Pragmatics I, Semester 2,
+  Hilary 2027, `prag1-meta.js`/`prag1-rail.js`, `data-week`, week references mapped 4→5, 5→6, 6→9, 8→11,
+  9–12→12); CSS/HTML comments left as they were. Lecture PDFs for weeks 9 and 11 and the week 11 task PDF
+  are copied as they are (no HTML source). LI7862 week 8's unfinished `exercises.html` scaffold was not
+  copied. No premade PDFs for the copied HTML until weeks turn ready. `prag1` now has LI7862's card rows,
+  status keys and reading-week note. Week 1 deck's housekeeping and module tour still LI7862's: see
+  `docs/pragmatics-1-course-plan.md`.
+- **Semantics I**: Thomas's 2025–26 Semantics I lecture and handout PDFs (17 files) placed in the weeks
+  they feed (`lecture-2025-26.pdf`, `handout-2025-26.pdf`, plus `-roles` files in week 9) and listed as
+  optional draft rows (`l25`, `h25`, `l25b`, `h25b` in `CARD_ROWS.sem`). Week 5's row links to week 3's
+  lecture (intersective modification). None of last year's material has λ-calculus; week 4 has no source.
+  Mapping: `docs/semantics-1-course-plan.md`.
+

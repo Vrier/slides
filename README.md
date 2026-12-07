@@ -17,7 +17,7 @@ build, nothing to install.
 | Semantics I / Describing Meaning | `weeks-semantics1/` | restructured Dec 2026: wks 4–5 not built; roles and modality weeks parked |
 | Semantics II | `weeks-semantics2/` | readings only — weeks not yet built |
 | Semantics III | `weeks-semantics3/` | wks 1–6, 8 built; 9–12 student presentations |
-| Pragmatics I | `weeks-pragmatics1/` | new structure for Hilary 2027; overview only, weeks not built |
+| Pragmatics I | `weeks-pragmatics1/` | new structure for Hilary 2027; 7 weeks drafted from LI7862, 4 not built |
 | Linguistic Pragmatics (LI7862) | `weeks-pragmatics/` | 12 weeks, as taught Michaelmas 2026 |
 | Pragmatics II | `weeks-pragmatics2/` | wks 1–6, 8 built; 9–12 student presentations |
 

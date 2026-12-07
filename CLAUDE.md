@@ -67,14 +67,15 @@ The split lives in the catalogue's `MODULE.identities[]` and the hub's `IDENTITI
 **Pragmatics I and Linguistic Pragmatics are two modules** (since 2026-12-07). They were
 dual-coded until Pragmatics I took its own 12-week structure for Hilary 2027
 (`docs/pragmatics-1-course-plan.md`). LI7862 (`prag`, `weeks-pragmatics/`) stays as
-taught in Michaelmas 2026. Pragmatics I (`prag1`, `weeks-pragmatics1/`) has its week
-titles and overview only; build each week there, copying from the matching LI7862 week
-where the plan says it carries over, and relabel the copy LIU22012.
+taught in Michaelmas 2026. Pragmatics I (`prag1`, `weeks-pragmatics1/`): weeks 1, 2, 3,
+5, 6, 9, 11 are relabelled drafts copied from LI7862; weeks 4, 8, 10, 12 are not built.
 
 **Semantics I was restructured on 2026-12-07** for Hilary 2027
 (`docs/semantics-1-course-plan.md`): weeks 4 and 5 are new (not built), the existing
 weeks moved to new numbers, and the thematic-roles and modality weeks are parked in
 `weeks-semantics1/parked-*/` (unlinked from the hub; `PARKED_WEEKS` in `week-meta.js`).
+Last year's lecture and handout PDFs sit in the week folders as `lecture-2025-26.pdf` /
+`handout-2025-26.pdf`, shown on the hub as optional draft rows: sources to rebuild from.
 
 **Not yet built:** Semantics II deck/handout/homework content (readings are done for
 every week; week 1 has generated scaffolds). To scaffold any missing week, run
@@ -121,7 +122,7 @@ weeks-semantics1/               Semantics I / Describing Meaning (12 wks; wk 7 r
   parked-thematic-roles/  parked-modality/   weeks out of the running order since 2026-12-07
 weeks-semantics2/               Semantics II (readings only so far)
 weeks-semantics3/               Semantics III (wks 1–6, 8; 9–12 presentations)
-weeks-pragmatics1/              Pragmatics I (overview only so far; weeks not built)
+weeks-pragmatics1/              Pragmatics I (drafts copied from LI7862; wks 4, 8, 10, 12 not built)
 weeks-pragmatics/               Linguistic Pragmatics, LI7862 (12 wks)
   week-02/                      also holds pragmatics-map.html + logic-in-exile-map.html
 weeks-pragmatics2/              Pragmatics II (wks 1–6, 8; 9–12 presentations)
