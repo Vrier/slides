@@ -118,6 +118,7 @@ const CATALOGUES = {
   sem:   "shared/week-meta.js",
   sem2:  "shared/sem2-meta.js",
   sem3:  "shared/sem3-meta.js",
+  prag1: "shared/prag1-meta.js",
   prag:  "shared/prag-meta.js",
   prag2: "shared/prag2-meta.js",
 };
@@ -196,7 +197,7 @@ for (const f of htmlFiles) {
 // lists must match the deck's too. Scaffolds (still holding a .todo-box) are
 // skipped. A deck built elsewhere before the slides existed can be baselined here
 // until it gets them; a baselined deck that gains the slides must come off the list.
-const CS_MODULE_DIRS = ["weeks-semantics2/", "weeks-semantics3/", "weeks-pragmatics/", "weeks-pragmatics2/"];
+const CS_MODULE_DIRS = ["weeks-semantics2/", "weeks-semantics3/", "weeks-pragmatics1/", "weeks-pragmatics/", "weeks-pragmatics2/"];
 const CS_BASELINE = new Set([
   "weeks-semantics2/week-05/deck.html", // built 12 Oct in chat, patch not yet pushed; add the slides when it lands
 ]);

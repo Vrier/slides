@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LI7869 · Week 12 — Modality · Lecture Deck</title>
+<title>LI7869 · Week 12 — Tense & Aspect · Lecture Deck</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -22,6 +22,9 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
   deck-stage:not(:defined){visibility:hidden}
   .b-main > .lens-progress { margin-top: auto; }
   .lxd2 .l, .lxd2 .r { padding-bottom: 112px; }
+  .tl-row{display:flex;gap:48px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .tl-cap{font-size:var(--type-small);color:var(--tcd-grey-100);max-width:560px}
+  .tl-cap b{color:var(--tcd-ink);font-family:var(--mono)}
 </style>
 </head>
 <body class="pal-a" data-week="12">
@@ -39,7 +42,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 
 <!-- 01 · Title -->
 <section class="slide" data-label="Title">
-  <div class="a-watermark">◇□</div>
+  <div class="a-watermark">S·T·E</div>
   <div class="a-title-wrap">
     <div class="tcd-lockup">
       <img class="crest" src="../../shared/tcd-crest.webp" alt="Trinity College Dublin crest" style="width:72px;height:84px;object-fit:contain;display:block">
@@ -49,7 +52,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
     <div style="margin-top:74px">
       <div class="a-course-code">LI7869 · Formal Semantics</div>
       <h1 class="a-course-title" style="font-size:118px;margin:18px 0 0">Week 12</h1>
-      <div class="a-course-sub">Modality — Possibility, Necessity &amp; Worlds</div>
+      <div class="a-course-sub">Tense &amp; Aspect</div>
     </div>
     <div class="a-meta"><div class="who">Dr. Thomas Stephen</div><div>School of Linguistic, Speech &amp; Communication Sciences</div><div class="a-hairline"></div><div>Semester 2 · 2026</div></div>
   </div>
@@ -61,31 +64,31 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="b-kick">Today's four lenses</div>
-      <h2 class="b-h">Modality</h2>
+      <h2 class="b-h">Tense &amp; Aspect</h2>
       <div class="lxr3">
         <div class="stop lens-empirical">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></div><span class="lab">Empirical</span></div>
           <div class="track"></div>
-          <div class="q">Beyond the actual world</div>
-          <div class="d">Modal auxiliaries, adverbs, attitudes; intensionality; flavour ambiguity; de re / de dicto.</div>
+          <div class="q">Two layers of time</div>
+          <div class="d">Tense vs aspect; the habitual present; the imperfective paradox.</div>
         </div>
         <div class="stop lens-historical">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></div><span class="lab">Historical</span></div>
           <div class="track"></div>
-          <div class="q">Kripke to Kratzer</div>
-          <div class="d">Possible-worlds semantics, accessibility, and Kratzer's conversational backgrounds.</div>
+          <div class="q">Reichenbach to Klein</div>
+          <div class="d">Three time points, tense as a pronoun (Partee), and topic time (Klein).</div>
         </div>
         <div class="stop lens-formal">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></div><span class="lab">Formal</span></div>
           <div class="track"></div>
-          <div class="q">Force × restriction</div>
-          <div class="d">\(\Diamond=\exists w\), \(\Box=\forall w\) over accessible worlds; flavour as the conversational background.</div>
+          <div class="q">S, T &amp; E</div>
+          <div class="d">Tense relates \(T\) to \(S\); aspect relates \(E\) to \(T\) — simple, perfect, progressive.</div>
         </div>
         <div class="stop lens-typological">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></div><span class="lab">Typological</span></div>
           <div class="track"></div>
-          <div class="q">What modals lexicalise</div>
-          <div class="d">St'át'imcets fixes flavour and varies force — the mirror image of English.</div>
+          <div class="q">Tenseless languages</div>
+          <div class="d">Aspect-prominent and tenseless systems locate events without grammatical tense.</div>
         </div>
       </div>
     </div>
@@ -96,29 +99,29 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Empirical">
   <div class="lxd2 lens-empirical pal-a">
     <div class="l"><div class="num">I</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-emp"/></svg></div></div>
-    <div class="r"><div class="lab">Empirical</div><div class="ct">LENS 01 / 04 · LI7869 · Week 12</div><h2>Beyond the actual world</h2><div class="ask">Modal language shifts us from what <em>is</em> to what <em>might</em>, <em>must</em>, or <em>is believed to</em> be.</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Empirical</div><div class="ct">LENS 01 / 04 · LI7869 · Week 12</div><h2>Two layers of time</h2><div class="ask">Tense locates an eventuality on the timeline; aspect presents its internal temporal shape.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="empirical"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="empirical" data-label="Empirical — Modal expressions">
+<section class="slide" data-lens="empirical" data-label="Empirical — Tense vs aspect">
   <div class="b-slide pal-a lens-empirical">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Empirical<span class="ct">LENS 01 / 04</span></div>
-      <h2 class="b-h">Modal expressions &amp; intensionality</h2>
+      <h2 class="b-h">Distinct layers of meaning</h2>
       <div class="f-box-wrap">
+        <div class="c-box" style="--acc:var(--c-def)">
+          <div class="c-box-head"><span class="c-box-badge">Tense</span></div>
+          <div class="c-box-body">Locates the eventuality relative to the <em>speech time</em>: past, present, future.</div>
+        </div>
         <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">The expressions</span></div>
-          <div class="c-box-body"><em>Daniel is a secret agent</em> (plain) → <em>might be</em> (auxiliary), <em>Maybe</em> (adverb), <em>Hammurabi believes that…</em> (attitude verb). Each shifts away from actual-world truth.</div>
+          <div class="c-box-head"><span class="c-box-badge">Aspect</span></div>
+          <div class="c-box-body">Does <em>not</em> locate the eventuality; it presents it — as complete, ongoing, or already finished relative to another time.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-key)">
-          <div class="c-box-head"><span class="c-box-badge">Intensionality</span></div>
-          <div class="c-box-body"><em>The top card is the Ace of Spades</em>. Yet <em>draw the top card</em> ≠ <em>draw the Ace of Spades</em> as an instruction. Substituting co-referring terms can change meaning — the hallmark of an intensional context.</div>
-        </div>
-        <div class="c-box" style="--acc:var(--c-def)">
-          <div class="c-box-head"><span class="c-box-badge">The contrast</span></div>
-          <div class="c-box-body"><em>All pedestrians obey the signal</em> is about what happens; <em>All pedestrians must obey the signal</em> is about all relevant <strong>alternatives</strong>.</div>
+          <div class="c-box-head"><span class="c-box-badge">Simple present split</span></div>
+          <div class="c-box-body">With states it's present-time (<em>She knows where we are</em>); with non-states it's habitual (<em>Heath bikes to work</em>). English avoids the simple present for an ongoing eventive reading — hence the heavy use of the progressive.</div>
         </div>
       </div>
       <div class="lens-progress" data-lens="empirical"></div>
@@ -126,24 +129,24 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
   </div>
 </section>
 
-<section class="slide" data-lens="empirical" data-label="Empirical — Flavour & de re/de dicto">
+<section class="slide" data-lens="empirical" data-label="Empirical — Imperfective paradox">
   <div class="b-slide pal-a lens-empirical">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Empirical<span class="ct">LENS 01 / 04</span></div>
-      <h2 class="b-h">Flavour ambiguity &amp; two readings</h2>
+      <h2 class="b-h">The imperfective paradox</h2>
       <div class="f-box-wrap">
         <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">One modal, many flavours</span></div>
-          <div class="c-box-body"><em>She must be on stage</em>: epistemic (given what we know) or deontic (given the rules). <em>She should be home by now</em> likewise. English leaves flavour to context.</div>
+          <div class="c-box-head"><span class="c-box-badge">Data</span></div>
+          <div class="c-box-body"><em>Tweety was flying to London</em> is true even if Tweety never arrived; <em>Tweety flew to London</em> entails arrival. <em>Max was crossing the street when he was hit</em> — he need not have crossed.</div>
         </div>
-        <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">de re vs de dicto</span></div>
-          <div class="c-box-body"><em>Clara might marry a violinist</em>: <em>de re</em> — a particular violinist she might marry; <em>de dicto</em> — it might be that she marries some violinist or other.</div>
+        <div class="c-box" style="--acc:var(--c-key)">
+          <div class="c-box-head"><span class="c-box-badge">Why it matters</span></div>
+          <div class="c-box-body">The progressive cannot mean the same as the simple clause: it presents an accomplishment <em>without</em> its culmination. Aspect is doing real semantic work.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-note)">
-          <div class="c-box-head"><span class="c-box-badge">Negation &amp; modals</span></div>
-          <div class="c-box-body"><em>Priya must not share the password</em> (¬ below: obligation not to) vs <em>Guests cannot use the side entrance</em> (¬ above: not permitted). Scope of negation relative to the modal varies by item.</div>
+          <div class="c-box-head"><span class="c-box-badge">Progressive &amp; states</span></div>
+          <div class="c-box-body"><em>#Jones is owning a Jaguar</em> is odd, but <em>We are living in London</em> adds a sense of temporariness over <em>We live in London</em> — the progressive coerces states.</div>
         </div>
       </div>
       <div class="lens-progress" data-lens="empirical"></div>
@@ -155,29 +158,29 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Historical">
   <div class="lxd2 lens-historical pal-a">
     <div class="l"><div class="num">II</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-his"/></svg></div></div>
-    <div class="r"><div class="lab">Historical</div><div class="ct">LENS 02 / 04 · LI7869 · Week 12</div><h2>Kripke to Kratzer</h2><div class="ask">From the logic of possible worlds to a linguistic theory of context-dependent modality.</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Historical</div><div class="ct">LENS 02 / 04 · LI7869 · Week 12</div><h2>Reichenbach to Klein</h2><div class="ask">Three time points, tense compared to pronouns, and the rise of topic time.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="historical"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="historical" data-label="Historical — Worlds & backgrounds">
+<section class="slide" data-lens="historical" data-label="Historical — Three thinkers">
   <div class="b-slide pal-a lens-historical">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></span>Historical<span class="ct">LENS 02 / 04</span></div>
-      <h2 class="b-h">Three steps to modal semantics</h2>
+      <h2 class="b-h">Building the temporal architecture</h2>
       <div class="f-box-wrap">
         <div class="c-box" style="--acc:var(--c-def)">
-          <div class="c-box-head"><span class="c-box-badge">Lewis &amp; Kripke</span></div>
-          <div class="c-box-body">C. I. Lewis revived modal logic; Kripke (1959, 1963) gave it a <strong>possible-worlds</strong> semantics with an <em>accessibility relation</em> — \(\Box\) and \(\Diamond\) quantify over accessible worlds.</div>
+          <div class="c-box-head"><span class="c-box-badge">Reichenbach (1947)</span></div>
+          <div class="c-box-body"><em>The Tenses of Verbs</em>: three points — speech \(S\), event \(E\), and reference \(R\). The perfect and the simple past differ in how \(E\), \(R\) and \(S\) line up.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Hintikka</span></div>
-          <div class="c-box-body">Extended worlds to <em>attitudes</em>: <em>believe</em> quantifies over doxastic alternatives, <em>know</em> over epistemic ones. Intensionality becomes world-quantification.</div>
+          <div class="c-box-head"><span class="c-box-badge">Partee (1973)</span></div>
+          <div class="c-box-body">Tense behaves like a <strong>pronoun</strong>: <em>I didn't turn off the stove</em> isn't "no past time" — it's about a salient time. Tenses and temporal adverbs are anaphoric.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-key)">
-          <div class="c-box-head"><span class="c-box-badge">Kratzer (1981, 1991)</span></div>
-          <div class="c-box-body">A unified linguistic theory: a single modal word gets its <em>flavour</em> from a contextual <strong>conversational background</strong> (modal base + ordering source), and its <em>force</em> from \(\exists\) vs \(\forall\).</div>
+          <div class="c-box-head"><span class="c-box-badge">Klein (1994)</span></div>
+          <div class="c-box-body"><em>Time in Language</em>: re-centres the system on <strong>topic time</strong> \(T\) — the time the speaker is talking about. Tense relates \(T\) to \(S\); aspect relates \(E\) to \(T\).</div>
         </div>
       </div>
       <div class="lens-progress" data-lens="historical"></div>
@@ -189,48 +192,59 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Formal">
   <div class="lxd2 lens-formal pal-a">
     <div class="l"><div class="num">III</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-for"/></svg></div></div>
-    <div class="r"><div class="lab">Formal</div><div class="ct">LENS 03 / 04 · LI7869 · Week 12</div><h2>Force × restriction</h2><div class="ask">A modal is quantification over the worlds a conversational background makes relevant.</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Formal</div><div class="ct">LENS 03 / 04 · LI7869 · Week 12</div><h2>S, T &amp; E</h2><div class="ask">Tense relates topic time to speech time; aspect relates event time to topic time.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="formal"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="formal" data-label="Formal — Force & restriction">
+<section class="slide" data-lens="formal" data-label="Formal — Tense relations">
   <div class="b-slide pal-a lens-formal">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal<span class="ct">LENS 03 / 04</span></div>
-      <h2 class="b-h">Two ingredients of every modal</h2>
+      <h2 class="b-h">Three times, two relations</h2>
       <div class="f-box-wrap">
         <div class="c-box" style="--acc:var(--c-def)">
-          <div class="c-box-head"><span class="c-box-badge">Force</span></div>
-          <div class="c-box-body"><em>might</em> \(p\) is true iff \(p\) holds in <em>some</em> accessible world (\(\Diamond=\exists w\)); <em>must</em> \(p\) iff \(p\) holds in <em>all</em> accessible worlds (\(\Box=\forall w\)).</div>
+          <div class="c-box-head"><span class="c-box-badge">The three times</span></div>
+          <div class="c-box-body">\(S\) = speech time · \(T\) = topic / reference time · \(E\) = eventuality time. Tense and aspect each fix one relation between two of them.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Restriction (flavour)</span></div>
-          <div class="c-box-body">Modals quantify over the <em>relevant</em> worlds, set by the conversational background: <strong>epistemic</strong> (what's known), <strong>deontic</strong> (the rules), <strong>circumstantial</strong>, <strong>bouletic</strong> (desires), <strong>teleological</strong> (a goal).</div>
+          <div class="c-box-head"><span class="c-box-badge">Tense: \(T\) vs \(S\)</span></div>
+          <div class="c-box-body">past \(T < S\) · present \(T = S\) · future \(S < T\).</div>
         </div>
         <div class="c-box" style="--acc:var(--c-key)">
-          <div class="c-box-head"><span class="c-box-badge">Accessibility</span></div>
-          <div class="c-box-body">\(\Box p\) true at \(w_0\) iff \(\forall w'[\textsc{Acc}(w_0,w') \to p(w')]\). Flavour <em>is</em> the choice of \(\textsc{Acc}\) — every modal needs both force and restriction.</div>
+          <div class="c-box-head"><span class="c-box-badge">Topic time at work</span></div>
+          <div class="c-box-body">Partee's stove: <em>I didn't turn off the stove</em> is evaluated at a salient past interval \(T\) — not "some time" or "ever". \(T\) is the anaphoric anchor.</div>
         </div>
+      </div>
+      <div class="tl-row">
+        <svg width="560" height="92" viewBox="0 0 560 92" fill="none">
+          <line x1="20" y1="56" x2="540" y2="56" stroke="#9aa6b2" stroke-width="2"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="20" fill="#1c3a5e">
+            <circle cx="150" cy="56" r="5" fill="#1c3a5e"/><text x="150" y="40" text-anchor="middle">T, E</text>
+            <circle cx="430" cy="56" r="5" fill="#1c3a5e"/><text x="430" y="40" text-anchor="middle">S</text>
+          </g>
+          <text x="280" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" fill="#6b7280">past:  T &lt; S,   E ⊆ T</text>
+        </svg>
       </div>
       <div class="lens-progress" data-lens="formal"></div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-lens="formal" data-label="Formal — de re / de dicto">
+<section class="slide" data-lens="formal" data-label="Formal — Aspect relations">
   <div class="b-slide pal-a lens-formal">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal<span class="ct">LENS 03 / 04</span></div>
-      <h2 class="b-h">Worked: <em>Clara might marry a violinist</em></h2>
+      <h2 class="b-h">Aspect relates \(E\) to \(T\)</h2>
       <div class="b-steps">
-        <div class="b-step"><div class="b-step-lab">de re — individual fixed in \(w_0\)</div><div class="b-step-math">\exists x[\text{violinist}(x,w_0)\wedge\exists w'(\textsc{Acc}(w_0,w')\wedge\text{marry}(c,x,w'))]</div></div>
-        <div class="b-step"><div class="b-step-lab">de dicto — described inside the modal</div><div class="b-step-math">\exists w'[\textsc{Acc}(w_0,w')\wedge\exists x(\text{violinist}(x,w')\wedge\text{marry}(c,x,w'))]</div></div>
-        <div class="b-step"><div class="b-step-lab">What differs</div><div class="b-step-math">\text{scope of }\exists x\text{ relative to }\exists w'\text{; the world where }\textit{violinist}\text{ is evaluated}</div></div>
-        <div class="b-step step-future"><div class="b-step-lab">General lesson</div><div class="b-step-math">\textbf{de re}: x\text{ fixed in }w_0\quad\textbf{de dicto}: x\text{ varies with }w'</div></div>
+        <div class="b-step"><div class="b-step-lab">Simple (eventive)</div><div class="b-step-math">E \subseteq T \quad\text{— the event falls within the topic time}</div></div>
+        <div class="b-step"><div class="b-step-lab">Perfect</div><div class="b-step-math">E < T \quad\text{— the event precedes the topic time (a result holds at }T)</div></div>
+        <div class="b-step"><div class="b-step-lab">Progressive</div><div class="b-step-math">T \subseteq E \quad\text{— the topic time sits inside an ongoing event}</div></div>
+        <div class="b-step step-future"><div class="b-step-lab">Stative simple</div><div class="b-step-math">T \subseteq E \ \text{or}\ E \supseteq T \quad\text{— the state holds throughout }T</div></div>
       </div>
+      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:18px">Combine a tense relation (\(T\) vs \(S\)) with an aspect relation (\(E\) vs \(T\)) to derive each English form — e.g. <em>will have finished</em>: \(S<T\) and \(E<T\).</p>
       <div class="lens-progress" data-lens="formal"></div>
     </div>
   </div>
@@ -240,29 +254,29 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Typological">
   <div class="lxd2 lens-typological pal-a">
     <div class="l"><div class="num">IV</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-typ"/></svg></div></div>
-    <div class="r"><div class="lab">Typological</div><div class="ct">LENS 04 / 04 · LI7869 · Week 12</div><h2>What modals lexicalise</h2><div class="ask">English fixes force and lets context choose flavour. Some languages do exactly the reverse.</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Typological</div><div class="ct">LENS 04 / 04 · LI7869 · Week 12</div><h2>Tenseless languages</h2><div class="ask">Not every language grammaticalises tense — yet speakers still locate events in time.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="typological"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="typological" data-label="Typological — St'át'imcets">
+<section class="slide" data-lens="typological" data-label="Typological — Tense across languages">
   <div class="b-slide pal-a lens-typological">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></span>Typological<span class="ct">LENS 04 / 04</span></div>
-      <h2 class="b-h">The mirror image: St'át'imcets</h2>
+      <h2 class="b-h">Aspect-prominent and tenseless systems</h2>
       <div class="f-box-wrap">
         <div class="c-box" style="--acc:var(--c-def)">
-          <div class="c-box-head"><span class="c-box-badge">Flavour is lexical</span></div>
-          <div class="c-box-body">The epistemic clitic <span style="font-family:var(--mono)">=k'a</span> is <em>only</em> epistemic; the deontic <span style="font-family:var(--mono)">=ka</span> is <em>only</em> deontic. Flavour is fixed by the lexical item, not by context.</div>
+          <div class="c-box-head"><span class="c-box-badge">Tenseless languages</span></div>
+          <div class="c-box-body">Mandarin has no grammatical tense; it marks aspect (perfective <em>le</em>, durative <em>zhe</em>) and leaves location-in-time to context and adverbs. The \(T\)–\(S\) relation is inferred.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Force is contextual</span></div>
-          <div class="c-box-body">Each item can be 'must', 'might', 'may' or 'can' depending on context — <em>force</em> varies, <em>flavour</em> does not. Exactly the reverse of English.</div>
+          <div class="c-box-head"><span class="c-box-badge">Relative tense</span></div>
+          <div class="c-box-body">Many languages use <em>relative</em> tense (anchored to a reference time, not speech time) or graded/remoteness distinctions (today's-past vs yesterday's-past) absent in English.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-key)">
-          <div class="c-box-head"><span class="c-box-badge">Why it matters</span></div>
-          <div class="c-box-body">Force and restriction are <strong>separable</strong> parameters. Languages can lexicalise either one and leave the other to context — a strong argument for the Kratzerian two-part architecture.</div>
+          <div class="c-box-head"><span class="c-box-badge">Moral</span></div>
+          <div class="c-box-body">The \(S\), \(T\), \(E\) architecture is general; languages choose which relations to <strong>grammaticalise</strong> and which to leave to inference.</div>
         </div>
       </div>
       <div class="lens-progress" data-lens="typological"></div>
@@ -278,12 +292,12 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
       <div class="b-kick">Week 12 — wrap-up</div>
       <h2 class="b-h">Four lenses, one picture</h2>
       <div class="f-box-wrap">
-        <div class="c-box" style="--acc:var(--lens-emp)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-emp)">Empirical</span></div><div class="c-box-body">Modal expressions and intensionality; flavour ambiguity; de re / de dicto and modal–negation scope.</div></div>
-        <div class="c-box" style="--acc:var(--lens-his)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-his)">Historical</span></div><div class="c-box-body">Kripke's possible worlds and accessibility, Hintikka's attitudes, Kratzer's conversational backgrounds.</div></div>
-        <div class="c-box" style="--acc:var(--lens-for)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-for)">Formal</span></div><div class="c-box-body">\(\Diamond=\exists w\), \(\Box=\forall w\) over accessible worlds; flavour = restriction; de re/de dicto as scope.</div></div>
-        <div class="c-box" style="--acc:var(--lens-typ)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-typ)">Typological</span></div><div class="c-box-body">St'át'imcets fixes flavour and varies force — force and restriction are separable parameters.</div></div>
+        <div class="c-box" style="--acc:var(--lens-emp)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-emp)">Empirical</span></div><div class="c-box-body">Tense vs aspect; the stative/habitual present split; the imperfective paradox and progressive-coerced states.</div></div>
+        <div class="c-box" style="--acc:var(--lens-his)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-his)">Historical</span></div><div class="c-box-body">Reichenbach's three points, Partee's tense-as-pronoun, Klein's topic time.</div></div>
+        <div class="c-box" style="--acc:var(--lens-for)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-for)">Formal</span></div><div class="c-box-body">\(S,T,E\): tense relates \(T\) to \(S\); aspect relates \(E\) to \(T\) (simple, perfect, progressive).</div></div>
+        <div class="c-box" style="--acc:var(--lens-typ)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-typ)">Typological</span></div><div class="c-box-body">Tenseless and aspect-prominent languages locate events through aspect, context, and relative tense.</div></div>
       </div>
-      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:30px"><strong>That completes the term:</strong> from truth conditions and sets, through quantification, events and time, to the worlds beyond the actual.</p>
+      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:30px"><strong>Next:</strong> Modality — possibility, necessity, and reasoning about worlds beyond the actual.</p>
     </div>
   </div>
 </section>
@@ -297,7 +311,11 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <template id="__bundler_thumbnail">
   <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
     <rect width="100" height="100" fill="#07284a"/>
-    <text x="50" y="60" font-family="serif" font-size="30" fill="#82b4dc" text-anchor="middle">◇ □</text>
+    <line x1="14" y1="50" x2="86" y2="50" stroke="#82b4dc" stroke-width="2.5"/>
+    <circle cx="34" cy="50" r="4" fill="#c1daee"/><circle cx="50" cy="50" r="4" fill="#c1daee"/><circle cx="68" cy="50" r="4" fill="#82b4dc"/>
+    <text x="34" y="40" font-family="monospace" font-size="9" fill="#82b4dc" text-anchor="middle">E</text>
+    <text x="50" y="40" font-family="monospace" font-size="9" fill="#82b4dc" text-anchor="middle">T</text>
+    <text x="68" y="40" font-family="monospace" font-size="9" fill="#82b4dc" text-anchor="middle">S</text>
     <text x="50" y="96" font-family="serif" font-size="7" fill="#82b4dc" text-anchor="middle">LI7869 · LECTURE DECK</text>
   </svg>
 </template>

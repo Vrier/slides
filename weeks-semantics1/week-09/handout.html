@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LI7869 · Week 9 — Thematic Roles & UTAH · Handout</title>
+<title>LI7869 · Week 9 — Verbs & Events · Handout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -46,14 +46,14 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
 
   <div class="h-title-row">
     <div class="h-week">Week 9</div>
-    <h1 class="h-title">Thematic Roles, Event Structure &amp; UTAH</h1>
+    <h1 class="h-title">Verbs &amp; Events — Davidsonian Semantics</h1>
   </div>
 
   <div class="lens-roadmap">
-    <div class="lr-item lens-empirical"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></div><div class="lr-lab">Empirical</div><div class="lr-q">Roles, alternations &amp; psych verbs</div></div>
-    <div class="lr-item lens-historical"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></div><div class="lr-lab">Historical</div><div class="lr-q">Fillmore to Dowty</div></div>
-    <div class="lr-item lens-formal"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></div><div class="lr-lab">Formal</div><div class="lr-q">From grids to LCS</div></div>
-    <div class="lr-item lens-typological"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></div><div class="lr-lab">Typological</div><div class="lr-q">Mapping roles to syntax</div></div>
+    <div class="lr-item lens-empirical"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></div><div class="lr-lab">Empirical</div><div class="lr-q">The adverb problem</div></div>
+    <div class="lr-item lens-historical"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></div><div class="lr-lab">Historical</div><div class="lr-q">Davidson &amp; neo-Davidsonians</div></div>
+    <div class="lr-item lens-formal"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></div><div class="lr-lab">Formal</div><div class="lr-q">An event variable</div></div>
+    <div class="lr-item lens-typological"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></div><div class="lr-lab">Typological</div><div class="lr-q">Overt event structure</div></div>
   </div>
 
   <!-- EMPIRICAL -->
@@ -61,24 +61,19 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     <div class="lens-sec-head lens-empirical">
       <span class="lsh-glyph"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>
       <span class="lsh-lab">Empirical</span>
-      <span class="lsh-q">What does a verb's participant structure look like?</span>
+      <span class="lsh-q">Why do adverbs entail the unmodified sentence?</span>
+    </div>
+    <div class="callout callout-ex">
+      <span class="badge">Data</span>
+      <p><em class="sent">Jones buttered the toast slowly, in the kitchen, with a knife</em> ⊨ <em class="sent">Jones buttered the toast</em>. Any subset of adjuncts may be dropped.</p>
     </div>
     <div class="callout callout-note">
-      <span class="badge">Role labels</span>
-      <p><b>Agent</b> volitional controller · <b>Causer</b> brings about change, non-volitional · <b>Theme</b> moves/changes/is located · <b>Patient</b> affected · <b>Goal/Source/Path</b> endpoint/start/route · <b>Recipient/Benefactive</b> possessor reached / intended · <b>Experiencer</b> feels or perceives · <b>Stimulus</b> is perceived or provokes.</p>
+      <span class="badge">Argument vs adjunct</span>
+      <p>Arguments (subject, object) are selected by the verb, often obligatory, not freely repeatable. Adjuncts (adverbs, many PPs) are optional and stack freely. A good semantics keeps the contrast while predicting the entailments.</p>
     </div>
-    <div class="ex-block">
-      <div class="ex-tool-intro">
-        <div class="tl-label">New tool</div>
-        <div class="tl-name">Reading off thematic roles</div>
-        <p>For each DP, ask: does it act, undergo change, mark an endpoint, or feel something? Then label it. Severed into neo-Davidsonian form, <em class="sent">Sarah threw the branch at the window</em> = \(\exists e[\textsc{throw}(e)\wedge\textsc{agent}(e,s)\wedge\textsc{theme}(e,b)\wedge\textsc{goal}(e,w)]\).</p>
-      </div>
-      <div class="ex-tasks">
-        <div class="ex-tasks-head">Practice · 3 tasks</div>
-        <div class="ex-task"><span class="tn">1</span><span class="tb">Label the roles, then give neo-Davidsonian forms: <em class="sent">The vase broke.</em> · <em class="sent">The faucet dripped water onto the floor.</em><div class="answer-space" style="--lines:3"></div></span></div>
-        <div class="ex-task"><span class="tn">2</span><span class="tb"><em class="sent">Selena sent Luke a postcard.</em> · <em class="sent">Maya baked Leo a cake.</em> — identify recipient vs benefactive.<div class="answer-space" style="--lines:3"></div></span></div>
-        <div class="ex-task"><span class="tn">3</span><span class="tb"><em class="sent">All of the hikers trudged along the ridge to the lodge from their camp.</em> — label every PP (path, goal, source).<div class="answer-space" style="--lines:3"></div></span></div>
-      </div>
+    <div class="ex-instrn">
+      <div class="ex-instrn-head">Reflect</div>
+      <div class="ex-it"><div class="it-lead"><span class="it-n">1</span><span class="it-instr">The bad idea:</span></div><p class="it-task">Suppose adverbs were extra argument slots: \(\textsc{butter}(x_1,\dots,x_n)\). Explain why this is the wrong way to think about verbal meaning. Give three different adjunct types that would each demand a new slot.</p><div class="answer-space" style="--lines:4"></div></div>
     </div>
   </div>
 
@@ -87,11 +82,11 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     <div class="lens-sec-head lens-historical">
       <span class="lsh-glyph"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></span>
       <span class="lsh-lab">Historical</span>
-      <span class="lsh-q">How did role theory get from labels to entailments?</span>
+      <span class="lsh-q">From Davidson's event argument to the neo-Davidsonian programme</span>
     </div>
     <div class="callout callout-note">
       <span class="badge">Background</span>
-      <p><strong>Fillmore (1968)</strong> proposed deep "cases"; <strong>Gruber &amp; Jackendoff</strong> developed localist roles (theme, goal, source, path) in Lexical Conceptual Structure; <strong>Baker (1988)</strong> formulated UTAH; <strong>Dowty (1991)</strong> replaced discrete labels with <em>Proto-Agent</em> and <em>Proto-Patient</em> entailment clusters, deriving argument selection by counting entailments.</p>
+      <p><strong>Davidson (1967)</strong> proposed action verbs carry a hidden event argument \(e\); adverbs are predicates of \(e\). Independent evidence that events are "things": event pronouns (<em>Mary did it too</em>), quantification (<em>everything John did</em>), and perception reports (<em>John saw Mary buttering the toast</em>). <strong>Parsons (1990)</strong> and others took the further <em>neo-Davidsonian</em> step of relating <em>all</em> participants to the event by thematic roles.</p>
     </div>
   </div>
 
@@ -100,26 +95,41 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     <div class="lens-sec-head lens-formal">
       <span class="lsh-glyph"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>
       <span class="lsh-lab">Formal</span>
-      <span class="lsh-q">LCS decomposition and role predicates</span>
+      <span class="lsh-q">Building the representation</span>
     </div>
     <div class="callout callout-def">
-      <span class="badge">LCS schemas</span>
-      <p>agent = \(x\) in \(\textsc{do}(x,[\dots])\) · causer = \(x\) in \(x\ \textsc{cause}\ [\dots]\) · theme = \(y\) in \(\textsc{become}[P(y)]\) · goal = \(z\) in \(\textsc{become}[\textsc{be-at}(y,z)]\) · object-experiencer = \(x\ \textsc{cause}\ [\textsc{become}[\textsc{feel}(y,\text{state})]]\).</p>
+      <span class="badge">Two representations</span>
+      <p><strong>Davidsonian:</strong> \(\exists e[\textsc{butter}(j,t,e)\wedge\textsc{slow}(e)]\) — subject and object inside the verb. <strong>Neo-Davidsonian:</strong> \(\exists e[\textsc{butter}(e)\wedge\textsc{agent}(e,j)\wedge\textsc{theme}(e,t)\wedge\textsc{slow}(e)]\) — participants severed into roles.</p>
     </div>
     <div class="callout callout-key">
       <span class="badge">Key idea</span>
-      <p>The <strong>Theta Criterion</strong> (one role per argument, one argument per role) and <strong>UTAH</strong> (same role → same position) link decomposition to syntax. <strong>Burzio's Generalisation</strong> ties accusative case to having an external argument.</p>
+      <p>Each adjunct is a separate conjunct, so the entailment to a less-modified sentence is just conjunction elimination: \(\exists e[\textsc{butter}(j,t,e)\wedge\textsc{in}(e,k)\wedge\textsc{with}(e,n)]\models\exists e[\textsc{butter}(j,t,e)]\).</p>
     </div>
     <div class="ex-block">
       <div class="ex-tool-intro">
         <div class="tl-label">New tool</div>
-        <div class="tl-name">LCS ↔ neo-Davidsonian</div>
-        <p>Read a role off a structural position in the LCS, then realise it as a role predicate of the event.</p>
+        <div class="tl-name">Davidsonian translation</div>
+        <p>Keep selected arguments inside the verb; existentially close the event; add each adjunct as a conjoined predicate of \(e\).</p>
+      </div>
+      <div class="ex-tasks">
+        <div class="ex-tasks-head">Practice · 3 tasks</div>
+        <div class="ex-task"><span class="tn">1</span><span class="tb">Identify the arguments and adjuncts in <em class="sent">Lucy poured the coffee in the kitchen at midnight</em>, then give a Davidsonian representation.<div class="answer-space" style="--lines:3"></div></span></div>
+        <div class="ex-task"><span class="tn">2</span><span class="tb">Give a Davidsonian representation of <em class="sent">Brutus stabbed Caesar violently with a knife</em>, and show two of the entailments it predicts.<div class="answer-space" style="--lines:3"></div></span></div>
+        <div class="ex-task"><span class="tn">3</span><span class="tb">Now give the <em>neo-Davidsonian</em> representation of the same sentence using <span class="chip">agent</span>, <span class="chip">theme</span>.<div class="answer-space" style="--lines:2"></div></span></div>
+      </div>
+    </div>
+
+    <div class="ex-block" style="margin-top:9pt">
+      <div class="ex-tool-intro">
+        <div class="tl-label">New tool</div>
+        <div class="tl-name">Why sever the arguments?</div>
+        <p>Neo-Davidsonian representations make alternations and causative/inchoative pairs share a core, with entailments by conjunct-dropping.</p>
       </div>
       <div class="ex-tasks">
         <div class="ex-tasks-head">Apply it</div>
-        <div class="ex-task"><span class="tn">1</span><span class="tb">For each LCS, give (i) an English verb, (ii) the main roles, (iii) a neo-Davidsonian form: \(x\ \textsc{cause}[\textsc{become}[\text{broken}(y)]]\); \(\textsc{do}(x,[\text{walk}(x)])\); \(x\ \textsc{cause}[\textsc{become}[\textsc{be-at}(y,z)]]\).<div class="answer-space" style="--lines:4"></div></span></div>
-        <div class="ex-task"><span class="tn">2</span><span class="tb">Causative/inchoative: give forms for <em class="sent">John broke the vase</em> and <em class="sent">The vase broke</em>, and state the entailment.<div class="answer-space" style="--lines:2"></div></span></div>
+        <div class="ex-task"><span class="tn">1</span><span class="tb">Give one neo-Davidsonian core for both <em class="sent">load the truck with hay</em> and <em class="sent">load the hay onto the truck</em>.<div class="answer-space" style="--lines:2"></div></span></div>
+        <div class="ex-task"><span class="tn">2</span><span class="tb">Write neo-Davidsonian forms for <em class="sent">Mary opened the door</em> and <em class="sent">The door opened</em>, and show the entailment between them.<div class="answer-space" style="--lines:3"></div></span></div>
+        <div class="ex-task"><span class="tn">3</span><span class="tb"><em class="sent">The door was opened deliberately</em> implies an agent. Give a representation that captures this; what does it cost the neo-Davidsonian?<div class="answer-space" style="--lines:3"></div></span></div>
       </div>
     </div>
   </div>
@@ -129,22 +139,21 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     <div class="lens-sec-head lens-typological">
       <span class="lsh-glyph"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></span>
       <span class="lsh-lab">Typological</span>
-      <span class="lsh-q">Reinhart's features and the psych-verb puzzle</span>
+      <span class="lsh-q">Where is event structure spelled out morphologically?</span>
     </div>
     <div class="callout callout-note">
       <span class="badge">Overview</span>
-      <p>Reinhart decomposes roles into <b>[±c]</b> (causes change) and <b>[±m]</b> (mental): Agent [+c,+m], Causer [+c,−m], Experiencer [−c,+m], Theme [−c,−m]. When two positions are open, the higher role takes the higher position — predicting subject- vs object-experiencer realisation across languages.</p>
+      <p>Case marking (instrumental, dative, ergative) overtly tags a participant's role; <strong>applicatives</strong> add a participant via a verbal affix (a morphological thematic-role conjunct); <strong>serial-verb</strong> constructions describe one complex event with several verbs sharing arguments — all visible support for an event variable and severed roles.</p>
     </div>
     <div class="ex-instrn">
       <div class="ex-instrn-head">Cross-linguistic</div>
-      <div class="ex-it"><div class="it-lead"><span class="it-n">1</span><span class="it-instr">Classify:</span></div><p class="it-task">For <em class="sent">The article enraged Thomas</em>, <em class="sent">Midge loves ice cream</em>, and <em class="sent">The poltergeist frightened John</em>: is the non-experiencer more a cause or a target? Do realisations track Reinhart's features?</p><div class="answer-space" style="--lines:4"></div></div>
-      <div class="ex-it"><div class="it-lead"><span class="it-n">2</span><span class="it-instr">Your own data:</span></div><p class="it-task">In a language you know, give a subject-experiencer and an object-experiencer psych verb. How is each participant case-marked?</p><div class="answer-space" style="--lines:4"></div></div>
+      <div class="ex-it"><div class="it-lead"><span class="it-n">1</span><span class="it-instr">Your own data:</span></div><p class="it-task">In a language you know, how is an instrument or a beneficiary marked (case, adposition, applicative)? Show how the marking corresponds to a neo-Davidsonian thematic-role conjunct.</p><div class="answer-space" style="--lines:5"></div></div>
     </div>
   </div>
 
   <div class="h-footer">
     <span class="left">LI7869 · Describing Meaning</span>
-    <span>Week 9 · Thematic Roles &amp; UTAH</span>
+    <span>Week 9 · Verbs &amp; Events</span>
     <span>1</span>
   </div>
 </div><!-- /page -->

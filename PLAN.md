@@ -1578,3 +1578,33 @@ what the next session must know)*
 - Print: a content slide filled to the pixel (its source line pushed below y = 911, slide bottom past 957) prints
   without its source line. Found and fixed on week 12 slides 10, 17 and 47. Week 4 slide 38 and week 9 slides 17
   and 31 still print without theirs.
+
+### 2026-12-07 — Pragmatics I split from LI7862; Semantics I restructured (Hilary 2027)
+- Planned with Thomas in chat on 6 and 7 December. Plans: `docs/pragmatics-1-course-plan.md`,
+  `docs/semantics-1-course-plan.md`.
+- **Pragmatics I (LIU22012) is its own module**, hub key `prag1`: catalogue `shared/prag1-meta.js`, rail
+  `shared/prag1-rail.js`, folder `weeks-pragmatics1/`, burgundy theme and accent shared with LI7862 for now.
+  Twelve week titles, no materials: Pragmatic Meaning, Speech Acts, Implicature, Games & Mind Reading,
+  Presupposition, Common Ground & Projection, Reading Week, Questions & Information Structure, Information,
+  Efficient Communication, Politeness, Pragmatic Frameworks. Registered in `scripts/check.mjs` (catalogue
+  sync, concepts and skills) and `scripts/new-week.mjs` (`npm run new -- prag1 <week>`).
+- **LI7862 untouched** apart from `prag-meta.js` and the hub listing it as a single-coded module
+  (button "Linguistic Pragmatics"). Its week pages are as taught; its PDFs were reprinted only because the
+  catalogue file they load changed.
+- `overview-liu22012.html` moved to `weeks-pragmatics1/`: new week table (no reading links until the weeks
+  exist) and the summary sentence on what the weeks cover. Its assessment section still names the old week
+  ranges; Thomas has parked assessment for now.
+- **Semantics I / Describing Meaning**: week 4 Types, λ and Binding and week 5 Modification are new (not
+  built). Moved: mass and count 4 to 10; generalised quantifiers deck, handout and homework 5 to 6 (the
+  readings were already at 6); scope deck, handout and homework 6 to 8 with the scope readings from 5; events
+  8 to 9 (now Events and Thematic Roles); Aktionsart 10 to 11; tense and aspect 11 to 12. Week labels, due
+  lines and cross-references inside the moved pages renumbered; content otherwise unchanged. Sections are now
+  Foundations, Logic & Sets, Composition, Quantification, Reading Week, Scope, Events & Roles, Nouns &
+  Plurality, Time & Aspect (week 8 has its own section because the rail lists sections in teaching order).
+- Parked, unlinked from the hub: `weeks-semantics1/parked-thematic-roles/` and `parked-modality/`.
+  `week-meta.js` gains `PARKED_WEEKS` and `deck-rail.js` prints a week's `label` when it has one, so a parked
+  deck's rail reads "Parked" with its old title.
+- Week 1 deck, Week by week slide: new titles in three groups (Meaning & logic; Composition &
+  quantification; Events, things & time). Figure gallery section titles renumbered.
+- To do: build Semantics I weeks 4 and 5; merge the roles material into week 9; build the Pragmatics I
+  weeks; revisit the Pragmatics I assessment text.

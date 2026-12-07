@@ -1,7 +1,7 @@
 # Trinity Teaching Workspace — Lecture, Handout, Readings & Homework System
 
 This repo holds **weekly teaching materials** for Dr Thomas Stephen's formal
-semantics & pragmatics modules at Trinity College Dublin — **five modules** sharing
+semantics & pragmatics modules at Trinity College Dublin — **six modules** sharing
 one infrastructure. Each week is authored quickly from a worked reference week.
 
 Everything is **static HTML/CSS/JS** — no build step. Preview any file by opening it
@@ -43,7 +43,7 @@ Artifact status in the hub: `ready` (built) · `draft` (scaffold exists) · `non
 
 ---
 
-## The five modules
+## The six modules
 
 Every module shares the same global catalogue API (`MODULE_SECTIONS` / `WEEKS` /
 `getWeek` / `MODULE`, plus `LENSES` where it uses lenses) so the rail filler reads it
@@ -55,13 +55,26 @@ organising spine**:
 | Semantics I / Describing Meaning | LIU11011 / **LI7869** | `weeks-semantics1/` | `week-meta.js` | `deck-rail.js` | none (base TCD blue) | `#0569b9` | Four lenses |
 | Semantics II | LIU33008 | `weeks-semantics2/` | `sem2-meta.js` | `sem2-rail.js` | `theme-teal.css` | `#136f5c` | Four lenses |
 | Semantics III | LIU44010 | `weeks-semantics3/` | `sem3-meta.js` | `sem3-rail.js` | `theme-indigo.css` | `#4b3c9a` | Two arcs |
-| Pragmatics I / Linguistic Pragmatics | LIU22012 / **LI7862** | `weeks-pragmatics/` | `prag-meta.js` | `prag-rail.js` | `theme-burgundy.css` | `#8a2f4a` | Four lenses (4th = *Applied*) |
+| Pragmatics I | LIU22012 | `weeks-pragmatics1/` | `prag1-meta.js` | `prag1-rail.js` | `theme-burgundy.css` (shared with LI7862 for now) | `#8a2f4a` | Four lenses (4th = *Applied*) |
+| Linguistic Pragmatics | **LI7862** | `weeks-pragmatics/` | `prag-meta.js` | `prag-rail.js` | `theme-burgundy.css` | `#8a2f4a` | Four lenses (4th = *Applied*) |
 | Pragmatics II | LIU44008 | `weeks-pragmatics2/` | `prag2-meta.js` | `prag2-rail.js` | `theme-rust.css` | `#b23a1e` | Three approaches |
 
-**Dual-coded modules** (Semantics I, Pragmatics I): the same week files are taught
+**Dual-coded module** (Semantics I / Describing Meaning): the same week files are taught
 under an undergraduate code (default identity) **and** an MPhil code. The weeks are
 shared — only the identity label and the per-identity overview/assessment docs differ.
-The split lives in each catalogue's `MODULE.identities[]` and the hub's `IDENTITIES`.
+The split lives in the catalogue's `MODULE.identities[]` and the hub's `IDENTITIES`.
+
+**Pragmatics I and Linguistic Pragmatics are two modules** (since 2026-12-07). They were
+dual-coded until Pragmatics I took its own 12-week structure for Hilary 2027
+(`docs/pragmatics-1-course-plan.md`). LI7862 (`prag`, `weeks-pragmatics/`) stays as
+taught in Michaelmas 2026. Pragmatics I (`prag1`, `weeks-pragmatics1/`) has its week
+titles and overview only; build each week there, copying from the matching LI7862 week
+where the plan says it carries over, and relabel the copy LIU22012.
+
+**Semantics I was restructured on 2026-12-07** for Hilary 2027
+(`docs/semantics-1-course-plan.md`): weeks 4 and 5 are new (not built), the existing
+weeks moved to new numbers, and the thematic-roles and modality weeks are parked in
+`weeks-semantics1/parked-*/` (unlinked from the hub; `PARKED_WEEKS` in `week-meta.js`).
 
 **Not yet built:** Semantics II deck/handout/homework content (readings are done for
 every week; week 1 has generated scaffolds). To scaffold any missing week, run
@@ -102,11 +115,14 @@ scripts/make-pdfs.mjs           premade PDFs for the hub's PDF buttons — `npm 
 scripts/hub-pdfs.mjs            which pages need one, and the source hashes (used by both)
 pattern-library/                deck.html + print.html — canonical copy of every shared
                                 pattern (see Reference weeks below; not linked from the hub)
-weeks-semantics1/               Semantics I / Describing Meaning (12 wks; wk 7 reading)
+weeks-semantics1/               Semantics I / Describing Meaning (12 wks; wk 7 reading;
+                                wks 4–5 not built yet)
   figures/                      interactive lattice/event figures + figure-gallery.html
+  parked-thematic-roles/  parked-modality/   weeks out of the running order since 2026-12-07
 weeks-semantics2/               Semantics II (readings only so far)
 weeks-semantics3/               Semantics III (wks 1–6, 8; 9–12 presentations)
-weeks-pragmatics/               Pragmatics I / Linguistic Pragmatics (12 wks)
+weeks-pragmatics1/              Pragmatics I (overview only so far; weeks not built)
+weeks-pragmatics/               Linguistic Pragmatics, LI7862 (12 wks)
   week-02/                      also holds pragmatics-map.html + logic-in-exile-map.html
 weeks-pragmatics2/              Pragmatics II (wks 1–6, 8; 9–12 presentations)
   week-NN/  deck.html  handout.html  readings.html  exercises.html
@@ -156,7 +172,7 @@ shared runtime dependency is the module's `*-meta.js` → its `*-rail.js` (modul
 - **Identify the module** → folder, `*-meta.js`, `*-rail.js`, theme (table above).
 - Check the week's entry in that module's `*-meta.js` (title + `section` index into `MODULE_SECTIONS`, plus `figures`/`arc`/`approach` where used). Update it if wrong — this drives the rail. Mirror any status change into `index.html`'s `WEEKS`.
 - **If the week's files don't exist yet, scaffold them:** `npm run new -- <module> <week>`
-  (modules: `sem` `sem2` `sem3` `prag` `prag2`). It wires the right catalogue/rail/theme,
+  (modules: `sem` `sem2` `sem3` `prag1` `prag` `prag2`). It wires the right catalogue/rail/theme,
   pre-fills the roadmap and dividers from the meta's lens `q`/`d` (or the arc/approach
   cards), skips files that already exist, and flips the hub statuses `none`→`draft`.
   Fill the lens `q`/`d` in the meta FIRST — the scaffold inherits them.

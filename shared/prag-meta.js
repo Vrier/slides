@@ -104,21 +104,13 @@ function blankLenses() {
 
 window.getWeek = function (no) { return window.WEEKS.find((w) => w.no === Number(no)); };
 
-/* Module-level documents. This content is DUAL-CODED: the same weeks are taught as
-   the undergrad Pragmatics I (LIU22012, default; coordinated by Dr Conor Pyle) and
-   the MPhil Linguistic Pragmatics (LI7862). The WEEKS above are SHARED — only the
-   identity label and these distinct overview/assessment documents differ.
-   Weightings from the 2025-26 handbooks. status: 'none' until authored. */
+/* Module-level documents. Single-coded since 2026-12-07: the undergrad
+   Pragmatics I (LIU22012) took its own structure for Hilary 2027 and now has its
+   own catalogue (prag1-meta.js) and folder (weeks-pragmatics1/). These weeks stay
+   as taught in Michaelmas 2026. status: 'none' until authored. */
 window.MODULE = {
-  default: "liu22012",
+  default: "li7862",
   identities: [
-    { key: "liu22012", code: "LIU22012", name: "Pragmatics I", term: "Semester 2 / Hilary", coordinator: "Dr Conor Pyle",
-      overview: { file: "overview-liu22012.html", status: "ready" },
-      assessments: [
-        { no: 1, title: "Assessment 1", weight: 20, file: "assessments/liu22012-a1.html", status: "none" },
-        { no: 2, title: "Assessment 2", weight: 20, file: "assessments/liu22012-a2.html", status: "none" },
-        { no: 3, title: "Assessment 3", weight: 60, file: "assessments/liu22012-a3.html", status: "none" },
-      ] },
     { key: "li7862", code: "LI7862", name: "Linguistic Pragmatics", term: "Semester 1 / Michaelmas", coordinator: "Dr Thomas Stephen",
       overview: { file: "overview-li7862.html", status: "ready" },
       assessments: [

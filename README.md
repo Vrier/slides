@@ -1,7 +1,7 @@
 # slides.tstephen.com
 
 Weekly teaching materials for Dr Thomas Stephen's formal semantics & pragmatics
-modules at Trinity College Dublin — five modules, each week shipping four artifacts:
+modules at Trinity College Dublin — six modules, each week shipping four artifacts:
 **deck · handout · readings · homework**. All plain static HTML/CSS/JS; nothing to
 build, nothing to install.
 
@@ -10,14 +10,15 @@ build, nothing to install.
   every module. It is a working view for the lecturer; students only ever get direct
   links to individual week pages.
 
-## The five modules
+## The six modules
 
 | Module | Folder | Status |
 |---|---|---|
-| Semantics I / Describing Meaning | `weeks-semantics1/` | 12 weeks built (wk 7 = reading week) |
+| Semantics I / Describing Meaning | `weeks-semantics1/` | restructured Dec 2026: wks 4–5 not built; roles and modality weeks parked |
 | Semantics II | `weeks-semantics2/` | readings only — weeks not yet built |
 | Semantics III | `weeks-semantics3/` | wks 1–6, 8 built; 9–12 student presentations |
-| Pragmatics I / Linguistic Pragmatics | `weeks-pragmatics/` | 12 weeks (wk 1 deck/handout pending) |
+| Pragmatics I | `weeks-pragmatics1/` | new structure for Hilary 2027; overview only, weeks not built |
+| Linguistic Pragmatics (LI7862) | `weeks-pragmatics/` | 12 weeks, as taught Michaelmas 2026 |
 | Pragmatics II | `weeks-pragmatics2/` | wks 1–6, 8 built; 9–12 student presentations |
 
 Each week folder holds `deck.html`, `handout.html`, `readings.html`, `exercises.html`
@@ -59,5 +60,5 @@ Ported from the original Claude workspace ("Trinity College Slides"), July 2026.
 Excluded: `_archive/` (superseded monolithic system), scratch files, and two
 superseded drafts in `weeks-pragmatics/week-02/` (`deck-v1-boxes.html`, the map
 design exploration). Renamed to kebab-case: `pragmatics-map.html`,
-`logic-in-exile-map.html` (both week-02 Pragmatics I), and
+`logic-in-exile-map.html` (both week-02 Linguistic Pragmatics), and
 `weeks-semantics1/figures/figure-gallery.html`.

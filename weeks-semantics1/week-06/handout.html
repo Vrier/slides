@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LI7869 · Week 6 — Scope & Quantification · Handout</title>
+<title>LI7869 · Week 6 — Determiners & Quantifiers · Handout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -46,14 +46,14 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
 
   <div class="h-title-row">
     <div class="h-week">Week 6</div>
-    <h1 class="h-title">Quantifiers, Scope &amp; Evidence</h1>
+    <h1 class="h-title">Determiners &amp; Generalised Quantifiers</h1>
   </div>
 
   <div class="lens-roadmap">
-    <div class="lr-item lens-empirical"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></div><div class="lr-lab">Empirical</div><div class="lr-q">One string, two meanings</div></div>
-    <div class="lr-item lens-historical"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></div><div class="lr-lab">Historical</div><div class="lr-q">Quantifying-in &amp; Quantifier Raising</div></div>
-    <div class="lr-item lens-formal"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></div><div class="lr-lab">Formal</div><div class="lr-q">Relations &amp; operator order</div></div>
-    <div class="lr-item lens-typological"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></div><div class="lr-lab">Typological</div><div class="lr-q">Rigid vs flexible scope</div></div>
+    <div class="lr-item lens-empirical"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></div><div class="lr-lab">Empirical</div><div class="lr-q">Quantified DPs aren't names</div></div>
+    <div class="lr-item lens-historical"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></div><div class="lr-lab">Historical</div><div class="lr-q">Frege to Barwise &amp; Cooper</div></div>
+    <div class="lr-item lens-formal"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></div><div class="lr-lab">Formal</div><div class="lr-q">Determiners as set relations</div></div>
+    <div class="lr-item lens-typological"><div class="lr-glyph"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></div><div class="lr-lab">Typological</div><div class="lr-q">Conservativity as a universal</div></div>
   </div>
 
   <!-- EMPIRICAL -->
@@ -61,24 +61,16 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     <div class="lens-sec-head lens-empirical">
       <span class="lsh-glyph"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>
       <span class="lsh-lab">Empirical</span>
-      <span class="lsh-q">Where does the second reading come from?</span>
+      <span class="lsh-q">Why can't we treat a quantified DP as a name?</span>
     </div>
     <div class="callout callout-ex">
       <span class="badge">Data</span>
-      <p><em class="sent">Every student read a paper</em> is true if each read some paper (∀&gt;∃) <em>or</em> if one paper was read by all (∃&gt;∀). <em class="sent">A student didn't pass</em> splits ∃&gt;¬ vs ¬&gt;∃.</p>
+      <p><em class="sent">Every / some / no / most / exactly two hippo(s) swam.</em> Each says something about <em>how many</em> hippos swam, not about a particular hippo.</p>
+      <p><em class="sent">Neil swam</em> is true iff \(n\in\sem{\text{swam}}\). But <em class="sent">no hippo</em> denotes <strong>no individual</strong> — there is nothing to put in the set.</p>
     </div>
-    <div class="ex-block">
-      <div class="ex-tool-intro">
-        <div class="tl-label">New tool</div>
-        <div class="tl-name">Reading off scope-takers</div>
-        <p>List the scope-bearing expressions (quantifiers, negation, modals). For each ordering, paraphrase the situation it describes and check whether it is a genuinely available reading.</p>
-      </div>
-      <div class="ex-tasks">
-        <div class="ex-tasks-head">Practice · 3 tasks</div>
-        <div class="ex-task"><span class="tn">1</span><span class="tb"><em class="sent">A teacher praised every student.</em> List the scope-takers, give both orderings, and paraphrase each.<div class="answer-space" style="--lines:3"></div></span></div>
-        <div class="ex-task"><span class="tn">2</span><span class="tb"><em class="sent">She saw the man with a telescope.</em> Describe the two structures (PP on VP vs on NP) and the meaning each gives.<div class="answer-space" style="--lines:3"></div></span></div>
-        <div class="ex-task"><span class="tn">3</span><span class="tb"><em class="sent">John can't leave the prison.</em> Give the two scope relations of the modal and negation. Which is more accessible, and can context support the other?<div class="answer-space" style="--lines:3"></div></span></div>
-      </div>
+    <div class="ex-instrn">
+      <div class="ex-instrn-head">Reflect</div>
+      <div class="ex-it"><div class="it-lead"><span class="it-n">1</span><span class="it-instr">Argue it:</span></div><p class="it-task">Give two reasons that treating <em>every hippo</em> as denoting a special individual object is unattractive (think about ontology and about inference).</p><div class="answer-space" style="--lines:4"></div></div>
     </div>
   </div>
 
@@ -87,11 +79,11 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     <div class="lens-sec-head lens-historical">
       <span class="lsh-glyph"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></span>
       <span class="lsh-lab">Historical</span>
-      <span class="lsh-q">How did scope get a syntactic home?</span>
+      <span class="lsh-q">How did determiners come to be relations between sets?</span>
     </div>
     <div class="callout callout-note">
       <span class="badge">Background</span>
-      <p><strong>Montague (1973)</strong> handled scope with <em>quantifying-in</em>: a rule that introduces a quantified DP high in the derivation, binding a lower variable. <strong>May (1977, 1985)</strong> recast this as <em>Quantifier Raising</em> at a covert level, <strong>Logical Form</strong>: the two attachment heights yield the two readings. Later work (Reinhart) constrains which scopes are actually available.</p>
+      <p><strong>Frege (1879)</strong> analysed quantifiers as operators binding variables (\(\forall,\exists\)). <strong>Mostowski (1957)</strong> generalised them to arbitrary cardinalities. <strong>Barwise &amp; Cooper (1981)</strong> made the decisive linguistic move: a determiner denotes a <em>relation between two sets</em> \(A\) (the noun) and \(B\) (the predicate), so <em>most</em> and <em>exactly two</em> sit alongside <em>every</em>.</p>
     </div>
   </div>
 
@@ -100,23 +92,45 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     <div class="lens-sec-head lens-formal">
       <span class="lsh-glyph"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>
       <span class="lsh-lab">Formal</span>
-      <span class="lsh-q">Relations, logical forms, and operator order</span>
+      <span class="lsh-q">Determiners as set-theoretic conditions on \((A,B)\)</span>
     </div>
+
     <div class="callout callout-def">
-      <span class="badge">Definition</span>
-      <p>A transitive verb denotes a relation: \(\sem{\text{love}}=\{\langle x,y\rangle : x\text{ loves }y\}\). <em>Scope</em> is the relative order of operators (\(\forall,\exists,\neg,\Diamond\)) in the logical form; reordering them gives the readings.</p>
+      <span class="badge">Notation</span>
+      <p>Common nouns and VPs denote sets. \(A\) = restrictor (e.g. <em>hippos</em>); \(B\) = nuclear scope (e.g. <em>swim</em>); \(\mathrm{DET}(A)(B)\) = the truth condition of a determiner on its two set arguments.</p>
     </div>
+
     <div class="callout callout-key">
-      <span class="badge">Key idea</span>
-      <p>\(\forall x[\text{stu}(x)\to\exists y(\text{paper}(y)\wedge\text{read}(x,y))]\) (∀&gt;∃) is entailed by \(\exists y[\text{paper}(y)\wedge\forall x(\text{stu}(x)\to\text{read}(x,y))]\) (∃&gt;∀), but not conversely. The inverse reading is logically stronger.</p>
+      <span class="badge">Key entries</span>
+      <p>\(\mathbf{every}(A)(B)=[A\subseteq B]\) · \(\mathbf{some}(A)(B)=[A\cap B\neq\varnothing]\) · \(\mathbf{no}(A)(B)=[A\cap B=\varnothing]\) · \(\mathbf{most}(A)(B)=[\,|A\cap B|>|A\setminus B|\,]\).</p>
     </div>
-    <div class="ex-prog">
-      <div class="ex-prog-head">Progression · from prose to logical form</div>
-      <div class="ex-prog-instruction">Translate into predicate logic, using <span class="chip">dog(·)</span> <span class="chip">cat(·)</span> <span class="chip">swim(·)</span> <span class="chip">chase(·,·)</span> etc. Where a sentence is scopally ambiguous, give <em>both</em> logical forms.</div>
-      <div class="prog-item"><span class="pi-lab">(a)</span><div class="pi-body"><p><em class="sent">Every dog is happy.</em></p><div class="answer-space" style="--lines:2"></div></div></div>
-      <div class="prog-item"><span class="pi-lab">(b)</span><div class="pi-body"><p><em class="sent">John loves every dog.</em></p><div class="answer-space" style="--lines:2"></div></div></div>
-      <div class="prog-item"><span class="pi-lab">(c)</span><div class="pi-body"><p><em class="sent">Some dog chased some cat.</em></p><div class="answer-space" style="--lines:2"></div></div></div>
-      <div class="prog-item"><span class="pi-lab">(d)</span><div class="pi-body"><p><em class="sent">Every student read a paper.</em> — both readings.</p><div class="answer-space" style="--lines:3"></div></div></div>
+
+    <div class="ex-block">
+      <div class="ex-tool-intro">
+        <div class="tl-label">New tool</div>
+        <div class="tl-name">Evaluate &amp; derive determiner meanings</div>
+        <p>Given concrete sets you can <em>evaluate</em> a determiner; given an English gloss you can <em>derive</em> its condition using only \(\subseteq,\cap,\setminus,\varnothing,|\cdot|\).</p>
+      </div>
+      <div class="ex-tasks">
+        <div class="ex-tasks-head">Practice · 3 tasks</div>
+        <div class="ex-task"><span class="tn">1</span><span class="tb">Let \(A=\{a,b,c,d\}\), \(B=\{b,c,e\}\). Compute \(A\cap B\) and \(A\setminus B\). Is \(\mathbf{every}(A)(B)\) true? Is \(\mathbf{some}(A)(B)\) true?<div class="answer-space" style="--lines:3"></div></span></div>
+        <div class="ex-task"><span class="tn">2</span><span class="tb">Give set-theoretic truth conditions for \(\mathbf{no}(A)(B)\), \(\mathbf{at\ least\ two}(A)(B)\), and \(\mathbf{most}(A)(B)\).<div class="answer-space" style="--lines:3"></div></span></div>
+        <div class="ex-task"><span class="tn">3</span><span class="tb">Now derive conditions for two "fictional" determiners: \(\mathbf{exactly\ two}(A)(B)\) and \(\mathbf{between\ 3\ and\ 5}(A)(B)\).<div class="answer-space" style="--lines:3"></div></span></div>
+      </div>
+    </div>
+
+    <div class="ex-block" style="margin-top:9pt">
+      <div class="ex-tool-intro">
+        <div class="tl-label">New tool</div>
+        <div class="tl-name">Conservativity test</div>
+        <p>\(\mathrm{DET}\) is <em>conservative</em> iff \(\mathrm{DET}(A)(B)\Leftrightarrow\mathrm{DET}(A)(A\cap B)\): you only ever look at the \(A\)s. To test, intersect \(B\) with \(A\) and check the truth value is unchanged.</p>
+      </div>
+      <div class="ex-tasks">
+        <div class="ex-tasks-head">Apply it</div>
+        <div class="ex-task"><span class="tn">1</span><span class="tb">Verify that \(\mathbf{every}\) is conservative by showing \(A\subseteq B \Leftrightarrow A\subseteq A\cap B\).<div class="answer-space" style="--lines:2"></div></span></div>
+        <div class="ex-task"><span class="tn">2</span><span class="tb">Test \(\mathbf{some}\) and \(\mathbf{no}\) for conservativity.<div class="answer-space" style="--lines:2"></div></span></div>
+        <div class="ex-task"><span class="tn">3</span><span class="tb">Why is <em>only</em> (as in <em class="sent">only hippos swam</em>) <strong>not</strong> conservative? What does it need to look at?<div class="answer-space" style="--lines:2"></div></span></div>
+      </div>
     </div>
   </div>
 
@@ -125,22 +139,22 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     <div class="lens-sec-head lens-typological">
       <span class="lsh-glyph"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></span>
       <span class="lsh-lab">Typological</span>
-      <span class="lsh-q">How freely can languages reorder operators?</span>
+      <span class="lsh-q">Conservativity and monotonicity as cross-linguistic constraints</span>
     </div>
     <div class="callout callout-note">
       <span class="badge">Overview</span>
-      <p>English allows <em>inverse</em> scope fairly freely; Mandarin is largely <strong>scope-rigid</strong> — surface order fixes scope, and markers like <span class="chip">dōu</span> regulate quantifier interaction. Cross-linguistic patterns show scope tracks structural configuration, not free interpretation.</p>
+      <p>Languages vary enormously in <em>which</em> determiners they lexicalise, yet all appear to obey <strong>conservativity</strong> — a candidate semantic universal. A second constraint, <strong>monotonicity</strong>, governs polarity: downward-monotone determiners (<em>no, few</em>) license NPIs (<em>any, ever</em>).</p>
     </div>
     <div class="ex-instrn">
       <div class="ex-instrn-head">Cross-linguistic</div>
-      <div class="ex-it"><div class="it-lead"><span class="it-n">1</span><span class="it-instr">Analyse:</span></div><p class="it-task">For the Mandarin <em>měi…dōu</em> sentence in the lecture, give logical forms for both the surface and inverse readings, and say which the sentence actually has.</p><div class="answer-space" style="--lines:4"></div></div>
-      <div class="ex-it"><div class="it-lead"><span class="it-n">2</span><span class="it-instr">Your own data:</span></div><p class="it-task">In a language you know, build a two-quantifier sentence. Is inverse scope available? What word order or marker would force one reading?</p><div class="answer-space" style="--lines:4"></div></div>
+      <div class="ex-it"><div class="it-lead"><span class="it-n">1</span><span class="it-instr">Monotonicity:</span></div><p class="it-task">Define upward and downward monotonicity in \(B\). Show <em>every</em> is upward but not downward monotone, using <em>mammal</em> ⊆ <em>animal</em>.</p><div class="answer-space" style="--lines:4"></div></div>
+      <div class="ex-it"><div class="it-lead"><span class="it-n">2</span><span class="it-instr">Your own data:</span></div><p class="it-task">In a language you know, give the determiners for 'every', 'some' and 'no'. Test one for conservativity with a concrete example. Does the universal hold?</p><div class="answer-space" style="--lines:4"></div></div>
     </div>
   </div>
 
   <div class="h-footer">
     <span class="left">LI7869 · Describing Meaning</span>
-    <span>Week 6 · Quantifiers, Scope &amp; Evidence</span>
+    <span>Week 6 · Determiners &amp; Generalised Quantifiers</span>
     <span>1</span>
   </div>
 </div><!-- /page -->

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LI7869 · Week 10 — Aktionsart · Homework</title>
+<title>LI7869 · Week 10 — Stuff & Things · Homework</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -47,7 +47,7 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
 
   <div class="h-title-row">
     <div class="h-week">Week 10 · Homework</div>
-    <h1 class="h-title">Aktionsart — Diagnostics &amp; the Preap Case</h1>
+    <h1 class="h-title">Lattices, Plurals &amp; Mass Terms</h1>
   </div>
 
   <div class="hw-band">
@@ -61,7 +61,7 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     <div class="f"><span class="lab">Student no.</span><span class="ln"></span></div>
   </div>
 
-  <p class="hw-intro">Three features classify eventualities: <b>[±static]</b>, <b>[±durative]</b>, <b>[±telic]</b>, giving four classes — State, Activity, Accomplishment, Achievement. For each test below, give your judgement, then state the generalisation (which class(es) the test picks out). Brief reasoning is required.</p>
+  <p class="hw-intro">Conventions: \(\le\) is an order, usually read as <b>part-of</b>; \(\sqcap\) = meet (greatest lower bound), \(\sqcup\) = join (least upper bound); \(+\) is sum of individuals (the join under part-of). Show your reasoning — a correct value with no justification earns half marks. Draw diagrams where asked.</p>
 
   <div class="hw-legend">
     <span class="lg lens-empirical"><i style="background:var(--lens)"></i>Empirical</span>
@@ -70,40 +70,57 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     <span class="lg lens-typological"><i style="background:var(--lens)"></i>Typological</span>
   </div>
 
-  <!-- 1 -->
+  <!-- Problem 1 -->
   <div class="hw-prob lens-empirical">
-    <div class="hw-prob-head"><span class="n">1</span><span class="q">for / in adverbials<span class="lens-pip">Empirical</span></span><span class="marks">5 marks</span></div>
-    <p class="lead">Judge each pair (intended reading) and formulate the for/in generalisation.</p>
+    <div class="hw-prob-head">
+      <span class="n">1</span>
+      <span class="q">Count, mass, plural diagnostics<span class="lens-pip">Empirical</span></span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="lead">For each noun, mark whether it accepts each frame (✓/✗) and give its class.</p>
     <div class="hw-parts">
-      <div class="hw-part"><span class="pl">(a)</span><span class="pb"><em class="sent">Carla ran for / in fifteen minutes.</em><div class="answer-space" style="--lines:1"></div></span></div>
-      <div class="hw-part"><span class="pl">(b)</span><span class="pb"><em class="sent">Carla arrived for / in fifteen minutes.</em><div class="answer-space" style="--lines:1"></div></span></div>
-      <div class="hw-part"><span class="pl">(c)</span><span class="pb"><em class="sent">Carla did her homework for / in fifteen minutes.</em> · <em class="sent">Carla was happy for / in fifteen minutes.</em><div class="answer-space" style="--lines:2"></div></span></div>
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb"><em class="sent">marble</em> — in the frames <span class="chip">three ___</span>, <span class="chip">much ___</span>, <span class="chip">___s</span>. Note: <em>marble</em> has two readings. Identify both.<div class="answer-space" style="--lines:2"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb"><em class="sent">furniture</em>, <em class="sent">rice</em>, <em class="sent">committee</em> — class each, and say which is grammatically mass despite naming discrete objects.<div class="answer-space" style="--lines:2"></div></span></div>
+      <div class="hw-part"><span class="pl">(c)</span><span class="pb">Give two quantifiers that combine with <em>both</em> plural count and mass nouns, and one that combines with only one class.<div class="answer-space" style="--lines:2"></div></span></div>
     </div>
   </div>
 
-  <!-- 2 -->
-  <div class="hw-prob lens-empirical">
-    <div class="hw-prob-head"><span class="n">2</span><span class="q">Habitual present &amp; finish<span class="lens-pip">Empirical</span></span><span class="marks">6 marks</span></div>
+  <!-- Problem 2 -->
+  <div class="hw-prob lens-formal">
+    <div class="hw-prob-head">
+      <span class="n">2</span>
+      <span class="q">Subsets ordered by \(\subseteq\)<span class="lens-pip">Formal</span></span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="lead">Let \(S\) be the non-empty subsets of \(\{1,2,3\}\), ordered by \(\subseteq\).</p>
     <div class="hw-parts">
-      <div class="hw-part"><span class="pl">(a)</span><span class="pb">Habitual, single-eventuality, or both? <em class="sent">Arnold recognises the car / crosses the street / fears spiders / pets a dog / runs / is afraid of spiders.</em> Generalise.<div class="answer-space" style="--lines:3"></div></span></div>
-      <div class="hw-part"><span class="pl">(b)</span><span class="pb">The <em>finish</em> test: <em class="sent">finished recognising the car / crossing the street / being afraid of spiders / writing the essay / petting a dog.</em> Which class(es) accept <em>finish</em>?<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb">List all members of \(S\) and draw the Hasse diagram.<div class="answer-space" style="--lines:4"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Compute the joins \(\{1\}\sqcup\{2\}\), \(\{1\}\sqcup\{1,2\}\), \(\{2,3\}\sqcup\{3\}\) (if they exist in \(S\)).<div class="answer-space" style="--lines:2"></div></span></div>
+      <div class="hw-part"><span class="pl">(c)</span><span class="pb">Give a pair whose meet fails to exist in \(S\), and explain why. What single element could you add so every pair has a meet? Is the result a lattice?<div class="answer-space" style="--lines:3"></div></span></div>
     </div>
   </div>
 
-  <!-- 3 -->
-  <div class="hw-prob lens-empirical">
-    <div class="hw-prob-head"><span class="n">3</span><span class="q">Agentive &amp; speed adverbs<span class="lens-pip">Empirical</span></span><span class="marks">5 marks</span></div>
+  <!-- Problem 3 -->
+  <div class="hw-prob lens-formal">
+    <div class="hw-prob-head">
+      <span class="n">3</span>
+      <span class="q">Divisibility lattice<span class="lens-pip">Formal</span></span>
+      <span class="marks">4 marks</span>
+    </div>
+    <p class="lead">Let \(S=\{1,2,3,4,6,12\}\) ordered by divisibility (\(x\le y\) iff \(x\mid y\)).</p>
     <div class="hw-parts">
-      <div class="hw-part"><span class="pl">(a)</span><span class="pb">Agentive (<em>carefully/deliberately</em>): <em class="sent">recognised the car / crossed the street / was afraid of spiders / petted a dog.</em> Which class(es)?<div class="answer-space" style="--lines:2"></div></span></div>
-      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Speed (<em>quickly/slowly</em>): <em class="sent">recognised the car / crossed the street / knew the time / wrote the essay.</em> Note any event-internal vs onset readings.<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb">Draw the Hasse diagram.<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Compute \(4\sqcap 6\), \(4\sqcup 6\), \(3\sqcap 4\), \(3\sqcup 4\), \(2\sqcap 12\), \(2\sqcup 12\) within \(S\).<div class="answer-space" style="--lines:2"></div></span></div>
+      <div class="hw-part"><span class="pl">(c)</span><span class="pb">Which elements are minimal? Which is maximal? In one sentence, what do meet and join correspond to here?<div class="answer-space" style="--lines:2"></div></span></div>
     </div>
   </div>
 
   <div class="h-footer">
     <span class="left">LI7869 · Homework</span>
-    <span>Week 10 · Aktionsart</span>
+    <span>Week 10 · Lattices, Plurals &amp; Mass Terms</span>
     <span>1</span>
   </div>
+
 </div><!-- /page 1 -->
 
 <div class="page">
@@ -123,45 +140,65 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     </div>
   </header>
 
-  <!-- 4 -->
-  <div class="hw-prob lens-empirical">
-    <div class="hw-prob-head"><span class="n">4</span><span class="q">when-adverbials<span class="lens-pip">Empirical</span></span><span class="marks">4 marks</span></div>
-    <p class="lead">For <em class="sent">Arnold will jump three times when he ___</em>, does <em>when</em> mean "at the same time as" or "during the period when"? Connect each to the aspectual class of the <em>when</em>-clause.</p>
-    <div class="hw-parts">
-      <div class="hw-part"><span class="pl">(a)</span><span class="pb"><em class="sent">…reaches the top / crosses the street.</em><div class="answer-space" style="--lines:2"></div></span></div>
-      <div class="hw-part"><span class="pl">(b)</span><span class="pb"><em class="sent">…is afraid of spiders / knows the time / runs / runs a mile.</em><div class="answer-space" style="--lines:2"></div></span></div>
-    </div>
-  </div>
-
-  <!-- 5 -->
+  <!-- Problem 4 -->
   <div class="hw-prob lens-formal">
-    <div class="hw-prob-head"><span class="n">5</span><span class="q">Subinterval &amp; incremental themes<span class="lens-pip">Formal</span></span><span class="marks">5 marks</span></div>
+    <div class="hw-prob-head">
+      <span class="n">4</span>
+      <span class="q">A plural lattice<span class="lens-pip">Formal</span></span>
+      <span class="marks">6 marks</span>
+    </div>
+    <p class="lead">Fix a world \(w\) with exactly four atomic hippos: \(\sem{\text{hippo}}_w=\{A,B,C,D\}\). Allow all sums; read \(x\le y\) as <em>x is part of y</em>.</p>
     <div class="hw-parts">
-      <div class="hw-part"><span class="pl">(a)</span><span class="pb">State the subinterval property formally and say which two classes have it.<div class="answer-space" style="--lines:2"></div></span></div>
-      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Explain why <em class="sent">drink wine</em> is atelic but <em class="sent">drink a glass of wine</em> is telic, in terms of the incremental theme and object boundedness.<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb">Draw the part-of structure: four atoms plus all non-atomic sums. List the elements that <em>cover</em> \(A\) (its immediate supersums).<div class="answer-space" style="--lines:4"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Give denotations for \(\sem{\text{hippos}}_w\), \(\sem{\text{exactly two hippos}}_w\), \(\sem{\text{less than three hippos}}_w\), and \(\sem{\text{the hippos}}_w\) (definite = maximal sum).<div class="answer-space" style="--lines:4"></div></span></div>
+      <div class="hw-part"><span class="pl">(c)</span><span class="pb">Compute \((A{+}B)\sqcap(B{+}C)\), \((A{+}B)\sqcup(B{+}C)\), and \((A{+}C)\sqcap(C{+}D)\). Is each result an atom, a sum, or neither?<div class="answer-space" style="--lines:3"></div></span></div>
     </div>
   </div>
 
-  <!-- 6 -->
-  <div class="hw-prob lens-typological">
-    <div class="hw-prob-head"><span class="n">6</span><span class="q">The Preap case<span class="lens-pip">Typological</span></span><span class="marks">5 marks</span></div>
-    <p class="lead">The statute applies to an alien "<em>when the alien is released</em>" (Nielsen v. Preap, 2019).</p>
+  <!-- Problem 5 -->
+  <div class="hw-prob lens-empirical">
+    <div class="hw-prob-head">
+      <span class="n">5</span>
+      <span class="q">Cumulativity &amp; downward closure<span class="lens-pip">Empirical</span></span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="lead">Let \(G\) be a portion of mud with proper parts \(G_1,G_2\) and \(G=G_1+G_2\). Assume downward closure: \(\text{mud}(x)\wedge y\le x \Rightarrow \text{mud}(y)\).</p>
     <div class="hw-parts">
-      <div class="hw-part"><span class="pl">(a)</span><span class="pb">Using the diagnostics, argue for a classification of <em class="sent">is released</em> in the legally relevant reading (passive vs adjectival; state / activity / accomplishment / achievement).<div class="answer-space" style="--lines:3"></div></span></div>
-      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Explain how that classification predicts whether <em>when the alien is released</em> favours "roughly at the same time" or "at any time during the state", and how this bears on the case.<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb">If \(\text{mud}(G)\), what follows about \(\text{mud}(G_1)\), \(\text{mud}(G_2)\)? If \(G_1=H_1+H_2\), what about \(H_1,H_2\)?<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Explain why downward closure conflicts with there being a linguistically privileged "one mud" atom.<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(c)</span><span class="pb">Compare <em class="sent">more gravel</em> and <em class="sent">more marbles</em>: what does each normally compare (volume/weight vs cardinality)? Give a context where <em>more marbles</em> is judged by weight.<div class="answer-space" style="--lines:3"></div></span></div>
+    </div>
+  </div>
+
+  <!-- Problem 6 -->
+  <div class="hw-prob lens-typological">
+    <div class="hw-prob-head">
+      <span class="n">6</span>
+      <span class="q">Material, atoms &amp; unithood across languages<span class="lens-pip">Typological</span></span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="lead">Let <em>statue</em> be count and <em>clay</em> mass, with a sum-preserving material map \(\mathit{mat}(x{+}y)=\mathit{mat}(x)+\mathit{mat}(y)\). Define \(\text{Atom}_P(x)\) as: \(P(x)\) and \(x\) has no proper \(P\)-parts.</p>
+    <div class="hw-parts">
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb">Describe a scenario where two distinct statues \(S_1\ne S_2\) have the same material \(\mathit{mat}(S_1)=\mathit{mat}(S_2)\). Does sum-preservation rule it out? Propose one extra constraint on \(\mathit{mat}\) that would.<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Write a definition of \(\text{Atom}_P(x)\) using \(\le\) and \(P\). Which of <em>marble, furniture, rice, committee, sand</em> plausibly have semantic atoms?<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(c)</span><span class="pb">Say 'three dogs' and 'three (glasses of) water' in a language you know; gloss both. Where is the counting unit realised — noun, classifier, plural morphology, or measure word?<div class="answer-space" style="--lines:3"></div></span></div>
     </div>
   </div>
 
   <div class="hw-sechead">Optional · Challenge</div>
   <div class="hw-prob">
-    <div class="hw-prob-head"><span class="n">★</span><span class="q">Coercion</span><span class="marks">bonus</span></div>
-    <p class="lead"><em class="sent">She was winning the race</em> puts an achievement in the progressive; <em class="sent">The light flashed for an hour</em> reads an achievement as iterated. Sketch how aspectual class can be coerced, and what the coercing element contributes.</p>
+    <div class="hw-prob-head">
+      <span class="n">★</span>
+      <span class="q">A hard case</span>
+      <span class="marks">bonus</span>
+    </div>
+    <p class="lead">Pick one contested noun (e.g. <em class="sent">furniture</em>) and give two competing analyses — one treating it as atomic, one as non-atomic — each supported by a linguistic diagnostic.</p>
     <div class="hw-work" style="--lines:5"></div>
   </div>
 
   <div class="h-footer">
     <span class="left">LI7869 · Homework</span>
-    <span>Week 10 · Aktionsart</span>
+    <span>Week 10 · Lattices, Plurals &amp; Mass Terms</span>
     <span>2</span>
   </div>
 </div><!-- /page 2 -->

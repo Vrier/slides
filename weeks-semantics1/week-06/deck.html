@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LI7869 · Week 6 — Scope & Quantification · Lecture Deck</title>
+<title>LI7869 · Week 6 — Determiners & Quantifiers · Lecture Deck</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -49,7 +49,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
     <div style="margin-top:74px">
       <div class="a-course-code">LI7869 · Formal Semantics</div>
       <h1 class="a-course-title" style="font-size:118px;margin:18px 0 0">Week 6</h1>
-      <div class="a-course-sub">Quantifiers, Scope &amp; Evidence</div>
+      <div class="a-course-sub">Determiners, Quantifiers &amp; Generalised Quantifiers</div>
     </div>
     <div class="a-meta"><div class="who">Dr. Thomas Stephen</div><div>School of Linguistic, Speech &amp; Communication Sciences</div><div class="a-hairline"></div><div>Semester 2 · 2026</div></div>
   </div>
@@ -61,31 +61,31 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="b-kick">Today's four lenses</div>
-      <h2 class="b-h">Quantifiers &amp; Scope</h2>
+      <h2 class="b-h">Determiners &amp; Quantifiers</h2>
       <div class="lxr3">
         <div class="stop lens-empirical">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></div><span class="lab">Empirical</span></div>
           <div class="track"></div>
-          <div class="q">One string, two meanings</div>
-          <div class="d"><em>Every student read a paper</em> — and the same ambiguity with negation and PP-attachment.</div>
+          <div class="q">Quantified DPs aren't names</div>
+          <div class="d"><em>every, some, no, most, exactly two</em> — DPs that don't pick out an individual.</div>
         </div>
         <div class="stop lens-historical">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></div><span class="lab">Historical</span></div>
           <div class="track"></div>
-          <div class="q">From quantifying-in to LF</div>
-          <div class="d">Montague's quantifying-in and May's Quantifier Raising — a covert level for scope.</div>
+          <div class="q">Frege to Barwise &amp; Cooper</div>
+          <div class="d">From variable-binding operators to determiners as relations between two sets.</div>
         </div>
         <div class="stop lens-formal">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></div><span class="lab">Formal</span></div>
           <div class="track"></div>
-          <div class="q">Relations &amp; operator order</div>
-          <div class="d">Transitives as relations; scope = the relative order of operators in the logical form.</div>
+          <div class="q">Determiners as set relations</div>
+          <div class="d">\(\forall,\exists\) and their set equivalents; generalised quantifiers; \(\mathrm{DET}(A)(B)\).</div>
         </div>
         <div class="stop lens-typological">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></div><span class="lab">Typological</span></div>
           <div class="track"></div>
-          <div class="q">Rigid vs flexible scope</div>
-          <div class="d">Mandarin <em>mei…dōu</em> and scope-rigid languages: structure and grammatical cues constrain scope.</div>
+          <div class="q">Conservativity as a universal</div>
+          <div class="d">Determiner inventories vary; conservativity and monotonicity constrain them all.</div>
         </div>
       </div>
     </div>
@@ -96,54 +96,29 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Empirical">
   <div class="lxd2 lens-empirical pal-a">
     <div class="l"><div class="num">I</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-emp"/></svg></div></div>
-    <div class="r"><div class="lab">Empirical</div><div class="ct">LENS 01 / 04 · LI7869 · Week 6</div><h2>One string, two meanings</h2><div class="ask">When two operators share a clause, a single sentence can be true in two different situations.</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Empirical</div><div class="ct">LENS 01 / 04 · LI7869 · Week 6</div><h2>Quantified DPs aren't names</h2><div class="ask">A quantified DP like <em>every hippo</em> doesn't denote an individual — so subject–predicate membership won't do.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="empirical"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="empirical" data-label="Empirical — Scope ambiguity">
+<section class="slide" data-lens="empirical" data-label="Empirical — The data">
   <div class="b-slide pal-a lens-empirical">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Empirical<span class="ct">LENS 01 / 04</span></div>
-      <h2 class="b-h">Two quantifiers, two readings</h2>
+      <h2 class="b-h">The data: NPs that quantify</h2>
       <div class="f-box-wrap">
         <div class="c-box" style="--acc:var(--c-ex)">
           <div class="c-box-head"><span class="c-box-badge">Data</span></div>
-          <div class="c-box-body"><em>Every student read a paper.</em><p style="margin:6px 0 0">∀ &gt; ∃: each student read some paper or other (possibly different ones).</p><p style="margin:4px 0 0">∃ &gt; ∀: there is one paper that every student read.</p></div>
+          <div class="c-box-body"><p><em>Every / all / some / no / most hippo(s) swam.</em></p><p><em>Exactly two / fewer than five / infinitely many hippos swam.</em></p><p>These DPs make claims about <strong>how many</strong> — not about a particular hippo.</p></div>
         </div>
-        <div class="c-box" style="--acc:var(--c-def)">
-          <div class="c-box-head"><span class="c-box-badge">Definition</span></div>
-          <div class="c-box-body"><em>Scope ambiguity</em>: a single surface string maps to two distinct truth conditions, differing only in the relative order of the operators.</div>
-        </div>
-        <div class="c-box" style="--acc:var(--c-note)">
-          <div class="c-box-head"><span class="c-box-badge">Note</span></div>
-          <div class="c-box-body">The ambiguity is not lexical (no word is ambiguous) and not about reference — it is about <strong>configuration</strong>.</div>
-        </div>
-      </div>
-      <div class="lens-progress" data-lens="empirical"></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-lens="empirical" data-label="Empirical — Negation & attachment">
-  <div class="b-slide pal-a lens-empirical">
-    <div class="b-rail"></div>
-    <div class="b-main">
-      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Empirical<span class="ct">LENS 01 / 04</span></div>
-      <h2 class="b-h">Negation and structural ambiguity</h2>
-      <div class="f-box-wrap">
-        <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Quantifier vs negation</span></div>
-          <div class="c-box-body"><em>A student didn't pass.</em><p style="margin:6px 0 0">∃ &gt; ¬: there is a (specific) student who failed.</p><p style="margin:4px 0 0">¬ &gt; ∃: it's not the case that any student passed.</p></div>
-        </div>
-        <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Modal vs negation</span></div>
-          <div class="c-box-body"><em>John can't leave.</em> ¬◇ (not permitted to leave) vs ◇¬ (allowed not to leave). Which reading surfaces — and can context flip it?</div>
+        <div class="c-box" style="--acc:var(--c-key)">
+          <div class="c-box-head"><span class="c-box-badge">Why names won't do</span></div>
+          <div class="c-box-body"><em>Neil</em> denotes an individual \(n\), and <em>Neil swam</em> is true iff \(n \in \sem{\text{swam}}\). But <em>no hippo</em> denotes no individual at all — there is nothing to drop into the set.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-note)">
-          <div class="c-box-head"><span class="c-box-badge">Structural ambiguity</span></div>
-          <div class="c-box-body"><em>She saw the man with a telescope.</em> The PP attaches either to the VP (instrument) or to the NP (modifier) — different trees, different meanings.</div>
+          <div class="c-box-head"><span class="c-box-badge">Inference</span></div>
+          <div class="c-box-body">We want entailments — <em>every hippo swam</em> ⊨ <em>every grey hippo swam</em> — to fall out of <strong>set relations</strong>, not stipulations about special objects.</div>
         </div>
       </div>
       <div class="lens-progress" data-lens="empirical"></div>
@@ -155,29 +130,29 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Historical">
   <div class="lxd2 lens-historical pal-a">
     <div class="l"><div class="num">II</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-his"/></svg></div></div>
-    <div class="r"><div class="lab">Historical</div><div class="ct">LENS 02 / 04 · LI7869 · Week 6</div><h2>From quantifying-in to LF</h2><div class="ask">How semanticists gave scope a home — a covert syntactic level where operator order is fixed.</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Historical</div><div class="ct">LENS 02 / 04 · LI7869 · Week 6</div><h2>Frege to Barwise &amp; Cooper</h2><div class="ask">From quantifiers as variable-binding operators to natural-language determiners as relations between sets.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="historical"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="historical" data-label="Historical — Quantifying-in & QR">
+<section class="slide" data-lens="historical" data-label="Historical — Three moves">
   <div class="b-slide pal-a lens-historical">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></span>Historical<span class="ct">LENS 02 / 04</span></div>
-      <h2 class="b-h">Two ways to give scope a level</h2>
+      <h2 class="b-h">Three moves to generalised quantifiers</h2>
       <div class="f-box-wrap">
         <div class="c-box" style="--acc:var(--c-def)">
-          <div class="c-box-head"><span class="c-box-badge">Montague (1973)</span></div>
-          <div class="c-box-body"><em>Quantifying-in</em>: a derivational rule inserts a quantified DP at the top of the clause, leaving a bound variable below. Scope = order of insertion.</div>
+          <div class="c-box-head"><span class="c-box-badge">Frege (1879)</span></div>
+          <div class="c-box-body">Quantifiers as second-order operators binding variables: \(\forall x,\ \exists x\). The modern logical analysis of <em>every</em> and <em>some</em>.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">May (1977, 1985)</span></div>
-          <div class="c-box-body"><em>Quantifier Raising</em> at <strong>Logical Form (LF)</strong>: a covert movement adjoins each quantifier above the clause. The two attachment heights give the two readings directly.</div>
+          <div class="c-box-head"><span class="c-box-badge">Mostowski / Montague</span></div>
+          <div class="c-box-body">Mid-century logic (Mostowski 1957) generalised \(\forall,\exists\) to arbitrary cardinality quantifiers; Montague (1973) put DPs and logic on one compositional footing.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-key)">
-          <div class="c-box-head"><span class="c-box-badge">Reinhart</span></div>
-          <div class="c-box-body">Later work (Reinhart 1997 and others) constrains QR — not every scope is available, and processing/economy plays a role. Scope is grammatically regulated, not free.</div>
+          <div class="c-box-head"><span class="c-box-badge">Barwise &amp; Cooper (1981)</span></div>
+          <div class="c-box-body">Treat a <strong>determiner as a relation between two sets</strong> \(A\) and \(B\). This puts <em>most, exactly two, infinitely many</em> on a par with <em>every</em> — and opens the door to semantic universals.</div>
         </div>
       </div>
       <div class="lens-progress" data-lens="historical"></div>
@@ -189,25 +164,72 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Formal">
   <div class="lxd2 lens-formal pal-a">
     <div class="l"><div class="num">III</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-for"/></svg></div></div>
-    <div class="r"><div class="lab">Formal</div><div class="ct">LENS 03 / 04 · LI7869 · Week 6</div><h2>Relations &amp; operator order</h2><div class="ask">Transitives denote relations; quantifiers target argument positions; scope is the order in which operators apply.</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Formal</div><div class="ct">LENS 03 / 04 · LI7869 · Week 6</div><h2>Determiners as set relations</h2><div class="ask">From \(\forall,\exists\) to set-theoretic conditions on \((A,B)\), then to generalised quantifiers as sets of sets.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="formal"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="formal" data-label="Formal — Two-place predicates">
+<section class="slide" data-lens="formal" data-label="Formal — Set equivalents">
   <div class="b-slide pal-a lens-formal">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal<span class="ct">LENS 03 / 04</span></div>
-      <h2 class="b-h">Transitives are relations</h2>
+      <h2 class="b-h">From \(\forall,\exists\) to set relations</h2>
+      <div class="f-box-wrap">
+        <div class="c-box" style="--acc:var(--c-def)">
+          <div class="c-box-head"><span class="c-box-badge">Predicate logic</span></div>
+          <div class="c-box-body"><em>Some hippo swam</em>: \(\exists x[\text{hippo}(x)\wedge\text{swim}(x)]\). <em>Every hippo swam</em>: \(\forall x[\text{hippo}(x)\to\text{swim}(x)]\).</div>
+        </div>
+        <div class="c-box" style="--acc:var(--c-ex)">
+          <div class="c-box-head"><span class="c-box-badge">Set equivalents</span></div>
+          <div class="c-box-body">With \(A=\sem{\text{hippo}}\), \(B=\sem{\text{swim}}\): &nbsp; <em>every</em> ⇔ \(A\subseteq B\); &nbsp; <em>some</em> ⇔ \(A\cap B\neq\varnothing\); &nbsp; <em>no</em> ⇔ \(A\cap B=\varnothing\).</div>
+        </div>
+        <div class="c-box" style="--acc:var(--c-key)">
+          <div class="c-box-head"><span class="c-box-badge">Why this is better</span></div>
+          <div class="c-box-body"><em>most</em> and <em>exactly two</em> have no first-order \(\forall/\exists\) translation, but state easily as conditions on \((A,B)\): \(|A\cap B|>|A\setminus B|\); \(|A\cap B|=2\).</div>
+        </div>
+      </div>
+      <div class="lens-progress" data-lens="formal"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-lens="formal" data-label="Formal — Worked example">
+  <div class="b-slide pal-a lens-formal">
+    <div class="b-rail"></div>
+    <div class="b-main">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal<span class="ct">LENS 03 / 04</span></div>
+      <h2 class="b-h">Worked: evaluate in a model</h2>
+      <div class="b-steps">
+        <div class="b-step"><div class="b-step-lab">Model</div><div class="b-step-math">A = \sem{\text{hippo}} = \{a,b,c\},\quad B = \sem{\text{swam}} = \{a,c\}</div></div>
+        <div class="b-step"><div class="b-step-lab">Every hippo swam</div><div class="b-step-math">A\subseteq B?\ \ \{a,b,c\}\not\subseteq\{a,c\}\ \Rightarrow\ \textbf{false}</div></div>
+        <div class="b-step"><div class="b-step-lab">Some hippo swam</div><div class="b-step-math">A\cap B=\{a,c\}\neq\varnothing\ \Rightarrow\ \textbf{true}</div></div>
+        <div class="b-step"><div class="b-step-lab">No hippo swam</div><div class="b-step-math">A\cap B\neq\varnothing\ \Rightarrow\ \textbf{false}</div></div>
+        <div class="b-step step-future"><div class="b-step-lab">Exactly two hippos swam</div><div class="b-step-math">|A\cap B|=2\ \Rightarrow\ \textbf{true}</div></div>
+      </div>
+      <div class="lens-progress" data-lens="formal"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-lens="formal" data-label="Formal — GQ as sets of sets">
+  <div class="b-slide pal-a lens-formal">
+    <div class="b-rail"></div>
+    <div class="b-main">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal<span class="ct">LENS 03 / 04</span></div>
+      <h2 class="b-h">Generalised quantifiers as sets of sets</h2>
       <div class="f-box-wrap">
         <div class="c-box" style="--acc:var(--c-def)">
           <div class="c-box-head"><span class="c-box-badge">Definition</span></div>
-          <div class="c-box-body">A transitive verb denotes a set of ordered pairs: \(\sem{\text{love}}=\{\langle x,y\rangle : x\text{ loves }y\}\), type \(\langle e,\langle e,t\rangle\rangle\). Either argument can host a quantifier.</div>
+          <div class="c-box-body">A predicate denotes a set of individuals \(B\). A <em>generalised quantifier</em> denotes a <strong>set of such sets</strong> — the VP-meanings that make the DP true.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Examples</span></div>
-          <div class="c-box-body"><em>Every dog is happy</em>: \(\forall x[\text{dog}(x)\to\text{happy}(x)]\).<br><em>John loves every dog</em>: \(\forall x[\text{dog}(x)\to\text{love}(j,x)]\).<br><em>Some dog chased some cat</em>: \(\exists x[\text{dog}(x)\wedge\exists y[\text{cat}(y)\wedge\text{chase}(x,y)]]\).</div>
+          <div class="c-box-head"><span class="c-box-badge">Example</span></div>
+          <div class="c-box-body">Fix \(A=\sem{\text{hippo}}\). &nbsp;<em>every hippo</em> = \(\{B : A\subseteq B\}\); &nbsp;<em>some hippo</em> = \(\{B : A\cap B\neq\varnothing\}\).</div>
+        </div>
+        <div class="c-box" style="--acc:var(--c-key)">
+          <div class="c-box-head"><span class="c-box-badge">Determiner = relation</span></div>
+          <div class="c-box-body">A determiner is a condition \(\mathrm{DET}(A)(B)\) on the pair of sets. \(\sem{\text{every}}(A)(B)=[A\subseteq B]\); \(\sem{\text{no}}(A)(B)=[A\cap B=\varnothing]\).</div>
         </div>
       </div>
       <div class="lens-progress" data-lens="formal"></div>
@@ -215,36 +237,23 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
   </div>
 </section>
 
-<section class="slide" data-lens="formal" data-label="Formal — Two LFs">
+<section class="slide" data-lens="formal" data-label="Formal — Conservativity">
   <div class="b-slide pal-a lens-formal">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal<span class="ct">LENS 03 / 04</span></div>
-      <h2 class="b-h">Worked: <em>Every student read a paper</em></h2>
-      <div class="b-steps">
-        <div class="b-step"><div class="b-step-lab">Scope-takers</div><div class="b-step-math">\text{every student}\ (\forall),\qquad \text{a paper}\ (\exists)</div></div>
-        <div class="b-step"><div class="b-step-lab">Surface reading — ∀ &gt; ∃</div><div class="b-step-math">\forall x[\text{stu}(x)\to\exists y(\text{paper}(y)\wedge\text{read}(x,y))]</div></div>
-        <div class="b-step"><div class="b-step-lab">Inverse reading — ∃ &gt; ∀</div><div class="b-step-math">\exists y[\text{paper}(y)\wedge\forall x(\text{stu}(x)\to\text{read}(x,y))]</div></div>
-        <div class="b-step step-future"><div class="b-step-lab">How they differ</div><div class="b-step-math">\exists{>}\forall \models \forall{>}\exists,\ \text{but not conversely}</div></div>
+      <h2 class="b-h">Conservativity &amp; monotonicity</h2>
+      <div class="f-box-wrap">
+        <div class="c-box" style="--acc:var(--c-def)">
+          <div class="c-box-head"><span class="c-box-badge">Conservativity</span></div>
+          <div class="c-box-body">\(\mathrm{DET}(A)(B)\Leftrightarrow\mathrm{DET}(A)(A\cap B)\). To evaluate <em>DET A are B</em> you only look at the \(A\)s — never things outside \(A\). <em>every</em>: \(A\subseteq B \Leftrightarrow A\subseteq A\cap B\). ✓</div>
+        </div>
+        <div class="c-box" style="--acc:var(--c-ex)">
+          <div class="c-box-head"><span class="c-box-badge">Monotonicity</span></div>
+          <div class="c-box-body">Upward in \(B\): \(B\subseteq C \Rightarrow [\mathrm{DET}(A)(B)\Rightarrow\mathrm{DET}(A)(C)]\). <em>every platypus is a mammal</em> ⊨ <em>… an animal</em>. <em>no</em> is downward; <em>exactly two</em> is neither.</div>
+        </div>
       </div>
-      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:20px">The inverse reading is logically stronger: one shared paper guarantees each-read-some, but not vice versa.</p>
-      <div class="lens-progress" data-lens="formal"></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-lens="formal" data-label="Formal — Negation scope">
-  <div class="b-slide pal-a lens-formal">
-    <div class="b-rail"></div>
-    <div class="b-main">
-      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal<span class="ct">LENS 03 / 04</span></div>
-      <h2 class="b-h">Negation as a scope-taker</h2>
-      <div class="b-steps">
-        <div class="b-step"><div class="b-step-lab">Sentence</div><div class="b-step-math">\text{A student didn't pass.}</div></div>
-        <div class="b-step"><div class="b-step-lab">∃ &gt; ¬ (specific)</div><div class="b-step-math">\exists x[\text{stu}(x)\wedge\neg\,\text{pass}(x)]</div></div>
-        <div class="b-step"><div class="b-step-lab">¬ &gt; ∃ (none)</div><div class="b-step-math">\neg\,\exists x[\text{stu}(x)\wedge\text{pass}(x)]</div></div>
-        <div class="b-step step-future"><div class="b-step-lab">Modal parallel</div><div class="b-step-math">\neg\Diamond\,\text{leave}\quad\text{vs}\quad\Diamond\,\neg\,\text{leave}</div></div>
-      </div>
+      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:24px">Monotonicity does real work: downward-entailing environments are exactly where negative-polarity items (<em>any, ever</em>) are licensed.</p>
       <div class="lens-progress" data-lens="formal"></div>
     </div>
   </div>
@@ -254,29 +263,29 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Typological">
   <div class="lxd2 lens-typological pal-a">
     <div class="l"><div class="num">IV</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-typ"/></svg></div></div>
-    <div class="r"><div class="lab">Typological</div><div class="ct">LENS 04 / 04 · LI7869 · Week 6</div><h2>Rigid vs flexible scope</h2><div class="ask">Languages differ in how freely operators may be reordered — evidence that scope tracks structure.</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Typological</div><div class="ct">LENS 04 / 04 · LI7869 · Week 6</div><h2>Conservativity as a universal</h2><div class="ask">Languages differ wildly in their determiner inventories — yet the determiners they lexicalise are sharply constrained.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="typological"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="typological" data-label="Typological — Scope across languages">
+<section class="slide" data-lens="typological" data-label="Typological — Determiner universals">
   <div class="b-slide pal-a lens-typological">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></span>Typological<span class="ct">LENS 04 / 04</span></div>
-      <h2 class="b-h">Structure constrains scope</h2>
+      <h2 class="b-h">A semantic universal</h2>
       <div class="f-box-wrap">
-        <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Mandarin — <em>měi…dōu</em></span></div>
-          <div class="c-box-body"><span style="font-family:var(--mono)">měi-yī-běn shū yǒu yī-ge rén dōu mǎi-le</span> · 'every-book, one person <span style="font-variant:small-caps">dōu</span> bought' → the existential takes wide scope: <em>there is a person who bought every book</em>.</div>
-        </div>
         <div class="c-box" style="--acc:var(--c-def)">
-          <div class="c-box-head"><span class="c-box-badge">Scope rigidity</span></div>
-          <div class="c-box-body">Mandarin is largely <em>scope-rigid</em>: surface order fixes scope, where English allows inverse scope. Word order and markers like <em>dōu</em> do the work covert QR does in English.</div>
+          <div class="c-box-head"><span class="c-box-badge">The claim</span></div>
+          <div class="c-box-body">Barwise &amp; Cooper (1981): <strong>all simple natural-language determiners are conservative</strong>. No language lexicalises a determiner like <em>only</em>* that needs to look outside \(A\).</div>
+        </div>
+        <div class="c-box" style="--acc:var(--c-ex)">
+          <div class="c-box-head"><span class="c-box-badge">Why it's striking</span></div>
+          <div class="c-box-body">Of the vast space of logically possible set-relations, languages draw only from the conservative ones. Variation in <em>form</em>; invariance in <em>logical type</em>.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-key)">
-          <div class="c-box-head"><span class="c-box-badge">Moral</span></div>
-          <div class="c-box-body">Cross-linguistic patterns show scope is sensitive to <strong>structural configuration and grammatical cues</strong> — not free interpretation. Neg-raising and modals give further contrasts.</div>
+          <div class="c-box-head"><span class="c-box-badge">Monotonicity &amp; polarity</span></div>
+          <div class="c-box-body">Downward-monotone determiners (<em>no, few, fewer than three</em>) license NPIs cross-linguistically — a second robust generalisation linking logic to grammar.</div>
         </div>
       </div>
       <div class="lens-progress" data-lens="typological"></div>
@@ -292,12 +301,12 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
       <div class="b-kick">Week 6 — wrap-up</div>
       <h2 class="b-h">Four lenses, one picture</h2>
       <div class="f-box-wrap">
-        <div class="c-box" style="--acc:var(--lens-emp)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-emp)">Empirical</span></div><div class="c-box-body">Scope ambiguity: one string, two truth conditions — with two quantifiers, with negation, and via PP-attachment.</div></div>
-        <div class="c-box" style="--acc:var(--lens-his)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-his)">Historical</span></div><div class="c-box-body">Montague's quantifying-in and May's Quantifier Raising gave scope a covert level (LF).</div></div>
-        <div class="c-box" style="--acc:var(--lens-for)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-for)">Formal</span></div><div class="c-box-body">Transitives as relations; the two readings as orderings of \(\forall,\exists,\neg\) in the logical form.</div></div>
-        <div class="c-box" style="--acc:var(--lens-typ)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-typ)">Typological</span></div><div class="c-box-body">Scope-rigid vs flexible languages (Mandarin <em>dōu</em>) show scope tracks structure and grammatical cues.</div></div>
+        <div class="c-box" style="--acc:var(--lens-emp)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-emp)">Empirical</span></div><div class="c-box-body">Quantified DPs (<em>every, no, most, exactly two</em>) don't denote individuals; entailments should follow from set relations.</div></div>
+        <div class="c-box" style="--acc:var(--lens-his)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-his)">Historical</span></div><div class="c-box-body">Frege's binding operators → Mostowski/Montague → Barwise &amp; Cooper's determiners-as-relations.</div></div>
+        <div class="c-box" style="--acc:var(--lens-for)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-for)">Formal</span></div><div class="c-box-body">\(\mathrm{DET}(A)(B)\) as a set condition; generalised quantifiers as sets of sets; conservativity and monotonicity.</div></div>
+        <div class="c-box" style="--acc:var(--lens-typ)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-typ)">Typological</span></div><div class="c-box-body">Conservativity is a candidate universal; downward monotonicity governs NPI licensing across languages.</div></div>
       </div>
-      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:30px"><strong>After reading week:</strong> Verbs and events — the Davidsonian move that adds events to our ontology.</p>
+      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:30px"><strong>Next:</strong> Scope — what happens when two quantifiers, or a quantifier and negation, share a sentence.</p>
     </div>
   </div>
 </section>
@@ -311,8 +320,9 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <template id="__bundler_thumbnail">
   <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
     <rect width="100" height="100" fill="#07284a"/>
-    <text x="50" y="44" font-family="serif" font-size="22" fill="#82b4dc" text-anchor="middle">∀ &gt; ∃</text>
-    <text x="50" y="70" font-family="serif" font-size="22" fill="#c1daee" text-anchor="middle">∃ &gt; ∀</text>
+    <circle cx="38" cy="50" r="18" fill="none" stroke="#82b4dc" stroke-width="2.5"/>
+    <circle cx="58" cy="50" r="18" fill="none" stroke="#c1daee" stroke-width="2.5"/>
+    <text x="50" y="30" font-family="serif" font-size="11" fill="#82b4dc" text-anchor="middle">A ∩ B</text>
     <text x="50" y="96" font-family="serif" font-size="7" fill="#82b4dc" text-anchor="middle">LI7869 · LECTURE DECK</text>
   </svg>
 </template>

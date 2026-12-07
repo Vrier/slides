@@ -24,7 +24,7 @@
       '</div>' +
       '<div class="b-progress">' + rows + '</div>' +
       '<div class="b-rail-foot">' +
-      '  <div class="wk">Week ' + wk.no + '</div>' +
+      '  <div class="wk">' + (wk.label || 'Week ' + wk.no) + '</div>' +
       '  <div class="no" style="font-size:26px;line-height:1.2;margin-top:4px">' + wk.title + '</div>' +
       '</div>';
   }

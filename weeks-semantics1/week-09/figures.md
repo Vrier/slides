@@ -1,7 +1,7 @@
-# Week 8 · Figures — Verbs and Events
+# Week 9 · Figures — Verbs and Events
 
 Animated figures for the event-algebra and space/time parallel material.
-All files live in `weeks-semantics1/figures/`. See Week 4's `figures.md` for the embed snippet.
+All files live in `weeks-semantics1/figures/`. See Week 10's `figures.md` for the embed snippet.
 
 ---
 

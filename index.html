@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Semantics and Pragmatics Teaching Materials · Semantics I · II · III · Pragmatics I · II</title>
+<title>Semantics and Pragmatics Teaching Materials · Semantics I · II · III · Pragmatics I · II · Linguistic Pragmatics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -13,7 +13,8 @@
     --sem: #0569b9;            /* Semantics I — TCD blue */
     --sem2: #136f5c;           /* Semantics II — deep teal-green */
     --sem3: #4b3c9a;           /* Semantics III — deep indigo */
-    --prag: #8a2f4a;           /* Pragmatics — deep plum/burgundy */
+    --prag: #8a2f4a;           /* Linguistic Pragmatics — deep plum/burgundy */
+    --prag1: #8a2f4a;          /* Pragmatics I — shares the burgundy until it has a theme of its own */
     --prag2: #b23a1e;          /* Pragmatics II — deep orange-red / rust */
     --paper: #ece8e0;
     --card: #ffffff;
@@ -63,6 +64,7 @@
   .seg button[data-mod="sem"] .dot { background: var(--sem); }
   .seg button[data-mod="sem2"] .dot { background: var(--sem2); }
   .seg button[data-mod="sem3"] .dot { background: var(--sem3); }
+  .seg button[data-mod="prag1"] .dot { background: var(--prag1); }
   .seg button[data-mod="prag"] .dot { background: var(--prag); }
   .seg button[data-mod="prag2"] .dot { background: var(--prag2); }
   .seg button[data-mod="all"] .dot { display: none; }
@@ -73,6 +75,7 @@
   .seg button.on[data-mod="sem"] { background: var(--sem); }
   .seg button.on[data-mod="sem2"] { background: var(--sem2); }
   .seg button.on[data-mod="sem3"] { background: var(--sem3); }
+  .seg button.on[data-mod="prag1"] { background: var(--prag1); }
   .seg button.on[data-mod="prag"] { background: var(--prag); }
   .seg button.on[data-mod="prag2"] { background: var(--prag2); }
   /* term-relevant module highlight (when a term filter is active) */
@@ -95,12 +98,14 @@
   .modhead.sem .code { background: var(--sem); }
   .modhead.sem2 .code { background: var(--sem2); }
   .modhead.sem3 .code { background: var(--sem3); }
+  .modhead.prag1 .code { background: var(--prag1); }
   .modhead.prag .code { background: var(--prag); }
   .modhead.prag2 .code { background: var(--prag2); }
   .modhead .ln { flex: 1; height: 1px; background: var(--rule); align-self: center; }
   .modhead.sem { --accent: var(--sem); }
   .modhead.sem2 { --accent: var(--sem2); }
   .modhead.sem3 { --accent: var(--sem3); }
+  .modhead.prag1 { --accent: var(--prag1); }
   .modhead.prag { --accent: var(--prag); }
   .modhead.prag2 { --accent: var(--prag2); }
   .mod-twin { display: inline-flex; gap: 2px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 3px; align-self: center; }
@@ -114,6 +119,7 @@
   .card.sem { --accent: var(--sem); }
   .card.sem2 { --accent: var(--sem2); }
   .card.sem3 { --accent: var(--sem3); }
+  .card.prag1 { --accent: var(--prag1); }
   .card.prag { --accent: var(--prag); }
   .card.prag2 { --accent: var(--prag2); }
 
@@ -166,6 +172,7 @@
   .mod-tools.sem { --accent: var(--sem); }
   .mod-tools.sem2 { --accent: var(--sem2); }
   .mod-tools.sem3 { --accent: var(--sem3); }
+  .mod-tools.prag1 { --accent: var(--prag1); }
   .mod-tools.prag { --accent: var(--prag); }
   .mod-tools.prag2 { --accent: var(--prag2); }
   .mod-tools .badge { font-family: var(--mono); font-size: 9.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--tcd-grey-75); background: #eee; padding: 2px 7px; border-radius: 999px; }
@@ -253,7 +260,8 @@
       <button data-mod="sem"><span class="dot"></span>Semantics I <span class="ct" id="ct-sem"></span></button>
       <button data-mod="sem2"><span class="dot"></span>Semantics II <span class="ct" id="ct-sem2"></span></button>
       <button data-mod="sem3"><span class="dot"></span>Semantics III <span class="ct" id="ct-sem3"></span></button>
-      <button data-mod="prag"><span class="dot"></span>Pragmatics I <span class="ct" id="ct-prag"></span></button>
+      <button data-mod="prag1"><span class="dot"></span>Pragmatics I <span class="ct" id="ct-prag1"></span></button>
+      <button data-mod="prag"><span class="dot"></span>Linguistic Pragmatics <span class="ct" id="ct-prag"></span></button>
       <button data-mod="prag2"><span class="dot"></span>Pragmatics II <span class="ct" id="ct-prag2"></span></button>
     </div>
     <div class="search">
@@ -265,9 +273,9 @@
   <div class="grid" id="grid"></div>
 
   <footer>
-    <span><strong>LIU11011 / LI7869</strong> Semantics I · <strong>LIU33008</strong> Semantics II · <strong>LIU44010</strong> Semantics III · <strong>LIU22012 / LI7862</strong> Pragmatics I · <strong>LIU44008</strong> Pragmatics II</span>
+    <span><strong>LIU11011 / LI7869</strong> Semantics I · <strong>LIU33008</strong> Semantics II · <strong>LIU44010</strong> Semantics III · <strong>LIU22012</strong> Pragmatics I · <strong>LI7862</strong> Linguistic Pragmatics · <strong>LIU44008</strong> Pragmatics II</span>
     <span class="mono">decks · readings · handouts · homework</span>
-    <span style="margin-left:auto">Catalogue: <span class="mono">shared/week-meta.js</span> · <span class="mono">shared/sem2-meta.js</span> · <span class="mono">shared/sem3-meta.js</span> · <span class="mono">shared/prag-meta.js</span> · <span class="mono">shared/prag2-meta.js</span></span>
+    <span style="margin-left:auto">Catalogue: <span class="mono">shared/week-meta.js</span> · <span class="mono">shared/sem2-meta.js</span> · <span class="mono">shared/sem3-meta.js</span> · <span class="mono">shared/prag1-meta.js</span> · <span class="mono">shared/prag-meta.js</span> · <span class="mono">shared/prag2-meta.js</span></span>
   </footer>
 
 </div>
@@ -284,8 +292,9 @@
 <script src="shared/pdf-list.js"></script>
 <script>
 /* ============================================================
-   DATA — mirrors shared/week-meta.js (LI7869) and
-   shared/prag-meta.js (LI7862). Edit here to add/restatus weeks.
+   DATA — mirrors the shared/*-meta.js catalogues (one per module:
+   week-meta, sem2-meta, sem3-meta, prag1-meta, prag-meta, prag2-meta).
+   Edit here to add/restatus weeks.
    art state per artifact: 'ready' (built) · 'draft' (scaffold) · 'none' (no file)
    ============================================================ */
 const WEEKS = [
@@ -293,15 +302,15 @@ const WEEKS = [
   { m:'sem', no:1,  sec:'Foundations',       title:'What is Meaning?',            deck:'ready', handout:'ready', ex:'none' },
   { m:'sem', no:2,  sec:'Logic & Sets',      title:'Sentences and Connectives',   deck:'none', handout:'none', ex:'none', rd:'none' },
   { m:'sem', no:3,  sec:'Logic & Sets',      title:'Predicates and Set Theory',   deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
-  { m:'sem', no:4,  sec:'Nouns & Plurality', title:'Stuff and Things',            deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
-  { m:'sem', no:5,  sec:'Quantification',    title:'Quantifiers and Scope',       deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
+  { m:'sem', no:4,  sec:'Composition',       title:'Types, λ and Binding',        deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'sem', no:5,  sec:'Composition',       title:'Modification',                deck:'none', handout:'none', ex:'none', rd:'none' },
   { m:'sem', no:6,  sec:'Quantification',    title:'Generalised Quantifiers',     deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
   { m:'sem', no:7,  sec:'Reading Week',      title:'Reading Week',                reading:true },
-  { m:'sem', no:8,  sec:'Events & Roles',    title:'Verbs and Events',            deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
-  { m:'sem', no:9,  sec:'Events & Roles',    title:'Thematic Roles and Argument Selection',     deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
-  { m:'sem', no:10, sec:'Time & Aspect',     title:'Aktionsart and Time',         deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
-  { m:'sem', no:11, sec:'Time & Aspect',     title:'Tense and Aspect',            deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
-  { m:'sem', no:12, sec:'Modality',          title:'Necessity and Possibility',   deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
+  { m:'sem', no:8,  sec:'Scope',             title:'Quantifiers and Scope',       deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
+  { m:'sem', no:9,  sec:'Events & Roles',    title:'Events and Thematic Roles',   deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
+  { m:'sem', no:10, sec:'Nouns & Plurality', title:'Stuff and Things',            deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
+  { m:'sem', no:11, sec:'Time & Aspect',     title:'Aktionsart and Time',         deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
+  { m:'sem', no:12, sec:'Time & Aspect',     title:'Tense and Aspect',            deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
   // ── Semantics II · LIU33008 ──
   { m:'sem2', no:1,  sec:'Foundations',           title:'Recap & the Intensional Turn',         fig:'Frege · Carnap · Montague',   deck:'ready', handout:'ready', ans:'ready', rd:'ready' },
   { m:'sem2', no:2,  sec:'Modality',              title:'Worlds, Intensions & Modal Logic',     fig:'C. I. Lewis · Carnap · Kripke', deck:'ready', handout:'ready', ans:'ready', rd:'ready' },
@@ -328,7 +337,20 @@ const WEEKS = [
   { m:'sem3', no:10, sec:'Presentations',        title:'Student Presentations',          present:true },
   { m:'sem3', no:11, sec:'Presentations',        title:'Student Presentations',          present:true },
   { m:'sem3', no:12, sec:'Presentations',        title:'Student Presentations',          present:true },
-  // ── Pragmatics · LI7862 ──
+  // ── Pragmatics I · LIU22012 (own structure from Hilary 2027; no materials yet) ──
+  { m:'prag1', no:1, sec:'Foundations', title:'Pragmatic Meaning', fig:'Logical Positivism · Wittgenstein', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:2, sec:'Speech Acts', title:'Speech Acts', fig:'Austin · Searle', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:3, sec:'Implicature', title:'Implicature', fig:'Grice', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:4, sec:'Games', title:'Games & Mind Reading', fig:'Nash · Lewis', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:5, sec:'Presupposition & Common Ground', title:'Presupposition', fig:'Russell · Frege · Strawson', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:6, sec:'Presupposition & Common Ground', title:'Common Ground & Projection', fig:'Stalnaker · Heim', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:7,  sec:'Reading Week', title:'Reading Week', reading:true },
+  { m:'prag1', no:8, sec:'Discourse Structure', title:'Questions & Information Structure', fig:'Roberts · Rooth · Potts', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:9, sec:'Information', title:'Information', fig:'Bayes · Shannon', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:10, sec:'Information', title:'Efficient Communication', fig:'Zipf · Horn', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:11, sec:'Politeness', title:'Politeness', fig:'Brown · Levinson', deck:'none', handout:'none', ex:'none', rd:'none' },
+  { m:'prag1', no:12, sec:'Frameworks', title:'Pragmatic Frameworks', fig:'Horn · Sperber & Wilson · Frank & Goodman · Chierchia', deck:'none', handout:'none', ex:'none', rd:'none' },
+  // ── Linguistic Pragmatics · LI7862 ──
   { m:'prag', no:1,  sec:'Foundations',                    title:'Pragmatic Meaning',          fig:'Logical Positivism · Wittgenstein', deck:'ready', handout:'none', ex:'ready', rd:'ready' },
   { m:'prag', no:2,  sec:'Speech Acts',                    title:'Speech Acts',                fig:'Austin · Searle',                   deck:'ready', handout:'ready', ex:'ready', rd:'ready' },
   { m:'prag', no:3,  sec:'Implicature',                    title:'Implicature',                fig:'Grice',                             deck:'ready', handout:'none', ex:'ready', rd:'ready' },
@@ -356,7 +378,7 @@ const WEEKS = [
   { m:'prag2', no:12, sec:'Presentations',     title:'Student Presentations',   present:true },
 ];
 
-const DIR = { sem:'weeks-semantics1', sem2:'weeks-semantics2', sem3:'weeks-semantics3', prag:'weeks-pragmatics', prag2:'weeks-pragmatics2' };
+const DIR = { sem:'weeks-semantics1', sem2:'weeks-semantics2', sem3:'weeks-semantics3', prag1:'weeks-pragmatics1', prag:'weeks-pragmatics', prag2:'weeks-pragmatics2' };
 // What each week card shows. LI7862 (prag) runs as a lecture, readings and a
 // data analysis task from October 2026, with no handout. Semantics II (sem2) has
 // no separate homework: the Thursday handout is the week's exercise sheet, and its
@@ -383,8 +405,10 @@ const READING_NOTE = { default:'No lecture, handout or homework', sem2:'No lectu
 const PRESENT_NOTE = { default:'From the topic pool. Student presentations, no lecture materials.',
                        prag2:'Two student presentations, one on Thursday and one on Friday, from the topics sheet.' };
 
-/* Module identities. Describing Meaning & Linguistic Pragmatics are dual-coded:
+/* Module identities. Semantics I / Describing Meaning is dual-coded:
    the same weeks are taught under an undergrad code (default) and an MPhil code.
+   (Pragmatics I and Linguistic Pragmatics were dual-coded until 2026-12-07; they
+   are now two modules, prag1 and prag, each with its own weeks.)
    The weeks are SHARED (one set of files); only the identity label + the distinct
    overview/assessment docs change. Weightings from the 2025-26 handbooks; docs are
    'not created' placeholders. index 0 = default identity (undergrad). */
@@ -404,9 +428,11 @@ const IDENTITIES = {
     { key:'liu44010', code:'LIU44010', name:'Semantics III',     term:'Semester 2 · Hilary', coord:'Dr Thomas Stephen',
       assessments:[ {no:1,title:'Participation & discussion-leading',w:30}, {no:2,title:'Research paper',w:70} ] },
   ],
-  prag: [
+  prag1: [
     { key:'liu22012', code:'LIU22012', name:'Pragmatics I',          term:'Semester 2 · Hilary', coord:'Dr Conor Pyle', ov:'ready',
       assessments:[ {no:1,title:'Assessment 1',w:20}, {no:2,title:'Assessment 2',w:20}, {no:3,title:'Assessment 3',w:60} ] },
+  ],
+  prag: [
     { key:'li7862',   code:'LI7862',   name:'Linguistic Pragmatics', term:'Semester 1 · Michaelmas', coord:'Dr Thomas Stephen', ov:'ready',
       assessments:[ {no:1,title:'Assignment · limit 3,500 words',w:100,st:'ready',guide:'li7862-a1-guidance.html'} ] },
   ],
@@ -539,9 +565,9 @@ function cardHTML(w){
 const grid = document.getElementById('grid');
 let curMod = 'all', curQ = '', curTerm = 'all';
 
-// term is DERIVED from the active identity (twin modules differ: Pragmatics I is
-// Hilary, its MPhil twin Linguistic Pragmatics is Michaelmas).
-const ALL_MODS = ['sem','sem2','sem3','prag','prag2'];
+// term is DERIVED from the active identity (a twin module's two identities can
+// sit in different terms).
+const ALL_MODS = ['sem','sem2','sem3','prag1','prag','prag2'];
 function termOf(g){ return /michaelmas/i.test(activeId(g).term) ? 'michaelmas' : 'hilary'; }
 
 function render(){
@@ -584,6 +610,7 @@ document.getElementById('ct-all').textContent  = WEEKS.length;
 document.getElementById('ct-sem').textContent  = WEEKS.filter(w=>w.m==='sem').length;
 document.getElementById('ct-sem2').textContent = WEEKS.filter(w=>w.m==='sem2').length;
 document.getElementById('ct-sem3').textContent = WEEKS.filter(w=>w.m==='sem3').length;
+document.getElementById('ct-prag1').textContent = WEEKS.filter(w=>w.m==='prag1').length;
 document.getElementById('ct-prag').textContent = WEEKS.filter(w=>w.m==='prag').length;
 document.getElementById('ct-prag2').textContent = WEEKS.filter(w=>w.m==='prag2').length;
 
@@ -603,7 +630,6 @@ document.getElementById('termseg').addEventListener('click', e => {
   document.querySelectorAll('#termseg button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on'); curTerm = b.dataset.term;
   // for twin modules, switch to the identity taught in the selected term
-  // (e.g. Hilary → Pragmatics I, Michaelmas → Linguistic Pragmatics)
   if (curTerm!=='all'){
     ALL_MODS.forEach(g => {
       const ids = IDENTITIES[g];

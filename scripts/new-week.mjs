@@ -4,7 +4,7 @@
 
    Usage:  node scripts/new-week.mjs <module> <week> [--force]
            npm run new -- <module> <week>
-   Modules: sem | sem2 | sem3 | prag | prag2   (hub keys)
+   Modules: sem | sem2 | sem3 | prag1 | prag | prag2   (hub keys)
 
    What it does:
    · resolves the module → folder / catalogue / rail / theme
@@ -62,6 +62,15 @@ const MODULES = {
     thumb: { bg: "#2a2056", panel: "#382a72", line: "#c8c2e3", text: "#9389c8" },
     pthumb: { bg: "#eceaf6", accent: "#4b3c9a", line: "#c8c2e3" },
   },
+  prag1: {
+    dir: "weeks-pragmatics1", meta: "prag1-meta.js", rail: "prag1-rail.js", theme: "theme-burgundy.css",
+    code: "LIU22012", courseLine: "LIU22012 · Pragmatics I", codeLinePrint: "LIU22012 · Pragmatics I",
+    termDeck: "Semester 2 · Hilary", termPrint: "Semester 2, Hilary",
+    lecturer: "Dr. Thomas Stephen", spine: "lenses", exKind: "Homework",
+    watermark: '<div class="a-watermark" style="font-style:italic">¶</div>',
+    thumb: { bg: "#451726", panel: "#611f34", line: "#ecc7d3", text: "#c47f97" },
+    pthumb: { bg: "#f5e9ed", accent: "#8a2f4a", line: "#ddb8c4" },
+  },
   prag: {
     dir: "weeks-pragmatics", meta: "prag-meta.js", rail: "prag-rail.js", theme: "theme-burgundy.css",
     code: "LI7862", courseLine: "LI7862 · Linguistic Pragmatics", codeLinePrint: "LI7862 · Linguistic Pragmatics",
@@ -100,7 +109,7 @@ const args = process.argv.slice(2).filter((a) => a !== "--force");
 const force = process.argv.includes("--force");
 const [mkey, weekArg] = args;
 if (!mkey || !MODULES[mkey] || !weekArg || !/^\d{1,2}$/.test(weekArg))
-  die("usage: node scripts/new-week.mjs <sem|sem2|sem3|prag|prag2> <week 1-12> [--force]");
+  die("usage: node scripts/new-week.mjs <sem|sem2|sem3|prag1|prag|prag2> <week 1-12> [--force]");
 const M = MODULES[mkey];
 const no = Number(weekArg);
 

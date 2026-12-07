@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LI7869 · Week 9 — Thematic Roles & UTAH · Lecture Deck</title>
+<title>LI7869 · Week 9 — Verbs & Events · Lecture Deck</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -22,11 +22,6 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
   deck-stage:not(:defined){visibility:hidden}
   .b-main > .lens-progress { margin-top: auto; }
   .lxd2 .l, .lxd2 .r { padding-bottom: 112px; }
-  .role-tbl{width:100%;border-collapse:collapse;font-size:25px;margin-top:8px}
-  .role-tbl th,.role-tbl td{text-align:left;padding:9px 16px;border-bottom:1px solid var(--tcd-grey-25)}
-  .role-tbl th{font-family:var(--sans);font-size:20px;text-transform:uppercase;letter-spacing:.08em;color:var(--tcd-grey-75);font-weight:600}
-  .role-tbl td:first-child{font-weight:600;color:var(--tcd-ink)}
-  .role-tbl .mono{font-family:var(--mono);font-size:22px}
 </style>
 </head>
 <body class="pal-a" data-week="9">
@@ -44,7 +39,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 
 <!-- 01 · Title -->
 <section class="slide" data-label="Title">
-  <div class="a-watermark">θ</div>
+  <div class="a-watermark">∃e</div>
   <div class="a-title-wrap">
     <div class="tcd-lockup">
       <img class="crest" src="../../shared/tcd-crest.webp" alt="Trinity College Dublin crest" style="width:72px;height:84px;object-fit:contain;display:block">
@@ -54,7 +49,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
     <div style="margin-top:74px">
       <div class="a-course-code">LI7869 · Formal Semantics</div>
       <h1 class="a-course-title" style="font-size:118px;margin:18px 0 0">Week 9</h1>
-      <div class="a-course-sub">Thematic Roles, Event Structure &amp; UTAH</div>
+      <div class="a-course-sub">Verbs &amp; Events — Davidsonian Semantics</div>
     </div>
     <div class="a-meta"><div class="who">Dr. Thomas Stephen</div><div>School of Linguistic, Speech &amp; Communication Sciences</div><div class="a-hairline"></div><div>Semester 2 · 2026</div></div>
   </div>
@@ -66,31 +61,31 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="b-kick">Today's four lenses</div>
-      <h2 class="b-h">Thematic Roles &amp; UTAH</h2>
+      <h2 class="b-h">Verbs &amp; Events</h2>
       <div class="lxr3">
         <div class="stop lens-empirical">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></div><span class="lab">Empirical</span></div>
           <div class="track"></div>
-          <div class="q">Roles, alternations &amp; psych verbs</div>
-          <div class="d">A role inventory, dative/spray–load alternations, and the experiencer puzzle.</div>
+          <div class="q">The adverb problem</div>
+          <div class="d"><em>Jones buttered the toast slowly</em> ⊨ <em>Jones buttered the toast</em> — and events behave like things.</div>
         </div>
         <div class="stop lens-historical">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></div><span class="lab">Historical</span></div>
           <div class="track"></div>
-          <div class="q">Fillmore to Dowty</div>
-          <div class="d">Case Grammar, localist roles, UTAH, and Dowty's proto-roles.</div>
+          <div class="q">Davidson &amp; the neo-Davidsonians</div>
+          <div class="d">Davidson (1967) adds events to the ontology; Parsons severs the arguments.</div>
         </div>
         <div class="stop lens-formal">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></div><span class="lab">Formal</span></div>
           <div class="track"></div>
-          <div class="q">From grids to LCS</div>
-          <div class="d">Theta Criterion, UTAH, LCS decomposition, and neo-Davidsonian role predicates.</div>
+          <div class="q">An event variable</div>
+          <div class="d">\(\exists e[\dots]\); adjuncts as conjoined predicates; thematic-role separation.</div>
         </div>
         <div class="stop lens-typological">
           <div class="head"><div class="node"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></div><span class="lab">Typological</span></div>
           <div class="track"></div>
-          <div class="q">Mapping roles to syntax</div>
-          <div class="d">Case, Burzio's Generalisation, and how languages realise the same roles.</div>
+          <div class="q">Overt event structure</div>
+          <div class="d">Case, applicatives and serial verbs make thematic relations morphologically visible.</div>
         </div>
       </div>
     </div>
@@ -101,50 +96,57 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Empirical">
   <div class="lxd2 lens-empirical pal-a">
     <div class="l"><div class="num">I</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-emp"/></svg></div></div>
-    <div class="r"><div class="lab">Empirical</div><div class="ct">LENS 01 / 04 · LI7869 · Week 9</div><h2>Roles, alternations &amp; psych verbs</h2><div class="ask">What classes of participant do verbs distinguish, and how do they surface?</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Empirical</div><div class="ct">LENS 01 / 04 · LI7869 · Week 9</div><h2>The adverb problem</h2><div class="ask">Adverbs and adjunct PPs drop freely and entail the unmodified sentence — a fact a good semantics should make unsurprising.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="empirical"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="empirical" data-label="Empirical — Role inventory">
+<section class="slide" data-lens="empirical" data-label="Empirical — Adverbial entailments">
   <div class="b-slide pal-a lens-empirical">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Empirical<span class="ct">LENS 01 / 04</span></div>
-      <h2 class="b-h">A working role inventory</h2>
-      <table class="role-tbl">
-        <tr><th>Tier</th><th>Roles</th><th>Diagnostic</th></tr>
-        <tr><td>Action / causation</td><td class="mono">agent · causer · patient</td><td>who acts; what is affected</td></tr>
-        <tr><td>Event / motion</td><td class="mono">theme · goal · source · path</td><td>what moves / changes; from / to / along</td></tr>
-        <tr><td>Possession</td><td class="mono">recipient · benefactive</td><td>who ends up with it; for whom</td></tr>
-        <tr><td>Psych</td><td class="mono">experiencer · stimulus</td><td>who feels; what is felt</td></tr>
-      </table>
-      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:20px"><strong>Agent</strong> is volitional; <strong>causer</strong> brings about change without volition (<em>the storm broke the window</em>).</p>
+      <h2 class="b-h">Adverbs drop, entailments follow</h2>
+      <div class="f-box-wrap">
+        <div class="c-box" style="--acc:var(--c-ex)">
+          <div class="c-box-head"><span class="c-box-badge">Data</span></div>
+          <div class="c-box-body"><p><em>Jones buttered the toast slowly</em> ⊨ <em>Jones buttered the toast</em>.</p><p><em>… slowly, in the kitchen, with a knife</em> ⊨ <em>Jones buttered the toast</em>.</p><p>Any subset of adjuncts may be dropped; the inference is automatic.</p></div>
+        </div>
+        <div class="c-box" style="--acc:var(--c-key)">
+          <div class="c-box-head"><span class="c-box-badge">The bad fix</span></div>
+          <div class="c-box-body">Adding an argument place per adverb — \(\textsc{butter}(x_1,\dots,x_n)\) for speed, time, place, instrument, beneficiary… — gives an unbounded, implausible lexical entry.</div>
+        </div>
+        <div class="c-box" style="--acc:var(--c-note)">
+          <div class="c-box-head"><span class="c-box-badge">Argument vs adjunct</span></div>
+          <div class="c-box-body">Arguments are selected, often obligatory, not freely repeatable. Adjuncts are optional and freely stackable. The semantics should respect this contrast.</div>
+        </div>
+      </div>
       <div class="lens-progress" data-lens="empirical"></div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-lens="empirical" data-label="Empirical — Alternations & psych">
+<section class="slide" data-lens="empirical" data-label="Empirical — Events as things">
   <div class="b-slide pal-a lens-empirical">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Empirical<span class="ct">LENS 01 / 04</span></div>
-      <h2 class="b-h">Alternations and the psych puzzle</h2>
+      <h2 class="b-h">Language treats events like things</h2>
       <div class="f-box-wrap">
-        <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Dative</span></div>
-          <div class="c-box-body"><em>gave a bone to the puppy / gave the puppy a bone</em>, but <em>*donated the shelter a bone</em>. Verbs in a class share alternations; near-synonyms may not.</div>
+        <div class="c-box" style="--acc:var(--c-def)">
+          <div class="c-box-head"><span class="c-box-badge">Pronouns</span></div>
+          <div class="c-box-body"><em>John buttered the toast. Mary did it too.</em> The pronoun <em>it</em> refers back to an event.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Spray–load &amp; causative</span></div>
-          <div class="c-box-body"><em>sprayed paint on the wall / sprayed the wall with paint</em> (not <em>*poured the wall</em>); <em>John broke the vase / the vase broke</em>.</div>
+          <div class="c-box-head"><span class="c-box-badge">Quantification</span></div>
+          <div class="c-box-body"><em>Everything John did was rude.</em> We quantify over <em>things John did</em> — plausibly events.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-key)">
-          <div class="c-box-head"><span class="c-box-badge">Psych verbs</span></div>
-          <div class="c-box-body"><em>Midge loves ice cream</em> (experiencer subject) vs <em>The article enraged Thomas</em> (experiencer object). Same two participants, opposite syntax.</div>
+          <div class="c-box-head"><span class="c-box-badge">Perception</span></div>
+          <div class="c-box-body"><em>John saw Mary buttering the toast.</em> What John saw is an event — the buttering itself.</div>
         </div>
       </div>
+      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:24px">If events are referred to, quantified over, and perceived, they earn a place in our ontology.</p>
       <div class="lens-progress" data-lens="empirical"></div>
     </div>
   </div>
@@ -154,33 +156,29 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Historical">
   <div class="lxd2 lens-historical pal-a">
     <div class="l"><div class="num">II</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-his"/></svg></div></div>
-    <div class="r"><div class="lab">Historical</div><div class="ct">LENS 02 / 04 · LI7869 · Week 9</div><h2>Fillmore to Dowty</h2><div class="ask">From Case Grammar's deep cases to proto-roles defined by entailment.</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Historical</div><div class="ct">LENS 02 / 04 · LI7869 · Week 9</div><h2>Davidson &amp; the neo-Davidsonians</h2><div class="ask">One short 1967 paper put events into logical form; a later generation pulled the arguments out of the verb.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="historical"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="historical" data-label="Historical — Four moves">
+<section class="slide" data-lens="historical" data-label="Historical — Davidson to Parsons">
   <div class="b-slide pal-a lens-historical">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></span>Historical<span class="ct">LENS 02 / 04</span></div>
-      <h2 class="b-h">A lineage of thematic theory</h2>
+      <h2 class="b-h">Two generations of event semantics</h2>
       <div class="f-box-wrap">
         <div class="c-box" style="--acc:var(--c-def)">
-          <div class="c-box-head"><span class="c-box-badge">Fillmore (1968)</span></div>
-          <div class="c-box-body"><em>The Case for Case</em>: every clause has an inventory of deep "cases" (Agentive, Instrumental, Dative…) mapped to surface form.</div>
+          <div class="c-box-head"><span class="c-box-badge">Davidson (1967)</span></div>
+          <div class="c-box-body"><em>The Logical Form of Action Sentences</em>: action verbs carry a hidden <strong>event argument</strong> \(e\). Adverbs are predicates of \(e\); the entailments fall out as conjunct-dropping.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Gruber &amp; Jackendoff</span></div>
-          <div class="c-box-body"><em>Localist</em> roles: theme, goal, source and path generalise spatial motion to change and possession, encoded in Lexical Conceptual Structure.</div>
-        </div>
-        <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Baker (1988)</span></div>
-          <div class="c-box-body"><strong>UTAH</strong>: identical thematic relations are mapped to identical syntactic positions — a bridge between meaning and structure.</div>
+          <div class="c-box-head"><span class="c-box-badge">Castañeda / Parsons</span></div>
+          <div class="c-box-body">The <em>neo-Davidsonian</em> turn (Castañeda 1967; Parsons 1990): even the subject and object leave the verb, re-entering as <strong>thematic-role</strong> predicates of the event.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-key)">
-          <div class="c-box-head"><span class="c-box-badge">Dowty (1991)</span></div>
-          <div class="c-box-body"><em>Proto-roles</em>: not discrete labels but cluster concepts — Proto-Agent and Proto-Patient entailments — with argument selection by entailment count.</div>
+          <div class="c-box-head"><span class="c-box-badge">Why it stuck</span></div>
+          <div class="c-box-body">Events gave compositional, modular meanings for adjuncts and a uniform treatment of participants — now the standard ontology for verbal semantics.</div>
         </div>
       </div>
       <div class="lens-progress" data-lens="historical"></div>
@@ -192,29 +190,47 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Formal">
   <div class="lxd2 lens-formal pal-a">
     <div class="l"><div class="num">III</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-for"/></svg></div></div>
-    <div class="r"><div class="lab">Formal</div><div class="ct">LENS 03 / 04 · LI7869 · Week 9</div><h2>From grids to LCS</h2><div class="ask">The Theta Criterion, UTAH, decompositional LCS, and neo-Davidsonian role predicates.</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Formal</div><div class="ct">LENS 03 / 04 · LI7869 · Week 9</div><h2>An event variable</h2><div class="ask">Add \(\exists e\) to the verb; let adjuncts be conjoined predicates of \(e\); optionally sever the arguments.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="formal"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="formal" data-label="Formal — Theta Criterion & UTAH">
+<section class="slide" data-lens="formal" data-label="Formal — Davidsonian LF">
   <div class="b-slide pal-a lens-formal">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal<span class="ct">LENS 03 / 04</span></div>
-      <h2 class="b-h">Three principles of realisation</h2>
+      <h2 class="b-h">Worked: adjuncts as conjuncts</h2>
+      <div class="b-steps">
+        <div class="b-step"><div class="b-step-lab">Sentence</div><div class="b-step-math">\text{Jones buttered the toast in the kitchen with a knife.}</div></div>
+        <div class="b-step"><div class="b-step-lab">Davidsonian LF</div><div class="b-step-math">\exists e[\textsc{butter}(e,j,t)\wedge \textsc{in}(e,k)\wedge \textsc{with}(e,n)]</div></div>
+        <div class="b-step"><div class="b-step-lab">Drop a conjunct</div><div class="b-step-math">{}\models\ \exists e[\textsc{butter}(e,j,t)\wedge \textsc{in}(e,k)]</div></div>
+        <div class="b-step step-future"><div class="b-step-lab">Drop all adjuncts</div><div class="b-step-math">{}\models\ \exists e[\textsc{butter}(e,j,t)]</div></div>
+      </div>
+      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:20px">Each adjunct is one conjunct; conjunction elimination delivers every entailment for free.</p>
+      <div class="lens-progress" data-lens="formal"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-lens="formal" data-label="Formal — Neo-Davidsonian">
+  <div class="b-slide pal-a lens-formal">
+    <div class="b-rail"></div>
+    <div class="b-main">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal<span class="ct">LENS 03 / 04</span></div>
+      <h2 class="b-h">Severing the arguments</h2>
       <div class="f-box-wrap">
         <div class="c-box" style="--acc:var(--c-def)">
-          <div class="c-box-head"><span class="c-box-badge">Theta Criterion</span></div>
-          <div class="c-box-body">Each argument bears exactly one theta-role, and each theta-role is assigned to exactly one argument. A one-to-one match between roles and positions.</div>
+          <div class="c-box-head"><span class="c-box-badge">Davidsonian</span></div>
+          <div class="c-box-body">\(\exists e[\textsc{butter}(e,j,t)\wedge \textsc{slow}(e)]\) — subject and object stay inside the verb.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">UTAH</span></div>
-          <div class="c-box-body">A given theta-role is uniformly associated with the same kind of syntactic position — so systematic thematic structure is mirrored systematically in syntax.</div>
+          <div class="c-box-head"><span class="c-box-badge">Neo-Davidsonian</span></div>
+          <div class="c-box-body">\(\exists e[\textsc{butter}(e)\wedge \textsc{agent}(e,j)\wedge \textsc{theme}(e,t)\wedge \textsc{slow}(e)]\) — every participant is a thematic-role predicate of \(e\).</div>
         </div>
         <div class="c-box" style="--acc:var(--c-key)">
-          <div class="c-box-head"><span class="c-box-badge">Burzio's Generalisation</span></div>
-          <div class="c-box-body">A verb assigning no external argument assigns no accusative case: <em>John broke the vase</em> / <em>the vase broke</em> / <em>*broke the vase</em>. Role structure constrains case.</div>
+          <div class="c-box-head"><span class="c-box-badge">Pay-off</span></div>
+          <div class="c-box-body">Arguments and adjuncts become parallel. Causative/inchoative pairs entail directly: \(\dots\wedge\textsc{agent}(e,m)\wedge\textsc{theme}(e,d)\models\dots\wedge\textsc{theme}(e,d)\).</div>
         </div>
       </div>
       <div class="lens-progress" data-lens="formal"></div>
@@ -222,39 +238,26 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
   </div>
 </section>
 
-<section class="slide" data-lens="formal" data-label="Formal — LCS & roles">
+<section class="slide" data-lens="formal" data-label="Formal — Alternations & passives">
   <div class="b-slide pal-a lens-formal">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal<span class="ct">LENS 03 / 04</span></div>
-      <h2 class="b-h">Roles as positions in structure</h2>
-      <div class="b-steps">
-        <div class="b-step"><div class="b-step-lab">Agent</div><div class="b-step-math">x\ \text{in}\ \textsc{do}(x,[\dots])</div></div>
-        <div class="b-step"><div class="b-step-lab">Causer</div><div class="b-step-math">x\ \text{in}\ x\ \textsc{cause}\ [\dots]</div></div>
-        <div class="b-step"><div class="b-step-lab">Theme (change of state)</div><div class="b-step-math">y\ \text{in}\ \textsc{become}[\,P(y)\,]</div></div>
-        <div class="b-step"><div class="b-step-lab">Goal</div><div class="b-step-math">z\ \text{in}\ \textsc{become}[\textsc{be-at}(y,z)]</div></div>
-        <div class="b-step step-future"><div class="b-step-lab">Object-experiencer</div><div class="b-step-math">x\ \textsc{cause}\ [\textsc{become}[\textsc{feel}(y,\text{state})]]</div></div>
+      <h2 class="b-h">What the two analyses predict</h2>
+      <div class="f-box-wrap">
+        <div class="c-box" style="--acc:var(--c-ex)">
+          <div class="c-box-head"><span class="c-box-badge">Spray–load</span></div>
+          <div class="c-box-body"><em>load the truck with hay</em> / <em>load the hay onto the truck</em>: neo-Davidsonian gives one core — \(\textsc{agent}(e,m)\wedge\textsc{theme}(e,h)\wedge\textsc{goal}(e,tr)\) — capturing the shared meaning.</div>
+        </div>
+        <div class="c-box" style="--acc:var(--c-ex)">
+          <div class="c-box-head"><span class="c-box-badge">Passives</span></div>
+          <div class="c-box-body"><em>The door was opened deliberately</em> still implies an agent: \(\exists x\,\exists e[\textsc{open}(e)\wedge\textsc{agent}(e,x)\wedge\textsc{theme}(e,d)]\). The agent is existentially bound, not deleted.</div>
+        </div>
+        <div class="c-box" style="--acc:var(--c-note)">
+          <div class="c-box-head"><span class="c-box-badge">Limits</span></div>
+          <div class="c-box-body">Agent-oriented (<em>deliberately</em>) and speaker-oriented (<em>unfortunately</em>) adverbs resist the simplest "predicate-of-event" treatment — events are necessary, not sufficient.</div>
+        </div>
       </div>
-      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:18px">In neo-Davidsonian terms each label is a role predicate: <em>The storm broke the window</em> = \(\exists e[\textsc{break}(e)\wedge\textsc{causer}(e,s)\wedge\textsc{theme}(e,w)]\).</p>
-      <div class="lens-progress" data-lens="formal"></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-lens="formal" data-label="Formal — Reinhart features">
-  <div class="b-slide pal-a lens-formal">
-    <div class="b-rail"></div>
-    <div class="b-main">
-      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Formal<span class="ct">LENS 03 / 04</span></div>
-      <h2 class="b-h">Reinhart's two features</h2>
-      <table class="role-tbl">
-        <tr><th>Role</th><th>[c] cause</th><th>[m] mental</th></tr>
-        <tr><td>Agent</td><td class="mono">+</td><td class="mono">+</td></tr>
-        <tr><td>Causer / Instrument</td><td class="mono">+</td><td class="mono">−</td></tr>
-        <tr><td>Experiencer</td><td class="mono">−</td><td class="mono">+</td></tr>
-        <tr><td>Theme / Patient</td><td class="mono">−</td><td class="mono">−</td></tr>
-      </table>
-      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:18px">Decompose each role into <strong>[±c]</strong> (causes change) and <strong>[±m]</strong> (sentient). When two positions are open, the higher role takes the structurally higher one — predicting subject- vs object-experiencer patterns.</p>
       <div class="lens-progress" data-lens="formal"></div>
     </div>
   </div>
@@ -264,29 +267,29 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <section class="slide" data-label="§ Typological">
   <div class="lxd2 lens-typological pal-a">
     <div class="l"><div class="num">IV</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-typ"/></svg></div></div>
-    <div class="r"><div class="lab">Typological</div><div class="ct">LENS 04 / 04 · LI7869 · Week 9</div><h2>Mapping roles to syntax</h2><div class="ask">If UTAH is right, the role-to-position mapping should recur across languages — modulo their case systems.</div><div class="lx-rule"></div></div>
+    <div class="r"><div class="lab">Typological</div><div class="ct">LENS 04 / 04 · LI7869 · Week 9</div><h2>Overt event structure</h2><div class="ask">Many languages spell out, in their morphology, exactly the thematic-role predicates the neo-Davidsonian posits.</div><div class="lx-rule"></div></div>
     <div class="lxd2-foot" data-lens="typological"></div>
   </div>
 </section>
 
-<section class="slide" data-lens="typological" data-label="Typological — Roles across languages">
+<section class="slide" data-lens="typological" data-label="Typological — Roles made visible">
   <div class="b-slide pal-a lens-typological">
     <div class="b-rail"></div>
     <div class="b-main">
       <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></span>Typological<span class="ct">LENS 04 / 04</span></div>
-      <h2 class="b-h">One hierarchy, many case systems</h2>
+      <h2 class="b-h">Morphology spells out roles</h2>
       <div class="f-box-wrap">
         <div class="c-box" style="--acc:var(--c-def)">
-          <div class="c-box-head"><span class="c-box-badge">Thematic hierarchy</span></div>
-          <div class="c-box-body">Agent &gt; recipient/benefactive &gt; theme &gt; location/source/goal — a recurring ranking that predicts which role becomes subject and which object.</div>
+          <div class="c-box-head"><span class="c-box-badge">Case marking</span></div>
+          <div class="c-box-body">Ergative, accusative, dative, instrumental cases overtly tag a participant's relation to the event — a morphological \(\textsc{agent}(e,x)\), \(\textsc{instrument}(e,y)\).</div>
         </div>
         <div class="c-box" style="--acc:var(--c-ex)">
-          <div class="c-box-head"><span class="c-box-badge">Case strategies</span></div>
-          <div class="c-box-body">Nominative–accusative vs ergative–absolutive systems realise the <em>same</em> roles differently. Dative subjects (Icelandic, Hindi) show experiencers needn't be nominative.</div>
+          <div class="c-box-head"><span class="c-box-badge">Applicatives</span></div>
+          <div class="c-box-body">Bantu and many other languages add a verbal affix that introduces an extra participant (benefactive, locative) — adding a thematic-role conjunct in the morphology.</div>
         </div>
         <div class="c-box" style="--acc:var(--c-key)">
-          <div class="c-box-head"><span class="c-box-badge">Psych verbs cross-linguistically</span></div>
-          <div class="c-box-body">Subject- vs object-experiencer splits recur widely; Reinhart's [±c]/[±m] aims to predict the variation from a single feature system.</div>
+          <div class="c-box-head"><span class="c-box-badge">Serial verbs</span></div>
+          <div class="c-box-body">Serial-verb languages describe one complex event with several verbs sharing arguments — direct support for a single event variable underlying the clause.</div>
         </div>
       </div>
       <div class="lens-progress" data-lens="typological"></div>
@@ -302,12 +305,12 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
       <div class="b-kick">Week 9 — wrap-up</div>
       <h2 class="b-h">Four lenses, one picture</h2>
       <div class="f-box-wrap">
-        <div class="c-box" style="--acc:var(--lens-emp)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-emp)">Empirical</span></div><div class="c-box-body">A role inventory, argument alternations, and the subject/object-experiencer psych-verb puzzle.</div></div>
-        <div class="c-box" style="--acc:var(--lens-his)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-his)">Historical</span></div><div class="c-box-body">Fillmore's Case Grammar → localist LCS → Baker's UTAH → Dowty's proto-roles → Reinhart's features.</div></div>
-        <div class="c-box" style="--acc:var(--lens-for)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-for)">Formal</span></div><div class="c-box-body">Theta Criterion, UTAH, Burzio; LCS schemas; neo-Davidsonian role predicates; [±c]/[±m].</div></div>
-        <div class="c-box" style="--acc:var(--lens-typ)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-typ)">Typological</span></div><div class="c-box-body">A recurring thematic hierarchy realised through varied case systems and experiencer patterns.</div></div>
+        <div class="c-box" style="--acc:var(--lens-emp)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-emp)">Empirical</span></div><div class="c-box-body">Droppable adjuncts and their entailments; events are referred to, quantified over and perceived.</div></div>
+        <div class="c-box" style="--acc:var(--lens-his)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-his)">Historical</span></div><div class="c-box-body">Davidson's 1967 event argument; the neo-Davidsonian severing of arguments (Parsons).</div></div>
+        <div class="c-box" style="--acc:var(--lens-for)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-for)">Formal</span></div><div class="c-box-body">\(\exists e[\dots]\) with adjuncts as conjuncts; thematic roles; alternations, causatives and passives.</div></div>
+        <div class="c-box" style="--acc:var(--lens-typ)"><div class="c-box-head"><span class="c-box-badge" style="background:var(--lens-typ)">Typological</span></div><div class="c-box-body">Case, applicatives and serial verbs make event participants and thematic relations overt.</div></div>
       </div>
-      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:30px"><strong>Next:</strong> Aktionsart — how the inner temporal shape of events (states, activities, achievements, accomplishments) is built.</p>
+      <p style="font-size:var(--type-small);color:var(--tcd-grey-100);margin-top:30px"><strong>Next:</strong> Thematic roles themselves — proto-roles, the Theta Criterion, and UTAH.</p>
     </div>
   </div>
 </section>
@@ -321,7 +324,7 @@ window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]
 <template id="__bundler_thumbnail">
   <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
     <rect width="100" height="100" fill="#07284a"/>
-    <text x="50" y="60" font-family="serif" font-size="34" fill="#82b4dc" text-anchor="middle">θ</text>
+    <text x="50" y="58" font-family="serif" font-size="30" fill="#82b4dc" text-anchor="middle">∃e</text>
     <text x="50" y="96" font-family="serif" font-size="7" fill="#82b4dc" text-anchor="middle">LI7869 · LECTURE DECK</text>
   </svg>
 </template>

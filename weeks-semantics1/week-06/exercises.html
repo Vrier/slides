@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LI7869 · Week 6 — Scope & Quantification · Homework</title>
+<title>LI7869 · Week 6 — Determiners & Quantifiers · Homework</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -47,7 +47,7 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
 
   <div class="h-title-row">
     <div class="h-week">Week 6 · Homework</div>
-    <h1 class="h-title">Quantifiers, Scope &amp; Evidence</h1>
+    <h1 class="h-title">Determiners &amp; Generalised Quantifiers</h1>
   </div>
 
   <div class="hw-band">
@@ -61,7 +61,7 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     <div class="f"><span class="lab">Student no.</span><span class="ln"></span></div>
   </div>
 
-  <p class="hw-intro">Use predicate logic with the obvious predicates (<span class="chip">student(·)</span>, <span class="chip">paper(·)</span>, <span class="chip">read(·,·)</span>, …). Mark quantifier and negation scope explicitly, e.g. ∀&gt;∃. Where a sentence is scopally ambiguous, give <em>every</em> available reading with a paraphrase. Show your reasoning.</p>
+  <p class="hw-intro">Common nouns and VPs denote sets. Write \(A\) for the restrictor, \(B\) for the nuclear scope, and \(\mathrm{DET}(A)(B)\) for a determiner's truth condition. Use only \(\subseteq,\cap,\setminus,\varnothing,|\cdot|\). The fictional determiners are: <b>ex2</b> ("exactly two A are B"), <b>equi</b> ("#A = #B that are A&hellip;"), <b>even</b> ("an even number of A are B"), <b>b35</b> ("between 3 and 5 A are B"). Show your reasoning.</p>
 
   <div class="hw-legend">
     <span class="lg lens-empirical"><i style="background:var(--lens)"></i>Empirical</span>
@@ -72,29 +72,37 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
 
   <!-- 1 -->
   <div class="hw-prob lens-formal">
-    <div class="hw-prob-head"><span class="n">1</span><span class="q">Prose to logical form<span class="lens-pip">Formal</span></span><span class="marks">6 marks</span></div>
-    <p class="lead">Translate into predicate logic. Where there is no ambiguity, give one form.</p>
+    <div class="hw-prob-head"><span class="n">1</span><span class="q">Evaluating determiners<span class="lens-pip">Formal</span></span><span class="marks">5 marks</span></div>
+    <p class="lead">Let \(A=\{a,b,c,d\}\) and \(B=\{b,c,e\}\).</p>
     <div class="hw-parts">
-      <div class="hw-part"><span class="pl">(a)</span><span class="pb"><em class="sent">Every dog is happy.</em><div class="answer-space" style="--lines:1"></div></span></div>
-      <div class="hw-part"><span class="pl">(b)</span><span class="pb"><em class="sent">John loves every dog.</em><div class="answer-space" style="--lines:1"></div></span></div>
-      <div class="hw-part"><span class="pl">(c)</span><span class="pb"><em class="sent">Some dog chased some cat.</em><div class="answer-space" style="--lines:2"></div></span></div>
-      <div class="hw-part"><span class="pl">(d)</span><span class="pb"><em class="sent">No student read every paper.</em> — give both readings.<div class="answer-space" style="--lines:2"></div></span></div>
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb">Compute \(A\cap B\) and \(A\setminus B\). Is \(A\subseteq B\)? Is \(B\subseteq A\)?<div class="answer-space" style="--lines:2"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Evaluate \(\mathbf{every}(A)(B)\), \(\mathbf{some}(A)(B)\), \(\mathbf{no}(A)(B)\), \(\mathbf{most}(A)(B)\).<div class="answer-space" style="--lines:2"></div></span></div>
     </div>
   </div>
 
   <!-- 2 -->
-  <div class="hw-prob lens-empirical">
-    <div class="hw-prob-head"><span class="n">2</span><span class="q">Two quantifiers<span class="lens-pip">Empirical</span></span><span class="marks">6 marks</span></div>
-    <p class="lead">For each: (i) list the scope-taking expressions, (ii) state the two readings, (iii) paraphrase both.</p>
+  <div class="hw-prob lens-formal">
+    <div class="hw-prob-head"><span class="n">2</span><span class="q">Deriving determiner meanings<span class="lens-pip">Formal</span></span><span class="marks">6 marks</span></div>
+    <p class="lead">Give set-theoretic truth conditions, using only \(\subseteq,\cap,\setminus,\varnothing,|\cdot|\).</p>
     <div class="hw-parts">
-      <div class="hw-part"><span class="pl">(a)</span><span class="pb"><em class="sent">Every student read a paper.</em><div class="answer-space" style="--lines:3"></div></span></div>
-      <div class="hw-part"><span class="pl">(b)</span><span class="pb"><em class="sent">A teacher praised every student.</em><div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb">\(\mathbf{no}(A)(B)\), \(\mathbf{at\ least\ two}(A)(B)\), \(\mathbf{most}(A)(B)\).<div class="answer-space" style="--lines:2"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb">\(\mathbf{ex2}(A)(B)\), \(\mathbf{equi}(A)(B)\), \(\mathbf{even}(A)(B)\), \(\mathbf{b35}(A)(B)\).<div class="answer-space" style="--lines:3"></div></span></div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="hw-prob lens-empirical">
+    <div class="hw-prob-head"><span class="n">3</span><span class="q">Evaluate the fictional determiners<span class="lens-pip">Empirical</span></span><span class="marks">4 marks</span></div>
+    <p class="lead">Let \(A=\{a,b,c\}\) and \(B=\{b,c,d,e\}\).</p>
+    <div class="hw-parts">
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb">Is \(\mathbf{ex2}(A)(B)\) true? Is \(\mathbf{equi}(A)(B)\) true?<div class="answer-space" style="--lines:2"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Is \(\mathbf{even}(A)(B)\) true? Is \(\mathbf{b35}(A)(B)\) true? Show the cardinalities you used.<div class="answer-space" style="--lines:2"></div></span></div>
     </div>
   </div>
 
   <div class="h-footer">
     <span class="left">LI7869 · Homework</span>
-    <span>Week 6 · Quantifiers, Scope &amp; Evidence</span>
+    <span>Week 6 · Determiners &amp; Generalised Quantifiers</span>
     <span>1</span>
   </div>
 </div><!-- /page 1 -->
@@ -116,45 +124,45 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     </div>
   </header>
 
-  <!-- 3 -->
-  <div class="hw-prob lens-formal">
-    <div class="hw-prob-head"><span class="n">3</span><span class="q">Scope with negation<span class="lens-pip">Formal</span></span><span class="marks">5 marks</span></div>
-    <p class="lead">For <em class="sent">A student didn't pass</em>:</p>
-    <div class="hw-parts">
-      <div class="hw-part"><span class="pl">(a)</span><span class="pb">List the distinct readings and paraphrase each.<div class="answer-space" style="--lines:2"></div></span></div>
-      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Give a logical form for each reading (mark ∃&gt;¬ vs ¬&gt;∃).<div class="answer-space" style="--lines:2"></div></span></div>
-      <div class="hw-part"><span class="pl">(c)</span><span class="pb">Which reading entails the other, if either? Justify.<div class="answer-space" style="--lines:2"></div></span></div>
-    </div>
-  </div>
-
   <!-- 4 -->
-  <div class="hw-prob lens-empirical">
-    <div class="hw-prob-head"><span class="n">4</span><span class="q">Modals &amp; structural ambiguity<span class="lens-pip">Empirical</span></span><span class="marks">5 marks</span></div>
+  <div class="hw-prob lens-formal">
+    <div class="hw-prob-head"><span class="n">4</span><span class="q">Conservativity<span class="lens-pip">Formal</span></span><span class="marks">6 marks</span></div>
+    <p class="lead">A determiner is conservative iff \(\mathrm{DET}(A)(B)\Leftrightarrow\mathrm{DET}(A)(A\cap B)\).</p>
     <div class="hw-parts">
-      <div class="hw-part"><span class="pl">(a)</span><span class="pb"><em class="sent">John can't leave the prison.</em> Give the two scope relations of modal and negation (¬◇ vs ◇¬), and paraphrase each. Which surfaces most easily?<div class="answer-space" style="--lines:3"></div></span></div>
-      <div class="hw-part"><span class="pl">(b)</span><span class="pb"><em class="sent">She saw the man with a telescope.</em> Draw or describe the two attachments (PP on VP vs on NP) and the meaning each gives.<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb">For each, state whether it is conservative (justify briefly): \(\mathbf{some}\), \(\mathbf{no}\), \(\mathbf{most}\), \(\mathbf{at\ least\ two}\), \(\mathbf{ex2}\), \(\mathbf{equi}\), \(\mathbf{even}\), \(\mathbf{b35}\).<div class="answer-space" style="--lines:5"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Find one of the eight (if any) that is <em>not</em> conservative and give a model proving it.<div class="answer-space" style="--lines:3"></div></span></div>
     </div>
   </div>
 
   <!-- 5 -->
-  <div class="hw-prob lens-typological">
-    <div class="hw-prob-head"><span class="n">5</span><span class="q">Scope across languages<span class="lens-pip">Typological</span></span><span class="marks">4 marks</span></div>
+  <div class="hw-prob lens-formal">
+    <div class="hw-prob-head"><span class="n">5</span><span class="q">Monotonicity in \(B\)<span class="lens-pip">Formal</span></span><span class="marks">5 marks</span></div>
+    <p class="lead">Upward: \(B\subseteq C\Rightarrow[\mathrm{DET}(A)(B)\Rightarrow\mathrm{DET}(A)(C)]\). Downward: \(B\subseteq C\Rightarrow[\mathrm{DET}(A)(C)\Rightarrow\mathrm{DET}(A)(B)]\).</p>
     <div class="hw-parts">
-      <div class="hw-part"><span class="pl">(a)</span><span class="pb">For the Mandarin <em>měi…dōu</em> sentence in the lecture, give logical forms for the surface and inverse readings, and state which the sentence actually has.<div class="answer-space" style="--lines:3"></div></span></div>
-      <div class="hw-part"><span class="pl">(b)</span><span class="pb">In a language you know, build a sentence with two quantifiers. Is inverse scope available? What word order or marker forces one reading?<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb">Classify each as upward, downward, or neither in \(B\): \(\mathbf{some}\), \(\mathbf{no}\), \(\mathbf{most}\), \(\mathbf{at\ least\ two}\), \(\mathbf{ex2}\), \(\mathbf{equi}\), \(\mathbf{even}\), \(\mathbf{b35}\).<div class="answer-space" style="--lines:5"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Using <em>mammal</em> ⊆ <em>animal</em>, show <em>every</em> is upward but not downward monotone.<div class="answer-space" style="--lines:3"></div></span></div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="hw-prob lens-typological">
+    <div class="hw-prob-head"><span class="n">6</span><span class="q">Universals &amp; polarity<span class="lens-pip">Typological</span></span><span class="marks">4 marks</span></div>
+    <div class="hw-parts">
+      <div class="hw-part"><span class="pl">(a)</span><span class="pb">Conservativity is offered as a semantic universal. State it in one sentence and explain why it is surprising that languages draw only from the conservative determiners.<div class="answer-space" style="--lines:3"></div></span></div>
+      <div class="hw-part"><span class="pl">(b)</span><span class="pb">Downward-monotone determiners license NPIs (<em class="sent">no student read any books</em> vs <em class="sent">*every student read any books</em>). Which of your Q5 answers predict NPI licensing? Test one in a language you know.<div class="answer-space" style="--lines:4"></div></span></div>
     </div>
   </div>
 
   <div class="hw-sechead">Optional · Challenge</div>
   <div class="hw-prob">
-    <div class="hw-prob-head"><span class="n">★</span><span class="q">Why isn't scope free?</span><span class="marks">bonus</span></div>
-    <p class="lead">Quantifier Raising would, in principle, generate every ordering of operators. Yet some predicted readings are unavailable. Give one example of a missing reading and sketch a constraint (structural or processing) that would rule it out.</p>
+    <div class="hw-prob-head"><span class="n">★</span><span class="q">Why conservativity?</span><span class="marks">bonus</span></div>
+    <p class="lead">Conservativity makes <em>DET A are B</em> equivalent to <em>DET A are A-that-are-B</em>. Sketch why this might follow from how determiners compose syntactically with their noun restrictor before meeting the predicate.</p>
     <div class="hw-work" style="--lines:5"></div>
   </div>
 
   <div class="h-footer">
     <span class="left">LI7869 · Homework</span>
-    <span>Week 6 · Quantifiers, Scope &amp; Evidence</span>
+    <span>Week 6 · Determiners &amp; Generalised Quantifiers</span>
     <span>2</span>
   </div>
 </div><!-- /page 2 -->
