@@ -52,13 +52,8 @@ const MODULES = {
     dir: "weeks-semantics3", meta: "sem3-meta.js", rail: "sem3-rail.js", theme: "theme-indigo.css",
     code: "LIU44010", courseLine: "LIU44010 · Semantics III", codeLinePrint: "LIU44010 · Semantics III",
     termDeck: "Semester 2 · Hilary", termPrint: "Semester 2, Hilary",
-    lecturer: "Thomas Stephen", spine: "arcs", exKind: "Seminar tasks",
+    lecturer: "Thomas Stephen", spine: "none", exKind: "Seminar tasks",
     watermark: '<div class="a-watermark" style="font-style:italic">⟦⟧</div>',
-    arcs: {
-      I:  { ci: "Arc I",  h: "Formal Tools",        p: "What an attitude relates an agent to, and how a clause composes with the verb." },
-      II: { ci: "Arc II", h: "Empirical Phenomena", p: "The grammar of embedding run through the major puzzles." },
-    },
-    cardsClass: " cols-2 compact",
     thumb: { bg: "#2a2056", panel: "#382a72", line: "#c8c2e3", text: "#9389c8" },
     pthumb: { bg: "#eceaf6", accent: "#4b3c9a", line: "#c8c2e3" },
   },
@@ -155,20 +150,21 @@ if (M.spine === "lenses") {
     const on = wk.arc || null;
     cards = Object.entries(M.arcs).map(([k, a]) =>
       `        <div class="spine-card${k === on ? " on" : ""}"><div class="ci">${a.ci}</div><h3>${a.h}</h3><p>${a.p}</p></div>`);
-    if (on) kick = esc(sectionName) + " · " + M.arcs[on].ci + " — " + M.arcs[on].h;
-  } else {
+    if (on) kick = (sectionName === M.arcs[on].h ? "" : esc(sectionName) + " · ") + M.arcs[on].ci + " — " + M.arcs[on].h;
+  } else if (M.spine === "approaches") {
     const on = wk.approach || null;
     cards = (cat.APPROACHES || []).map((a, i) =>
       `        <div class="spine-card${a.key === on ? " on" : ""}"><div class="ci">Approach ${i + 1}</div><h3>${esc(a.label)}</h3><p>${esc(a.gloss)}</p></div>`);
   }
   deckTokens.KICK_LINE = kick;
-  deckTokens.SPINE_CARDS = `<div class="spine-cards${M.cardsClass || ""}">\n${cards.join("\n")}\n      </div>`;
+  /* spine "none" (Semantics III since 2026-12-09): no arc/approach cards. */
+  deckTokens.SPINE_CARDS = cards.length ? `<div class="spine-cards${M.cardsClass || ""}">\n${cards.join("\n")}\n      </div>` : "";
   deckTokens.FIGS_LINE = figs ? `<div class="figs-line"><b>Figures:</b> ${figs}</div>` : "";
 }
 
 /* ---- print-specific tokens --------------------------------------------------- */
 let bandTags = `<span class="tag">${esc(sectionName)}</span>`;
-if (M.spine === "arcs" && wk.arc) bandTags = `<span class="tag">${M.arcs[wk.arc].ci} — ${M.arcs[wk.arc].h}</span>\n    ` + bandTags;
+if (M.spine === "arcs" && wk.arc) bandTags = `<span class="tag">${M.arcs[wk.arc].ci} — ${M.arcs[wk.arc].h}</span>` + (sectionName === M.arcs[wk.arc].h ? "" : "\n    " + bandTags);
 if (M.spine === "approaches" && wk.approach) {
   const a = (cat.APPROACHES || []).find((x) => x.key === wk.approach);
   if (a) bandTags = `<span class="tag">${esc(a.label)}</span>\n    ` + bandTags;

@@ -1,71 +1,66 @@
 /* ============================================================
    shared/sem3-meta.js — LIU44010 Semantics III
-   Final-year (Senior Sophister) proseminar on Attitude Verbs and
-   Clausal Embedding. Organised in TWO ARCS, not the four lenses:
-     Arc I (formal tools) → Arc II (empirical phenomena).
-   Weeks 9–12 are student presentations.
+   Final-year (Senior Sophister) module on clause-embedding
+   predicates. Restructured Dec 2026 for Hilary 2027: week 1 lays
+   the foundations (clause-embedding verbs, intensional semantics);
+   every other taught week is built around a pair of verbs, and
+   the tools each needs are taught in that week. Data from DACE
+   (dace.tstephen.com) runs through every week.
+   Weeks 10–12 are student presentations, each on a verb pair
+   from window.SEM3_TOPICS (below).
 
    Same global API (MODULE_SECTIONS / WEEKS / getWeek) so the rail
    filler (sem3-rail.js) reads it unchanged. Full plan lives in
-   /Semantics III - Course Plan.md.
-
-   NOTE — PARKED TOPICS: the plan's Arc II runs five weeks
-   (Factivity, Neg-raising, Embedded questions, Selection, Indexical
-   shift). Only Factivity is taught (wk 8); the other four are
-   displaced by the student-presentation block and parked in
-   window.SEM3_PARKED (below) + the Week-1 deck, ready to restore.
+   docs/semantics-3-course-plan.md.
    ============================================================ */
 
 window.MODULE_SECTIONS = [
-  "Intensionality",        // 0 — wk 1
-  "Modality & Attitudes",  // 1 — wk 2, 3
-  "Objects of Attitude",   // 2 — wk 4, 5
-  "Decomposition",         // 3 — wk 6
-  "Reading Week",          // 4 — wk 7
-  "Factivity",             // 5 — wk 8
-  "Presentations",         // 6 — wk 9, 10, 11, 12
+  "Introduction",          // 0 — wk 1
+  "Predicate Families",    // 1 — wk 2–6, 8, 9
+  "Reading Week",          // 2 — wk 7
+  "Presentations",         // 3 — wk 10, 11, 12
 ];
 
-/* section = index into MODULE_SECTIONS. arc = "I" (formal tools) or
-   "II" (empirical phenomena). figures = key figures the week covers. */
+/* section = index into MODULE_SECTIONS. figures = key figures the week covers
+   (to fill in as each week is planned). */
 window.WEEKS = [
-  { no: 1,  title: "Sense, Reference and Opacity", section: 0, arc: "I",
-    figures: ["Frege", "Russell", "Carnap"] },
-  { no: 2,  title: "Frames and Accessibility",     section: 1, arc: "I",
-    figures: ["Kripke"] },
-  { no: 3,  title: "Quantifying over Alternatives", section: 1, arc: "I",
-    figures: ["Hintikka", "Kratzer"] },
-  { no: 4,  title: "De Re, De Dicto, De Se",       section: 2, arc: "I",
-    figures: ["Lewis", "Percus & Sauerland"] },
-  { no: 5,  title: "The Granularity Problem",      section: 2, arc: "I",
-    figures: ["Cresswell & von Stechow", "Moltmann"] },
-  { no: 6,  title: "Decomposing Attitude Verbs",   section: 3, arc: "I",
-    figures: ["Kratzer", "Moulton", "Davidson"] },
-  { no: 7,  title: "Reading Week",                 section: 4, reading: true },
-  { no: 8,  title: "Factivity",                    section: 5, arc: "II",
-    figures: ["Kiparsky & Kiparsky", "Karttunen"] },
-  { no: 9,  title: "Student Presentations",        section: 6, present: true },
-  { no: 10, title: "Student Presentations",        section: 6, present: true },
-  { no: 11, title: "Student Presentations",        section: 6, present: true },
-  { no: 12, title: "Student Presentations",        section: 6, present: true },
+  { no: 1,  title: "Clause-Embedding Verbs and Intensional Semantics", section: 0, figures: [] },
+  { no: 2,  title: "Believing and Knowing",          section: 1,figures: [] },
+  { no: 3,  title: "Discovering and Finding Out",    section: 1,figures: [] },
+  { no: 4,  title: "Asking and Wondering",           section: 1,figures: [] },
+  { no: 5,  title: "Wanting and Hoping",             section: 1,figures: [] },
+  { no: 6,  title: "Saying and Telling",             section: 1,figures: [] },
+  { no: 7,  title: "Reading Week",                   section: 2, reading: true },
+  { no: 8,  title: "Annoying and Being Surprised",   section: 1,figures: [] },
+  { no: 9,  title: "Explaining and Proving",         section: 1,figures: [] },
+  { no: 10, title: "Student Presentations",          section: 3, present: true },
+  { no: 11, title: "Student Presentations",          section: 3, present: true },
+  { no: 12, title: "Student Presentations",          section: 3, present: true },
 ];
 
-/* Parked Arc II topics — taught in the original 11-week plan, displaced here by
-   the presentation block. Restore by giving them weeks (e.g. swapping out
-   presentation slots) and scaffolding folders like the taught weeks. */
-window.SEM3_PARKED = [
-  { title: "Neg-Raising",
-    blurb: "“I don't think he'll come” ⇝ “I think he won't.” Excluded-middle presupposition vs strict-NPI-licensing.",
-    readings: ["Bartsch 1973", "Gajewski 2007, “Neg-raising and Polarity”"] },
-  { title: "Embedded Questions & Responsive Predicates",
-    blurb: "Question denotations; exhaustivity (mention-some/all); predicates taking both complement types; the uniform-semantics program.",
-    readings: ["Karttunen 1977", "Groenendijk & Stokhof 1984 (excerpt)", "Spector & Égré 2015", "Theiler, Roelofsen & Aloni 2018", "Uegaki 2019 (Compass)"] },
-  { title: "Selection & Anti-rogativity",
-    blurb: "Why “believe” hates “whether”. Anti-rogative vs anti-interrogative predicates; deriving selection rather than stipulating it. The frontier; a home for an assessed squib.",
-    readings: ["Uegaki & Sudo 2019", "Mayr 2019", "Theiler, Roelofsen & Aloni 2019, “Picky Predicates”", "Uegaki 2019"] },
-  { title: "Indexical Shift & Monsters",
-    blurb: "Kaplan's prohibition and the data that breaks it (Amharic, Zazaki, Uyghur); shift-together; the loop back to de se.",
-    readings: ["Schlenker 2003, “A Plea for Monsters”", "Anand & Nevins 2004", "Deal 2020 (survey)"] },
+/* Potential student weeks: verb pairs for the presentation block (weeks 10–12),
+   each with the data it raises and the tools it needs. Any of them can be
+   promoted to a taught week by swapping it into WEEKS above. */
+window.SEM3_TOPICS = [
+  { title: "Believing and Thinking",      blurb: "Both neg-raising, both reject whether, one Hintikka entry; they split on noun phrases (believe the rumour, *think the rumour).", tools: "Possible worlds, Hintikka, neg-raising" },
+  { title: "Remembering and Forgetting",  blurb: "One verb, three frames: remember that (factive), remember to (implicative), remember -ing (experiential).", tools: "Control, de se, centred worlds" },
+  { title: "Ordering and Insisting",      blurb: "Insist that he is here vs insist that he be here: mood alone changes the meaning. Object control with order and persuade.", tools: "Mandative subjunctive, priority orderings" },
+  { title: "Doubting and Being Certain",  blurb: "Certain whether is good only under negation; doubt that vs doubt whether.", tools: "Triviality as an explanation of selection" },
+  { title: "Seeing and Hearing",          blurb: "See that vs see him leave: epistemic vs direct perception.", tools: "Situations and events" },
+  { title: "Trying and Managing",         blurb: "What follows from managed to and didn't manage to.", tools: "Implicative entailments, control" },
+  { title: "Seeming and Appearing",       blurb: "Seems that, seems to, seems like.", tools: "Raising vs control, evidential inference" },
+  { title: "Amusing and Annoying",        blurb: "Clauses as subjects, extraposition, I am amused that.", tools: "Psych-verb argument structure" },
+  { title: "Promising and Persuading",    blurb: "Subject vs object control; persuade that vs persuade to.", tools: "Control, belief vs intention" },
+  { title: "Intending and Deciding",      blurb: "Intention reports; decide that vs decide to.", tools: "De se, commitment vs preference" },
+  { title: "Imagining and Dreaming",      blurb: "Counterfactual attitudes, dream reports, imagine -ing.", tools: "Centred worlds, counterparts" },
+  { title: "Pretending and Lying",        blurb: "Why languages seem to lack contrafactive verbs.", tools: "The veridicality typology, lexical gaps" },
+  { title: "Confessing and Admitting",    blurb: "Speech verbs that look factive.", tools: "The communicative factive gap" },
+  { title: "Whispering and Shouting",     blurb: "Manner-of-speaking verbs, extraction, that-omission.", tools: "Bridge effects, backgrounding" },
+  { title: "Finding and Considering",     blurb: "Find it boring: small clauses, subjective complements only.", tools: "Predicates of personal taste" },
+  { title: "Wishing and Being Glad",      blurb: "Counterfactual vs factive desire; fake past under wish.", tools: "Preference orderings (Heim), extended from Wanting and Hoping" },
+  { title: "Fearing and Worrying",        blurb: "Preference plus uncertainty; expletive negation in French; parenthetical I fear.", tools: "Preference orderings, parentheticals" },
+  { title: "Caring and Mattering",        blurb: "Relevance predicates that take both clause types without being veridical.", tools: "Reductions between declaratives and questions" },
+  { title: "Knowing How and Learning To", blurb: "Infinitival questions and ability.", tools: "Know-how as know-wh (Stanley & Williamson)" },
 ];
 
 window.getWeek = function (no) { return window.WEEKS.find((w) => w.no === Number(no)); };

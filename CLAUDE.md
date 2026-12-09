@@ -54,7 +54,7 @@ organising spine**:
 |---|---|---|---|---|---|---|---|
 | Semantics I / Describing Meaning | LIU11011 / **LI7869** | `weeks-semantics1/` | `week-meta.js` | `deck-rail.js` | none (base TCD blue) | `#0569b9` | Four lenses |
 | Semantics II | LIU33008 | `weeks-semantics2/` | `sem2-meta.js` | `sem2-rail.js` | `theme-teal.css` | `#136f5c` | Four lenses |
-| Semantics III | LIU44010 | `weeks-semantics3/` | `sem3-meta.js` | `sem3-rail.js` | `theme-indigo.css` | `#4b3c9a` | Two arcs |
+| Semantics III | LIU44010 | `weeks-semantics3/` | `sem3-meta.js` | `sem3-rail.js` | `theme-indigo.css` | `#4b3c9a` | Verb pairs (no spine cards) |
 | Pragmatics I | LIU22012 | `weeks-pragmatics1/` | `prag1-meta.js` | `prag1-rail.js` | `theme-burgundy.css` (shared with LI7862 for now) | `#8a2f4a` | Four lenses (4th = *Applied*) |
 | Linguistic Pragmatics | **LI7862** | `weeks-pragmatics/` | `prag-meta.js` | `prag-rail.js` | `theme-burgundy.css` | `#8a2f4a` | Four lenses (4th = *Applied*) |
 | Pragmatics II | LIU44008 | `weeks-pragmatics2/` | `prag2-meta.js` | `prag2-rail.js` | `theme-rust.css` | `#b23a1e` | Three approaches |
@@ -96,8 +96,8 @@ Most modules sort each week into **four ordered lenses** (defined in each catalo
 Glyphs: `g-emp` (data asterisk), `g-his` (column), `g-for` (⟦⟧ brackets), `g-typ`
 (globe), `g-app` (applied).
 
-The two **final-year modules use a different spine** (still the same catalogue API):
-- **Semantics III** — two **arcs** (`arc: "I"` formal tools → `arc: "II"` empirical phenomena); weeks 9–12 are student presentations. Parked Arc II topics live in `window.SEM3_PARKED`.
+The two **final-year modules use a different structure** (still the same catalogue API):
+- **Semantics III** — no lenses, arcs or approaches (arcs removed 2026-12-09): week 1 is an introduction, weeks 2–6, 8, 9 each take one pair of verbs (`spine: "none"` in `scripts/new-week.mjs`, so no spine cards); weeks 10–12 are student presentations. The pool of verb-pair student topics lives in `window.SEM3_TOPICS` (restructured 2026-12-09; plan in `docs/semantics-3-course-plan.md`).
 - **Pragmatics II** — three **approaches** (`window.APPROACHES`: Inference / Grammar / Information); weeks 9–12 are student presentations.
 
 ---
@@ -121,7 +121,7 @@ weeks-semantics1/               Semantics I / Describing Meaning (12 wks; wk 7 r
   figures/                      interactive lattice/event figures + figure-gallery.html
   parked-thematic-roles/  parked-modality/   weeks out of the running order since 2026-12-07
 weeks-semantics2/               Semantics II (readings only so far)
-weeks-semantics3/               Semantics III (wks 1–6, 8; 9–12 presentations)
+weeks-semantics3/               Semantics III (wks 1–6, 8, 9; 10–12 presentations; scaffolds only)
 weeks-pragmatics1/              Pragmatics I (drafts copied from LI7862; wks 4, 8, 10, 12 not built)
 weeks-pragmatics/               Linguistic Pragmatics, LI7862 (12 wks)
   week-02/                      also holds pragmatics-map.html + logic-in-exile-map.html
@@ -158,7 +158,7 @@ uploads/  pdfs/                 source material (last year's PDFs, handbooks) �
 **Reference weeks (copy their patterns):**
 - **`pattern-library/`** — START HERE: `deck.html` (one canonical slide per shared deck pattern, rendered by the real runtime) + `print.html` (every handout/homework/readings block as three A4 cards). Copy sections straight from their source — but note the library sits one level deep (`../shared/…`), weeks two (`../../shared/…`). Opened directly; not linked from the hub.
 - **`weeks-semantics1/week-03`** (Predicates & Set Theory) — the fully-worked lens-based reference. Read its `deck.html` + `handout.html` before building any lens-based week.
-- **`weeks-semantics3/week-01`** and **`weeks-pragmatics2/week-01`** — references for the arc / approach spines and their themes.
+- **`weeks-pragmatics2/week-01`** — reference for the approach spine and its theme.
 - **`weeks-pragmatics/week-01`** — the PROSE STYLE reference (with `overview-li7862.html`): plain titles, fragments, no em-dashes, statements over questions. The rules live in §Conventions › House style.
 
 Each week file is **self-contained** (its slide text lives in its own HTML). The only
@@ -195,7 +195,7 @@ Copy a content slide from the reference week and edit it. Key slide types (all i
 Scaffold/overview patterns are **shared in `deck-slides.css`** — never re-define them
 in a deck's `<style>` block (the old per-deck `.p2-*`/`.p3-*` copies are retired):
 - **`.q-banner`** — italic serif framing question.
-- **`.spine-cards`** › `.spine-card` (+`.on` for this week's corner; `.ci`/`h3`/`p` inside) — the module's arcs/approaches as a card row. Default 3-up; add `cols-2 compact` for the sem3 two-arc sizing.
+- **`.spine-cards`** › `.spine-card` (+`.on` for this week's corner; `.ci`/`h3`/`p` inside) — the module's arcs/approaches as a card row. Default 3-up; `cols-2 compact` gives a two-card row.
 - **`.chip-row`** › `.chip` — diagnostic/thread pills.
 - **`.todo-box`** — hatched "content to add" placeholder (print twins: `.todo-box` in `handout.css`, `.hw-todo` in `exercises.css`).
 - **`.figs-line`**, **`.reads-box`** (`.h`/`li`/`.bk`), **`.park-grid`** › `.park-card` (`h4`/`p`/`.r`).
