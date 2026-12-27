@@ -121,7 +121,7 @@ weeks-semantics1/               Semantics I / Describing Meaning (12 wks; wk 7 r
   figures/                      interactive lattice/event figures + figure-gallery.html
   parked-thematic-roles/  parked-modality/   weeks out of the running order since 2026-12-07
 weeks-semantics2/               Semantics II (readings only so far)
-weeks-semantics3/               Semantics III (wks 1–6, 8, 9; 10–12 presentations; scaffolds only)
+weeks-semantics3/               Semantics III (wks 1–6, 8, 9; 10–12 presentations; wks 1–3 built as drafts, the rest scaffolds)
 weeks-pragmatics1/              Pragmatics I (drafts copied from LI7862; wks 4, 8, 10, 12 not built)
 weeks-pragmatics/               Linguistic Pragmatics, LI7862 (12 wks)
   week-02/                      also holds pragmatics-map.html + logic-in-exile-map.html
@@ -203,6 +203,7 @@ Handout scaffolds likewise use `handout.css`'s `.h-band` › `.tag`, `.todo-box`
 
 Rules:
 - **Every deck opens (slide 3) and ends on the Concepts and skills slide** (`docs/deck-style.md` § 11).
+- **Two-lecture weeks** (`deck.html` and `deck-2.html`, Semantics III from December 2026) carry the lists once, as the last slide of Lecture 2 (`docs/deck-style.md` § 12).
 - **Semantics II decks: read `docs/deck-style.md` first** (the week 1 deck as Thomas edited it, codified; `weeks-semantics2/week-02/deck.html` is the second worked example).
 - **Slide TEXT follows §Conventions › House style** (plain titles, fragments, no em-dashes, statements over questions) — the wk-1 pragmatics deck is the worked example.
 - The content slide's coloured chrome comes from a lens class on `.b-slide`: `lens-empirical` / `lens-historical` / `lens-formal` / `lens-typological`.

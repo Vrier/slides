@@ -3,94 +3,1233 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LIU44010 · Week 1 — Clause-Embedding Verbs and Intensional Semantics · Lecture Deck</title>
+<title>LIU44010 · Week 1: Clause-Embedding Verbs and Intensional Semantics · Lecture 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../../shared/tokens.css" />
 <link rel="stylesheet" href="../../shared/dir-a.css" />
 <link rel="stylesheet" href="../../shared/dir-b.css" />
 <link rel="stylesheet" href="../../shared/dir-c.css" />
+<link rel="stylesheet" href="../../shared/lens.css" />
 <link rel="stylesheet" href="../../shared/deck-slides.css" />
 <link rel="stylesheet" href="../../shared/theme-indigo.css" />
+<link rel="stylesheet" href="../../shared/font-latex.css" />
+<link rel="stylesheet" href="../../shared/deck-week.css" />
 <script>
-window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]], macros:{ sem:["{\\mathopen{⟦}#1\\mathclose{⟧}}",1] } }, svg:{fontCache:"global"}, startup:{typeset:true} };
+window.MathJax = { tex: { inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]], macros:{ sem:["{\\mathopen{⟦}#1\\mathclose{⟧}}",1] } }, svg:{fontCache:"global"}, startup:{typeset:true} };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <style>
   html,body{margin:0;padding:0;background:#11151a;}
   deck-stage:not(:defined){visibility:hidden}
+  .lxd2 .l, .lxd2 .r { padding-bottom: 112px; }
+  a{color:var(--tcd-blue);text-decoration:none;} a:hover{color:var(--tcd-ink);text-decoration:underline;}
+
+  /* entrance stagger — gated on active slide + motion, visible end-state is the base */
+  @keyframes riseIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: no-preference){
+    .slide[data-deck-active] .anim{ animation:riseIn .55s both; animation-delay:var(--d,0s); }
+  }
+  .slide .a-watermark{ bottom:30px; }
+
+  /* roadmap agenda bullets */
+  .lxr3 .rmb{ list-style:none; margin:16px 0 0; padding:0; }
+  .lxr3 .rmb li{ position:relative; padding:5px 0 5px 18px; font-family:var(--sans); font-size:18px; color:var(--tcd-grey-100); line-height:1.3; }
+  .lxr3 .rmb li::before{ content:""; position:absolute; left:0; top:12px; width:7px; height:7px; border-radius:2px; background:var(--lens); }
+
+  /* three-column fields */
+  .cols3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:34px; margin-top:12px; }
+  .cols3 .ch{ font-family:var(--sans); font-size:21px; font-weight:700; color:var(--tcd-ink); padding-bottom:10px; border-bottom:2px solid color-mix(in srgb, var(--tcd-blue) 30%, #fff); margin-bottom:14px; }
+  .cols3 ul{ list-style:none; margin:0; padding:0; }
+  .cols3 li{ position:relative; padding:7px 0 7px 18px; font-family:var(--sans); font-size:18px; color:var(--tcd-grey-100); line-height:1.32; }
+  .cols3 li::before{ content:""; position:absolute; left:0; top:14px; width:7px; height:7px; border-radius:2px; background:var(--tcd-blue); }
+  .cols3 .cfoot{ margin-top:12px; font-family:var(--mono); font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--tcd-grey-75); }
+  .cols3 .cfoot b{ color:var(--tcd-blue); font-weight:600; }
+
+  /* ============ compact, lecture-aware sidebar (expandable TOC) ============ */
+  .mrail{ width:262px; flex:0 0 262px; background:var(--tcd-blue-10); border-right:1px solid var(--tcd-blue-25);
+    padding:48px 28px 36px; display:flex; flex-direction:column; }
+  .mrail .mhd{ display:flex; align-items:center; gap:13px; }
+  .mrail .mhd img{ width:37px; height:43px; object-fit:contain; display:block; }
+  .mrail .mhd .tt{ font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.11em;
+    text-transform:uppercase; color:var(--tcd-blue); line-height:1.4; }
+  .mrail .toc{ margin-top:22px; display:flex; flex-direction:column; }
+  .mrail .grp + .grp{ margin-top:2px; }
+  .mrail .ghd{ display:flex; align-items:center; gap:9px; padding:9px 0; text-decoration:none;
+    font-family:var(--sans); font-size:11px; font-weight:700; font-style:normal; letter-spacing:.11em; text-transform:uppercase;
+    color:var(--tcd-grey-100); line-height:1.3; }
+  .mrail .ghd .gcar{ flex:0 0 11px; width:11px; font-size:10px; color:var(--tcd-grey-50); text-align:center; }
+  .mrail .ghd .gt{ font-family:var(--sans); font-size:11px; font-weight:700; font-style:normal; letter-spacing:.11em; text-transform:uppercase; color:inherit; margin:0; line-height:1.3; }
+  .mrail .ghd:hover{ color:var(--gc); }
+  .mrail .grp.active .ghd{ color:var(--gc); }
+  .mrail .grp.active .ghd .gcar{ color:var(--gc); }
+  .mrail .grp.done .ghd{ color:var(--tcd-grey-75); }
+  .mrail .gitems{ display:flex; flex-direction:column; margin:1px 0 6px 5px; padding:2px 0 2px 18px;
+    border-left:2px solid color-mix(in srgb, var(--gc) 34%, var(--tcd-blue-25)); }
+  .mrail a.si2{ display:block; padding:5px 0; text-decoration:none; font-family:var(--sans);
+    font-size:14px; color:var(--tcd-grey-75); line-height:1.25; }
+  .mrail a.si2:hover{ color:var(--gc); }
+  .mrail a.si2.cur{ color:var(--gc); font-weight:700; }
+  .mrail a.si2.done{ color:var(--tcd-grey-100); }
+  .mrail .mft{ margin-top:auto; padding-top:18px; }
+  .mrail .mft .wk{ font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--tcd-blue); }
+  .mrail .mft .t2{ font-family:var(--serif); font-size:24px; font-weight:600; color:var(--tcd-ink); line-height:1.08; margin-top:6px; }
+
+  /* ============ editorial content (Direction B) + emphasis ============ */
+  .dB .lead{ font-family:var(--serif); font-size:36px; line-height:1.28; color:var(--tcd-ink); }
+  .dB .accrule{ width:118px; height:5px; border-radius:3px; background:var(--lens, var(--tcd-blue)); margin:24px 0 4px; }
+  .dB .erow{ display:grid; grid-template-columns:236px 1fr; gap:34px; padding:22px 0; border-top:1px solid var(--tcd-grey-25); }
+  .dB .erow .lb{ font-family:var(--sans); font-size:16px; font-weight:700; letter-spacing:.11em; text-transform:uppercase;
+    color:var(--lens, var(--tcd-blue)); padding-top:5px; line-height:1.3; }
+  .dB .erow .tx{ font-size:29px; line-height:1.36; color:var(--tcd-black); }
+  .dB .erow .tx.tight{ font-size:27px; }
+  .dB strong{ color:var(--tcd-ink); font-weight:700; }
+  .dB em{ font-style:italic; }
+  .mk{ background:linear-gradient(transparent 56%, #ffdf8f 56%); padding:0 .06em; font-weight:600; color:var(--tcd-ink); }
+
+  /* ============ question / answer slide furniture ============ */
+  .qwrap{ flex:1 1 0; display:flex; flex-direction:column; justify-content:center; }
+  .qask{ display:flex; align-items:center; gap:14px; font-family:var(--sans); font-size:20px; font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--lens); margin-bottom:34px; }
+  .qask .ik{ width:26px; height:26px; flex:0 0 26px; } .qask .ik svg{ width:100%; height:100%; }
+  .bigq{ font-family:var(--serif); font-style:italic; color:var(--tcd-ink); line-height:1.16; letter-spacing:-.01em; }
+  .bigq .src{ display:block; font-style:normal; font-family:var(--sans); font-size:22px; color:var(--tcd-grey-75);
+    margin-top:30px; letter-spacing:.01em; }
+  .qref{ background:color-mix(in srgb, var(--lens) 7%, #fff); border:1px solid color-mix(in srgb, var(--lens) 22%, #fff);
+    border-radius:11px; padding:19px 28px; font-family:var(--serif); font-style:italic; font-size:30px; color:var(--tcd-ink);
+    line-height:1.28; margin:2px 0 6px; }
+  .qref .src{ display:block; font-style:normal; font-family:var(--sans); font-size:17px; color:var(--tcd-grey-75); margin-top:8px; }
+
+  .brn{ margin:14px 0 4px; }
+  .brn .split{ display:flex; gap:24px; margin-bottom:8px; }
+  .brn .split span{ flex:1 1 0; font-family:var(--sans); font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--tcd-grey-75); }
+  .brn .arms{ display:flex; gap:24px; }
+  .brn .arm{ flex:1 1 0; background:#fff; border:1px solid var(--tcd-grey-25); border-radius:11px; padding:18px 22px; }
+  .brn .arm .h{ font-family:var(--sans); font-size:14px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--tcd-grey-75); margin-bottom:9px; }
+  .brn .arm .t{ font-family:var(--serif); font-size:26px; color:var(--tcd-ink); line-height:1.24; }
+  .brn .arm.meant{ border-color:color-mix(in srgb, var(--lens) 45%, #fff); background:color-mix(in srgb, var(--lens) 7%, #fff); }
+  .brn .arm.meant .h{ color:var(--lens); }
+
+  /* ============ numbered example panel ============ */
+  .egpanel{ background:color-mix(in srgb, var(--lens, var(--tcd-blue)) 6%, #fff);
+    border:1px solid color-mix(in srgb, var(--lens, var(--tcd-blue)) 24%, #fff);
+    border-radius:11px; padding:4px 30px 10px; margin-top:18px; }
+  .eghead{ font-family:var(--sans); font-size:14px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--lens, var(--tcd-blue)); padding:15px 0 3px; }
+  .eg{ display:grid; grid-template-columns:56px 1fr; gap:0 16px; padding:13px 0; align-items:baseline; }
+  .eg + .eg{ border-top:1px solid color-mix(in srgb, var(--lens, var(--tcd-blue)) 16%, #fff); }
+  .eg .no{ font-family:var(--mono); font-size:19px; color:var(--tcd-grey-75); font-variant-numeric:tabular-nums; }
+  .eg .ex{ font-family:var(--serif); font-style:italic; font-size:29px; color:var(--tcd-ink); line-height:1.28; }
+  .eg .ex .gl{ display:block; font-style:normal; font-family:var(--sans); font-size:18px; color:var(--tcd-grey-100); margin-top:5px; line-height:1.3; }
+  .egpanel .fx{ padding:8px 0 4px; font-size:26px; text-align:center; }
+  .egpanel .fx mjx-container{ margin:8px 0 !important; }
+  .egpanel .fxnote{ font-family:var(--sans); font-size:15.5px; color:var(--tcd-grey-75); text-align:center; padding:0 0 13px; }
+
+  /* ============ conversations (paired sentences, Q/A dialogues) ============ */
+  .convo{ margin:6px 0; }
+  .convo .cv{ display:grid; grid-template-columns:190px 1fr; gap:0 26px; padding:11px 0; align-items:baseline; }
+  .convo .cv + .cv{ border-top:1px solid color-mix(in srgb, var(--lens, var(--tcd-blue)) 12%, #fff); }
+  .convo .who{ font-family:var(--mono); font-size:16px; letter-spacing:.08em; text-transform:uppercase; color:var(--tcd-grey-75); }
+  .convo .say{ font-family:var(--serif); font-style:italic; font-size:33px; color:var(--tcd-ink); line-height:1.25; }
+  .convo.big .say{ font-size:42px; }
+  .convo.big .cv{ padding:14px 0; }
+
+  /* week-tag chip on answer slides */
+  .wktag{ display:inline-block; font-family:var(--mono); font-size:15px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--lens, var(--tcd-blue)); background:color-mix(in srgb, var(--lens, var(--tcd-blue)) 8%, #fff);
+    border:1px solid color-mix(in srgb, var(--lens, var(--tcd-blue)) 26%, #fff); border-radius:999px;
+    padding:5px 16px; margin-left:20px; vertical-align:middle; transform:translateY(-6px); }
+
+  /* ============ figure portraits & name plates ============ */
+  .figrow{ display:flex; gap:48px; align-items:flex-start; margin-top:8px; }
+  .portrait{ width:320px; flex:0 0 320px; background:#fff; border:1px solid var(--tcd-grey-25);
+    border-radius:12px; padding:12px 12px 4px; box-shadow:0 12px 34px rgba(7,40,74,.16); }
+  .portrait img{ width:100%; height:360px; object-fit:cover; border-radius:7px; display:block; background:var(--tcd-blue-10); }
+  .portrait .pc{ padding:13px 6px 11px; }
+  .portrait .pc .nm{ font-family:var(--serif); font-size:29px; font-weight:600; color:var(--tcd-ink); line-height:1.02; }
+  .portrait .pc .dt{ font-family:var(--mono); font-size:13px; letter-spacing:.02em; color:var(--tcd-grey-75); margin-top:7px; }
+  .portrait .pc .rl{ font-family:var(--sans); font-size:15.5px; color:var(--tcd-grey-100); margin-top:8px; line-height:1.3; }
+  .figbody{ flex:1 1 0; min-width:0; }
+  .figbody .erow:first-child{ border-top:none; padding-top:2px; }
+  .figtwo{ display:flex; gap:34px; margin:2px 0 20px; }
+  .figtwo .portrait{ width:266px; flex:0 0 266px; }
+  .figtwo .portrait img{ height:276px; }
+  .figtwo .figbody{ align-self:center; }
+  .figthree{ display:flex; gap:30px; margin:6px 0 22px; }
+  .figthree .portrait{ flex:1 1 0; width:auto; }
+  .figthree .portrait img{ height:300px; }
+  .npf .npmono{ width:100%; height:276px; border-radius:7px; background:var(--tcd-ink); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:64px; font-weight:600; letter-spacing:.02em; }
+  .figthree .npf .npmono{ height:300px; }
+
+  /* ============ lineage / genealogy strip ============ */
+  .lineage{ position:relative; display:flex; margin-top:36px; }
+  .lineage::before{ content:""; position:absolute; left:26px; right:26px; top:9px; height:3px;
+    background:color-mix(in srgb, var(--lens) 32%, white); }
+  .lineage .ln{ flex:1 1 0; padding:0 22px 0 0; }
+  .lineage .ln .dot{ position:relative; z-index:1; width:20px; height:20px; border-radius:50%;
+    background:var(--lens); box-shadow:0 0 0 6px color-mix(in srgb, var(--lens) 13%, white); }
+  .lineage .ln .era{ font-family:var(--mono); font-size:14px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--lens); margin-top:22px; }
+  .lineage .ln .nm{ font-family:var(--serif); font-size:27px; font-weight:600; color:var(--tcd-ink); margin-top:9px; line-height:1.08; }
+  .lineage .ln .ds{ font-family:var(--sans); font-size:16px; color:var(--tcd-grey-100); margin-top:9px; line-height:1.32; }
+  .roots{ margin-top:38px; font-family:var(--serif); font-style:italic; font-size:var(--type-small); color:var(--tcd-grey-100); }
+  .roots b{ font-style:normal; font-weight:600; color:var(--tcd-ink); }
+
+  /* shared test-case rows */
+  .fourways{ margin-top:8px; }
+  .fourways .fw{ display:grid; grid-template-columns:280px 1fr; gap:0 28px; padding:16px 0; border-top:1px solid var(--tcd-grey-25); align-items:baseline; }
+  .fourways .fw:first-child{ border-top:none; }
+  .fourways .fw .fl{ font-family:var(--sans); font-size:16px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--fc); }
+  .fourways .fw .fl small{ display:block; font-family:var(--mono); font-weight:400; font-size:13px; letter-spacing:.04em; color:var(--tcd-grey-75); margin-top:3px; text-transform:none; }
+  .fourways .fw .ft2{ font-family:var(--sans); font-size:23px; color:var(--tcd-black); line-height:1.35; }
+  .fourways .fw .ft2 em{ font-style:italic; } .fourways .fw .ft2 b{ color:var(--tcd-ink); }
+
+  /* ============ housekeeping / week grids / recap ============ */
+  .facts{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:6px; }
+  .fact{ border:1px solid var(--tcd-grey-25); border-radius:10px; background:#fff; padding:24px 28px; }
+  .fact .fh{ font-family:var(--sans); font-size:var(--type-micro); font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--tcd-blue); margin-bottom:12px; }
+  .fact .fb{ font-family:var(--serif); font-size:30px; color:var(--tcd-ink); line-height:1.22; }
+  .fact .fb small{ display:block; font-family:var(--sans); font-size:18px; color:var(--tcd-grey-100); margin-top:6px; }
+  .hnote{ margin-top:24px; font-family:var(--sans); font-size:22px; color:var(--tcd-grey-100); line-height:1.4; border-top:2px solid var(--tcd-blue-25); padding-top:20px; }
+  .hnote b{ color:var(--tcd-ink); }
+
+  .weeks{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px 44px; margin-top:8px; }
+  .weeks .wch{ font-family:var(--sans); font-size:17px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--tcd-blue); padding-bottom:8px; border-bottom:2px solid var(--tcd-blue-25); }
+  .weeks .wkr{ display:flex; gap:14px; align-items:baseline; padding:10px 0; border-bottom:1px solid var(--tcd-grey-10); font-size:23px; }
+  .weeks .wkr .n{ font-family:var(--mono); font-size:16px; color:var(--tcd-blue); flex:0 0 30px; }
+  .weeks .wkr .t{ font-family:var(--serif); color:var(--tcd-ink); line-height:1.15; }
+  .weeks .wkr.now .t{ font-weight:600; } .weeks .wkr.now .n{ font-weight:600; }
+  .weeks .wkr.rw .t{ font-style:italic; color:var(--tcd-grey-75); }
+
+  .recap{ display:flex; flex-direction:column; margin-top:6px; }
+  .recap .rr{ display:grid; grid-template-columns:206px 1fr; gap:0 30px; align-items:baseline;
+    padding:19px 0; border-top:1px solid var(--tcd-grey-25); }
+  .recap .rr:first-child{ border-top:none; }
+  .recap .rr .rl{ display:flex; align-items:center; gap:13px; font-family:var(--sans); font-size:16px;
+    font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--rc); }
+  .recap .rr .rl::before{ content:""; width:28px; height:4px; border-radius:2px; background:var(--rc); flex:0 0 28px; }
+  .recap .rr .rt{ font-family:var(--serif); font-size:26px; color:var(--tcd-ink); line-height:1.28; }
+
+  /* hatched to-confirm box (print twin of the scaffold todo-box) */
+  .todo-line{ margin-top:18px; border:1.5px dashed var(--tcd-blue-50); border-radius:9px; background:var(--tcd-blue-10);
+    padding:13px 20px; font-family:var(--sans); font-size:17px; color:var(--tcd-grey-100); }
+  .todo-line b{ color:var(--tcd-blue); }
+
+  /* question-slide footnote line (as weeks-pragmatics/week-01) */
+  .qsrc{ display:block; font-family:var(--sans); font-size:21px; color:var(--tcd-grey-75); margin-top:22px; letter-spacing:.01em; }
+  .qsrc em{ font-style:italic; }
+
+  /* Kripke-model figure (week 2): worlds as nodes, R as arrows */
+  .kfig{ width:100%; height:auto; display:block; margin:8px 0 0; }
+  .kfig .nd{ fill:#fff; stroke:var(--lens, var(--tcd-blue)); stroke-width:3; }
+  .kfig .ar{ stroke:var(--tcd-ink); stroke-width:3; fill:none; }
+  .kfig .wl{ font-family:var(--serif); font-style:italic; font-size:34px; fill:var(--tcd-ink); text-anchor:middle; }
+  .kfig .vl{ font-family:var(--sans); font-size:23px; fill:var(--tcd-grey-100); text-anchor:middle; }
+  .fourways .fw .fl .fm{ display:block; font-family:var(--serif); font-weight:400; font-size:21px; letter-spacing:0; text-transform:none; color:var(--tcd-grey-100); margin-top:4px; }
+
+  /* world diagrams (week 2): logical space, propositions as regions, accessibility */
+  .wfig{ width:100%; height:auto; display:block; margin:4px 0 6px; }
+  .wfig .sp{ fill:#fff; stroke:var(--tcd-grey-50); stroke-width:2; }
+  .wfig .pr{ fill:color-mix(in srgb, var(--lens) 13%, #fff); stroke:var(--lens); stroke-width:2.5; }
+  .wfig .qr{ fill:none; stroke:var(--tcd-ink); stroke-width:2.5; stroke-dasharray:10 7; }
+  .wfig .acc{ fill:none; stroke:var(--tcd-ink); stroke-width:2.5; stroke-dasharray:10 7; }
+  .wfig .ar{ stroke:var(--tcd-ink); stroke-width:2.5; fill:none; }
+  .wfig .wd{ fill:#fff; stroke:var(--tcd-ink); stroke-width:2.5; }
+  .wfig .wd.dim{ stroke:var(--tcd-grey-50); }
+  .wfig .w0{ fill:var(--tcd-ink); }
+  .wfig .wl{ font-family:var(--serif); font-style:italic; font-size:29px; fill:var(--tcd-ink); text-anchor:middle; }
+  .wfig .wl.inv{ fill:#fff; } .wfig .wl.dim{ fill:var(--tcd-grey-75); }
+  .wfig .ws{ font-family:var(--sans); font-size:20px; fill:var(--tcd-grey-100); text-anchor:middle; }
+  .wfig .lp{ font-family:var(--sans); font-size:23px; font-weight:700; fill:var(--lens); }
+  .wfig .lps{ font-family:var(--serif); font-size:24px; fill:var(--lens); }
+  .wfig .lq{ font-family:var(--sans); font-size:23px; font-weight:700; fill:var(--tcd-ink); }
+  .wfig .lqs{ font-family:var(--serif); font-size:24px; fill:var(--tcd-ink); }
+  .wfig .la{ font-family:var(--sans); font-size:21px; font-weight:600; fill:var(--tcd-ink); }
+  .wfig .lw{ font-family:var(--mono); font-size:16px; letter-spacing:.06em; text-transform:uppercase; fill:var(--tcd-grey-75); }
+  .wfig .sd{ fill:color-mix(in srgb, var(--lens) 8%, #fff); stroke:var(--lens); stroke-width:2.5; }
+  .wfig .sdt{ font-family:var(--serif); font-style:italic; font-size:32px; fill:var(--tcd-ink); text-anchor:middle; }
+  .wfig .rl{ stroke:var(--tcd-grey-25); stroke-width:1.5; }
+  .wfig .rs{ font-family:var(--serif); font-style:italic; font-size:32px; fill:var(--tcd-ink); }
+  .wfig .tv{ font-family:var(--mono); font-size:28px; font-weight:600; fill:var(--tcd-ink); text-anchor:middle; }
+  .wfig .tv.off{ fill:var(--tcd-grey-50); }
+  .wfig .rn{ font-family:var(--sans); font-size:22px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; fill:var(--tcd-grey-75); }
+  .wfig .rn.on{ fill:var(--lens); }
+
+  /* ============ week 2 type pass: New Computer Modern + larger small text ============
+     Same patterns as week 1. Computer Modern runs small on the body, so running
+     text goes up a step, and nothing on a slide is set below 15px. */
+  .dB .erow .tx{ font-size:31px; line-height:1.34; } .dB .erow .tx.tight{ font-size:29px; }
+  .dB .erow .lb{ font-size:17px; }
+  .dB .lead{ font-size:38px; }
+  .eg .ex{ font-size:31px; } .eg .ex .gl{ font-size:22px; line-height:1.32; } .eg .no{ font-size:21px; }
+  .eghead{ font-size:16px; } .egpanel .fxnote{ font-size:20px; }
+  .fourways .fw{ grid-template-columns:300px 1fr; }
+  .fourways .fw .fl{ font-size:18px; } .fourways .fw .fl small{ font-size:16.5px; margin-top:4px; }
+  .fourways .fw .fl .fm{ font-size:24px; }
+  .fourways .fw .ft2{ font-size:27px; line-height:1.34; }
+  .brn .split span{ font-size:16px; } .brn .arm .h{ font-size:16px; } .brn .arm .t{ font-size:28px; }
+  .convo .who{ font-size:18px; } .qsrc{ font-size:25px; } .qask{ font-size:21px; }
+  .qref .src{ font-size:20px; } .bigq .src{ font-size:24px; }
+  .portrait .pc .dt{ font-size:15px; } .portrait .pc .rl{ font-size:19px; line-height:1.32; }
+  .lineage .ln .era{ font-size:16px; } .lineage .ln .ds{ font-size:19.5px; } .lineage .ln .nm{ font-size:26px; }
+  .roots{ font-size:27px; }
+  .lxr3 .rmb li{ font-size:20px; }
+  .mrail a.si2{ font-size:15px; } .mrail .ghd, .mrail .ghd .gt{ font-size:12px; }
+  .wktag{ font-size:16px; }
+
+  /* notation table (week 2) */
+  .ntab{ margin-top:6px; border-top:2px solid var(--lens); }
+  .ntab .nh{ display:grid; grid-template-columns:370px 1fr; gap:34px; padding:12px 0 10px; font-family:var(--sans); font-size:18px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lens); }
+  .ntab .nr{ display:grid; grid-template-columns:370px 1fr; gap:34px; align-items:baseline; padding:15px 0; border-top:1px solid var(--tcd-grey-25); }
+  .ntab .no1{ font-family:var(--serif); font-size:32px; color:var(--tcd-ink); }
+  .ntab .no1 small{ display:block; font-family:var(--sans); font-size:20px; color:var(--tcd-grey-100); margin-top:2px; }
+  .ntab .no2{ font-family:var(--serif); font-size:27px; line-height:1.4; color:var(--tcd-ink); }
+  .ntab .no2 i{ font-family:var(--sans); font-style:normal; font-size:21px; color:var(--tcd-grey-100); }
+
+  /* ============ week 2 type pass, second round: projector floor ============
+     Floors on the 1920 canvas: running text 27px, glosses and notes 22px,
+     uppercase labels 19px, credits 17px, sidebar 13px. */
+  .dB .erow .lb{ font-size:20px; } .dB .erow{ grid-template-columns:250px 1fr; }
+  .eghead{ font-size:19px; } .eg .ex .gl{ font-size:24px; } .eg .no{ font-size:23px; }
+  .egpanel .fxnote{ font-size:22px; }
+  .brn .split span{ font-size:19px; } .brn .arm .h{ font-size:19px; }
+  .fourways .fw .fl{ font-size:20px; } .fourways .fw .fl small{ font-size:19px; }
+  .fourways .fw .ft2{ font-size:28px; }
+  .portrait .pc .dt{ font-size:17px; line-height:1.35; } .portrait .pc .rl{ font-size:21px; }
+  .wktag{ font-size:18px; }
+  .qask{ font-size:24px; } .convo .who{ font-size:21px; } .qsrc{ font-size:27px; }
+  .qref .src{ font-size:22px; }
+  .lxr3 .stop .head .lab{ font-size:20px; } .lxr3 .rmb li{ font-size:22px; }
+  .lxd2 .r .ct{ font-size:20px; }
+  .ntab .nh{ font-size:19px; } .ntab .no1 small{ font-size:21px; } .ntab .no2 i{ font-size:22px; }
+  .tcd-names .uni{ font-size:18px; }
+  .mrail a.si2{ font-size:16px; } .mrail .ghd .gt{ font-size:13px; } .mrail .ghd .gcar{ font-size:11px; }
+  .mrail .mhd .tt{ font-size:14px; } .mrail .mft .wk{ font-size:14px; }
+  .kfig .vl{ font-size:26px; }
+  .wfig .ws{ font-size:24px; } .wfig .lp, .wfig .lq{ font-size:26px; } .wfig .lps, .wfig .lqs{ font-size:26px; }
+  .wfig .la{ font-size:25px; } .wfig .lw{ font-size:20px; } .wfig .rn{ font-size:24px; }
+
+  /* ============ week 2 type pass, third round: fill the slide ============
+     Week 1's patterns leave the lower third of most slides empty. Default sizes
+     go up again; a slide that would overflow takes class "dense" on .b-main and
+     keeps the second-round sizes. */
+  .dB .erow .tx{ font-size:36px; line-height:1.32; } .dB .erow .tx.tight{ font-size:33px; }
+  .dB .erow{ grid-template-columns:270px 1fr; padding:20px 0; } .dB .erow .lb{ font-size:21px; padding-top:9px; }
+  .eg .ex{ font-size:36px; } .eg .ex .gl{ font-size:26px; } .eg .no{ font-size:25px; }
+  .eghead{ font-size:20px; } .egpanel .fx{ font-size:36px; } .egpanel .fxnote{ font-size:24px; }
+  .fourways .fw{ grid-template-columns:330px 1fr; padding:18px 0; }
+  .fourways .fw .fl{ font-size:22px; } .fourways .fw .fl small{ font-size:20px; } .fourways .fw .fl .fm{ font-size:27px; }
+  .fourways .fw .ft2{ font-size:32px; }
+  .brn .arm .t{ font-size:32px; } .brn .arm .h{ font-size:20px; } .brn .split span{ font-size:20px; }
+  .convo .say{ font-size:40px; } .convo.big .say{ font-size:50px; } .qask{ font-size:26px; } .qsrc{ font-size:29px; }
+  .qref{ font-size:32px !important; } .qref .src{ font-size:23px; }
+  .ntab .no1{ font-size:36px; } .ntab .no2{ font-size:30px; } .ntab .no2 i{ font-size:24px; } .ntab .no1 small{ font-size:22px; }
+  .lxr3 .rmb li{ font-size:24px; } .figs-line{ font-size:25px; } .q-banner{ font-size:34px; }
+  .b-step-lab{ font-size:24px; } .b-step-math{ font-size:44px; }
+  /* dense slides keep the second-round sizes */
+  .b-main.dense .erow .tx{ font-size:31px; } .b-main.dense .erow .tx.tight{ font-size:29px; } .b-main.dense .erow{ padding:15px 0; grid-template-columns:250px 1fr; }
+  .b-main.dense .eg .ex{ font-size:31px; } .b-main.dense .eg .ex .gl{ font-size:24px; }
+  .b-main.dense .fourways .fw .ft2{ font-size:28px; } .b-main.dense .fourways .fw{ padding:14px 0; grid-template-columns:300px 1fr; }
+  .b-main.dense .egpanel .fx{ font-size:32px; }
+  .b-main.dense .ntab .no1{ font-size:32px; } .b-main.dense .ntab .no2{ font-size:27px; } .b-main.dense .ntab .nr{ padding:12px 0; }
+
+  /* ============ fourth round: body text at 40px (about 20pt on a 13.3in slide) ============ */
+  .dB .erow .tx{ font-size:40px; line-height:1.3; } .dB .erow .tx.tight{ font-size:37px; }
+  .dB .erow{ grid-template-columns:280px 1fr; padding:22px 0; } .dB .erow .lb{ font-size:22px; padding-top:12px; }
+  .eg .ex{ font-size:40px; } .eg .ex .gl{ font-size:28px; } .eg .no{ font-size:27px; } .eg{ padding:13px 0; }
+  .egpanel .fx{ font-size:40px; } .egpanel .fxnote{ font-size:25px; } .eghead{ font-size:21px; }
+  .fourways .fw{ grid-template-columns:340px 1fr; padding:20px 0; }
+  .fourways .fw .fl{ font-size:23px; } .fourways .fw .fl small{ font-size:21px; } .fourways .fw .fl .fm{ font-size:29px; }
+  .fourways .fw .ft2{ font-size:35px; line-height:1.3; }
+  .brn .arm .t{ font-size:35px; } .brn .arm .h{ font-size:21px; } .brn .split span{ font-size:21px; }
+  .convo .say{ font-size:44px; } .convo.big .say{ font-size:56px; } .convo .who{ font-size:23px; } .qask{ font-size:28px; } .qsrc{ font-size:31px; }
+  .qref{ font-size:35px !important; } .qref .src{ font-size:24px; }
+  .ntab .no1{ font-size:38px; } .ntab .no2{ font-size:32px; } .ntab .no2 i{ font-size:25px; }
+  .lxr3 .rmb li{ font-size:26px; line-height:1.35; } .lxr3 .stop .head .lab{ font-size:22px; }
+  .figs-line{ font-size:27px; } .q-banner{ font-size:38px; }
+  .b-step-lab{ font-size:26px; } .b-step-math{ font-size:46px; }
+  .portrait .pc .nm{ font-size:30px; }
+  .wfig .ws{ font-size:28px; } .wfig .lp, .wfig .lq{ font-size:30px; } .wfig .lps, .wfig .lqs{ font-size:29px; }
+  .wfig .la{ font-size:28px; } .wfig .lw{ font-size:22px; } .wfig .wl{ font-size:32px; }
+  .kfig .vl{ font-size:30px; } .kfig .wl{ font-size:36px; }
+  /* dense fallback, restated after the defaults so it still wins */
+  .b-main.dense .erow .tx{ font-size:32px; } .b-main.dense .erow .tx.tight{ font-size:30px; } .b-main.dense .erow{ padding:15px 0; grid-template-columns:250px 1fr; } .b-main.dense .erow .lb{ font-size:20px; padding-top:7px; }
+  .b-main.dense .eg .ex{ font-size:33px; } .b-main.dense .eg .ex .gl{ font-size:25px; } .b-main.dense .eg{ padding:9px 0; }
+  .b-main.dense .fourways .fw .ft2{ font-size:30px; } .b-main.dense .fourways .fw{ padding:14px 0; grid-template-columns:300px 1fr; }
+  .b-main.dense .egpanel .fx{ font-size:34px; }
+  .b-main.dense .brn .arm .t{ font-size:30px; }
+  .b-main.dense .ntab .no1{ font-size:33px; } .b-main.dense .ntab .no2{ font-size:28px; } .b-main.dense .ntab .nr{ padding:11px 0; }
+
+  /* snug: default sizes, tighter row padding (a slide that is a row or two too tall) */
+  .b-main.snug .fourways .fw{ padding:12px 0; } .b-main.snug .erow{ padding:13px 0; } .b-main.snug .erow .tx.tight{ font-size:34px; }
+  .b-main.snug .fourways .fw .ft2{ font-size:33px; }
+
+  /* interlinear gloss (week 2): word over gloss, aligned by column */
+  .igl{ display:flex; flex-wrap:wrap; gap:4px 30px; margin:2px 0 6px; }
+  .igl .wd2{ display:flex; flex-direction:column; }
+  .igl .wd2 b{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:40px; color:var(--tcd-ink); line-height:1.15; }
+  .igl .wd2 i{ font-family:var(--sans); font-style:normal; font-size:25px; color:var(--tcd-grey-100); line-height:1.25; }
+  .igl .wd2 i .sc2{ font-variant:small-caps; letter-spacing:.04em; text-transform:lowercase; }
+  .eg .ex .ctx2{ display:block; font-family:var(--sans); font-style:normal; font-size:24px; color:var(--tcd-grey-100); margin-bottom:4px; }
+  .eg .ex .tr{ display:block; font-family:var(--serif); font-style:normal; font-size:32px; color:var(--tcd-ink); }
+
+  /* week 2: extension table header, small frame figures */
+  .wfig .hw{ font-family:var(--serif); font-style:italic; font-size:34px; fill:var(--tcd-ink); text-anchor:middle; }
+  .wfig .nd2{ fill:#fff; stroke:var(--lens, var(--tcd-blue)); stroke-width:3; }
+  .wfig .fn{ font-family:var(--sans); font-weight:700; font-size:32px; fill:var(--lens); }
+  .wfig .fa{ font-family:var(--serif); font-size:34px; fill:var(--tcd-ink); }
+  .wfig .fg{ font-family:var(--sans); font-size:25px; fill:var(--tcd-grey-100); }
+
+  /* examples under the row labels (Problems for extensional semantics) */
+  .fourways.exl .fw .fl small{ font-family:var(--serif); font-style:italic; font-weight:700; font-size:27px; letter-spacing:0; text-transform:none; color:var(--tcd-ink); margin-top:6px; line-height:1.22; }
+  /* an unlabelled closing sentence under a panel */
+  .plainline{ font-family:var(--serif); font-size:34px; line-height:1.3; color:var(--tcd-ink); margin:18px 0 0; }
+
+  /* week 2: displacement answer carries the sentence under its number */
+  .b-main .fourways.disp .fw{ grid-template-columns:470px 1fr; padding:11px 0; }
+  .fourways.disp .fw .fl .sent{ display:block; font-family:var(--serif); font-style:italic; font-weight:400; font-size:26px; letter-spacing:0; text-transform:none; color:var(--tcd-ink); line-height:1.2; margin-top:3px; }
+  .fourways.disp .fw .fl small{ display:inline; margin-left:14px; }
+  /* week 2: intension table cells that are not truth values */
+  .wfig .ev{ font-family:var(--sans); font-size:24px; fill:var(--tcd-ink); text-anchor:middle; }
+  .wfig .es{ font-family:var(--serif); font-size:28px; fill:var(--tcd-ink); text-anchor:middle; }
+
+  /* ============ week 4 ============ */
+  /* label columns retired (Sept 2026): full-width rows, larger type */
+  .dB .erow.nolb{ grid-template-columns:1fr; gap:0; padding:22px 0; }
+  .dB .erow.nolb .tx{ font-size:40px; line-height:1.36; }
+  .dB .erow.nolb .tx.tight{ font-size:36px; line-height:1.34; }
+  .b-main.dense .erow.nolb .tx{ font-size:33px; } .b-main.dense .erow.nolb .tx.tight{ font-size:31px; }
+  .b-main.dense .erow.nolb{ padding:15px 0; }
+  .b-main.snug .erow.nolb{ padding:14px 0; }
+  .figbody .erow.nolb .tx.tight{ font-size:36px; }
+  .figrow .portrait img{ height:400px; }
+  /* axioms table */
+  .axt{ margin-top:6px; border-top:2px solid var(--lens); }
+  .axt .r{ display:grid; grid-template-columns:230px 1fr 1fr 250px; gap:30px; padding:17px 0; border-top:1px solid var(--tcd-grey-25); align-items:baseline; }
+  .axt .r.h{ border-top:none; padding:12px 0 8px; font-family:var(--sans); font-size:21px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lens); }
+  .axt .ax{ font-family:var(--serif); font-size:34px; color:var(--tcd-ink); }
+  .axt .ax small{ font-family:var(--sans); font-size:22px; color:var(--tcd-grey-75); margin-right:12px; }
+  .axt .c{ font-family:var(--serif); font-size:31px; line-height:1.28; color:var(--tcd-ink); }
+  .axt .c b{ font-weight:700; }
+  .axt .c.no b{ color:var(--tcd-grey-75); }
+  .axt .fc{ font-family:var(--sans); font-size:25px; color:var(--tcd-grey-100); }
+  /* the convo label column holds an axiom name or a formula */
+  .convo.ax .cv{ grid-template-columns:420px 1fr; }
+  .convo.ax .who{ font-family:var(--serif); font-size:36px; letter-spacing:0; text-transform:none; color:var(--tcd-ink); }
+  .convo.ax .who small{ font-family:var(--sans); font-size:24px; color:var(--lens); font-weight:700; margin-right:18px; }
+  .convo.ax .say{ font-size:38px; }
+  /* display formulas set left in a panel */
+  .egpanel .fx.l{ text-align:left; font-size:52px; }
+  .srcline{ margin-top:auto; margin-bottom:40px; padding-top:16px; font-family:var(--sans); font-size:21px; line-height:1.35; color:var(--tcd-grey-75); border-top:1px solid var(--tcd-grey-25); }
+  .srcline em{ font-style:italic; }
+  .qctx{ font-family:var(--serif); font-size:34px; line-height:1.4; color:var(--tcd-ink); margin:6px 0 26px; max-width:1460px; }
+  .egpanel .fx.l.sm{ font-size:36px; padding:4px 0; }
+  .texpanel{ padding:14px 22px; }
+  .texf{ color:var(--tcd-ink); padding:6px 0; line-height:0; }
+  .texf svg{ display:block; max-width:100%; height:auto; }
+  .b-main.xdense .figbody .erow.nolb .tx.tight{ font-size:30px; line-height:1.3; } .b-main.xdense .erow.nolb{ padding:11px 0; }
+  .egpanel.lg .eg .ex{ font-size:46px; } .egpanel.lg .eg .ex .gl{ font-size:28px; } .egpanel.lg .eg{ padding:14px 0; }
+  .fourways.nlab .fw .fl small{ font-family:var(--serif); font-size:36px; font-weight:400; color:var(--tcd-ink); letter-spacing:0; margin-top:8px; }
+  .fourways.nlab .fw .fl{ font-size:22px; }
+  .b-main .fourways.nlab .fw .ft2{ font-size:36px; font-family:var(--serif); }
+  .convo.pairs .cv{ grid-template-columns:150px 1fr; }
+  .convo.pairs .who{ text-transform:none; letter-spacing:.04em; }
+  .convo.pairs .cv.b{ border-top:none; padding-top:0; }
+  .convo.pairs .cv.a{ margin-top:10px; }
+  .convo.pairs .say b{ font-weight:700; font-style:normal; }
+  svg.ghost{ display:inline-block; vertical-align:-6px; color:var(--tcd-ink); }
+  .b-main.dB > *{ flex-shrink:0; }
+  .wfig .tn{ font-family:var(--serif); font-size:34px; fill:var(--tcd-ink); }
+  .wfig .tt2{ font-family:var(--sans); font-size:26px; fill:var(--lens); font-weight:700; }
+  .wfig .tl{ font-family:var(--serif); font-style:italic; font-size:34px; fill:var(--tcd-ink); }
+  .wfig .te{ stroke:var(--tcd-ink); stroke-width:2.2; }
+  .wfig .tv{ font-family:var(--sans); font-size:24px; fill:var(--tcd-grey-100); }
+
+  .wfig .dl{ font-family:var(--sans); font-size:34px; font-weight:700; letter-spacing:.12em; fill:var(--tcd-ink); text-anchor:middle; }
+  .wfig .dl.inv{ fill:#fff; }
+  .wfig rect.w0{ fill:var(--tcd-ink); stroke:var(--tcd-ink); stroke-width:2.4; }
+  .wfig rect.wd{ fill:#fff; stroke:var(--tcd-ink); stroke-width:2.4; }
+  .egpanel .fxl{ font-family:var(--sans); font-size:22px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--lens); padding-top:12px; }
+
+
+  /* ============ Week 10 additions ============ */
+  /* lens-coloured leads, author-year references and example references (as weeks 6, 8 and 9) */
+  .dB .erow .tx strong.ld, .fourways .ft2 strong.ld{ color:var(--lens, var(--tcd-blue)); }
+  .dB b.ct, .srcline b.ct{ color:var(--lens, var(--tcd-blue)); font-weight:700; }
+  .xr{ color:var(--lens, var(--tcd-blue)); font-weight:600; font-style:normal; }
+  .eg .ex .jd{ font-style:normal; color:var(--lens); margin-right:6px; }
+  .convo .say .jd{ font-style:normal; color:var(--lens); margin-right:8px; }
+  /* timelines and branching figures */
+  .tfg{ width:100%; height:auto; display:block; margin:6px 0 8px; }
+  .tfg .ax{ stroke:var(--tcd-grey-75); stroke-width:3; }
+  .tfg .tk{ stroke:var(--tcd-ink); stroke-width:4; }
+  .tfg .ev{ fill:var(--lens); }
+  .tfg .evo{ fill:color-mix(in srgb, var(--lens) 16%, #fff); stroke:var(--lens); stroke-width:3; }
+  .tfg .tt{ fill:none; stroke:var(--tcd-ink); stroke-width:4; }
+  .tfg .ttd{ fill:none; stroke:var(--tcd-ink); stroke-width:4; stroke-dasharray:14 10; }
+  .tfg .ln{ stroke:var(--tcd-ink); stroke-width:4; fill:none; }
+  .tfg .lnl{ stroke:var(--lens); stroke-width:5; fill:none; }
+  .tfg .lnd{ stroke:var(--tcd-ink); stroke-width:4; fill:none; stroke-dasharray:14 10; }
+  .tfg .lb{ font-family:var(--serif); font-size:35px; fill:var(--tcd-ink); }
+  .tfg .lbi{ font-family:var(--serif); font-style:italic; font-size:35px; fill:var(--tcd-ink); }
+  .tfg .lbl{ font-family:var(--serif); font-size:35px; fill:var(--lens); font-weight:700; }
+  .tfg .lbs{ font-family:var(--serif); font-size:31px; fill:var(--tcd-grey-100); }
+  .tfg text{ paint-order:stroke; stroke:#fff; stroke-width:9px; stroke-linejoin:round; }
+  .tfg .bt, .tfg .btd{ stroke:none; }
+  .tfg .nd{ fill:var(--tcd-ink); }
+  .tfg .ndl{ fill:var(--lens); }
+  .tfg .bx{ fill:color-mix(in srgb, var(--lens) 8%, #fff); stroke:color-mix(in srgb, var(--lens) 40%, #fff); stroke-width:2; }
+  .tfg .b1{ fill:var(--lens); } .tfg .b2{ fill:color-mix(in srgb, var(--lens) 55%, #fff); }
+  .tfg .b3{ fill:color-mix(in srgb, var(--lens) 28%, #fff); } .tfg .b0{ fill:var(--tcd-grey-25); }
+  .tfg .bt{ font-family:var(--sans); font-size:28px; font-weight:700; fill:#fff; text-anchor:middle; }
+  .tfg .btd{ font-family:var(--sans); font-size:28px; font-weight:700; fill:var(--tcd-ink); text-anchor:middle; }
+  /* world table (crossing the street) */
+  .wtab{ display:grid; grid-template-columns:240px 1fr 1fr 1fr 250px; margin:6px 0 10px; border-top:2px solid var(--lens); }
+  .wtab > div{ padding:9px 14px; border-bottom:1px solid var(--tcd-grey-25); font-family:var(--serif); font-size:35px; color:var(--tcd-ink); }
+  .wtab .h{ font-family:var(--sans); font-size:20px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--lens); align-self:end; }
+  .wtab .w{ font-style:italic; } .wtab .w small{ font-family:var(--sans); font-style:normal; font-size:21px; color:var(--tcd-grey-100); margin-left:10px; }
+  .wtab .best{ font-family:var(--sans); font-size:22px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--lens); }
+  .wtab .dim{ color:var(--tcd-grey-75); }
+  .wtab.tight{ grid-template-columns:200px 1fr 1fr 1.5fr 130px; }
+  .wtab.tight > div{ padding:4px 14px; }
+  .wtab.tight > div:not(.h):not(.best){ font-size:33px; }
+  /* labelled formula parts */
+  .parts{ display:grid; grid-template-columns:330px 1fr; margin:2px 0 4px; }
+  .parts > div{ padding:10px 0; border-top:1px solid var(--tcd-grey-25); font-family:var(--serif); font-size:35px; line-height:1.3; color:var(--tcd-ink); }
+  .parts .pl{ color:var(--lens); font-weight:700; }
+  .parts .pl small{ display:block; font-family:var(--sans); font-size:19px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--tcd-grey-100); margin-top:2px; }
+  .egpanel .fx.sm2{ font-size:34px; }
+  /* WALS maps: real WALS points on a Natural Earth outline; hover a point for the language, click a legend entry to isolate a value */
+  .wmap{ display:grid; grid-template-columns:960px 1fr; gap:34px; align-items:center; margin:2px 0 8px; }
+  .wm-svg{ width:100%; height:auto; display:block; }
+  .wm-sea{ fill:color-mix(in srgb, var(--lens) 5%, #fff); stroke:var(--tcd-grey-25); stroke-width:1.5; }
+  .wm-land{ fill:var(--tcd-grey-25); stroke:#fff; stroke-width:.6; }
+  .wmap circle{ cursor:pointer; }
+  .wmap .m1 circle, .wmap circle.m1{ fill:var(--lens); stroke:#fff; stroke-width:1.2; }
+  .wmap .m0 circle, .wmap circle.m0{ fill:#fff; stroke:var(--tcd-grey-100); stroke-width:1.8; }
+  .wmap .m3 circle, .wmap circle.m3{ fill:color-mix(in srgb, var(--lens) 38%, #fff); stroke:var(--lens); stroke-width:1.4; }
+  .wmap .mk circle, .wmap circle.mk{ fill:var(--tcd-ink); stroke:#fff; stroke-width:1.6; }
+  .wmap circle.hot{ stroke:var(--tcd-ink); stroke-width:3.5; }
+  .wm-leg{ display:flex; flex-direction:column; gap:6px; }
+  .wm-k{ display:grid; grid-template-columns:34px 1fr auto; gap:12px; align-items:center; text-align:left; background:none; border:0; border-bottom:1px solid var(--tcd-grey-25); padding:10px 0; cursor:pointer; font-family:var(--serif); font-size:29px; line-height:1.2; color:var(--tcd-ink); }
+  .wm-k svg{ width:30px; height:30px; }
+  .wm-k b{ font-family:var(--sans); font-size:27px; font-weight:700; color:var(--lens); }
+  .wm-k.off{ opacity:.35; }
+  .wm-tot{ font-family:var(--sans); font-size:19px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--tcd-grey-100); margin-top:12px; }
+  .wm-name{ font-family:var(--serif); font-style:italic; font-size:38px; color:var(--lens); min-height:50px; margin-top:16px; }
+  .qref.rsm{ font-size:29px !important; padding-top:13px; padding-bottom:13px; }
+  .igl.sm .wd2 b{ font-size:33px; } .igl.sm .wd2 i{ font-size:22px; } .igl.sm{ gap:4px 22px; }
+  .eg .ex .tr{ display:block; }
+  .b-main .fourways.irl .fw, .b-main.dense .fourways.irl .fw{ grid-template-columns:520px 1fr; }
+  .fourways.irl .fw .fl small{ font-family:var(--serif); font-style:italic; text-transform:none; letter-spacing:0; font-size:29px; color:var(--tcd-ink); font-weight:400; line-height:1.25; display:block; margin-top:4px; }
+  .fourways.rd .fw .ft2, .fourways.irl .fw .ft2{ font-size:34px; line-height:1.32; }
+  .fourways.irl .fw .fl small i{ font-family:var(--sans); font-style:normal; font-size:22px; color:var(--tcd-grey-100); display:block; }
+  .b-main .fourways.rd .fw, .b-main.snug .fourways.rd .fw{ grid-template-columns:640px 1fr; }
+  .fourways.rd .fw .fl small{ font-family:var(--serif); font-style:italic; text-transform:none; letter-spacing:0; font-size:33px; color:var(--tcd-ink); font-weight:400; display:block; margin-top:6px; }
+  .b-main.roomy .erow.nolb .tx{ font-size:42px; line-height:1.36; } .b-main.roomy .erow.nolb{ padding:26px 0; }
+  /* Recap slides (conditionals): no lens, so the lens colour falls back to TCD blue */
+  .b-slide.rcp{ --lens: var(--tcd-blue); }
+  /* photos (Commons, credits in source comments; CC BY and CC BY-SA also credited on the source line) */
+  .qphoto{ display:flex; gap:30px; margin:28px 0 0 216px; }
+  .qphoto img{ height:400px; width:600px; object-fit:cover; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,.12); display:block; }
+  .qphoto img.line{ width:auto; object-fit:contain; box-shadow:none; border-radius:0; }
+  .eside{ display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:0 26px; align-items:stretch; }
+  .eside .ph{ margin:4px 0 6px; } .eside .ph img{ width:100%; height:100%; object-fit:cover; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,.12); display:block; }
+  .rside{ display:grid; grid-template-columns:minmax(0,1fr) 560px; gap:0 36px; align-items:start; }
+  .rside .ph img{ width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,.12); display:block; margin-top:14px; }
+  .ttab{ display:grid; grid-template-columns:110px 110px 190px 1fr; max-width:1060px; margin:6px 0 10px; border-top:2px solid var(--lens); }
+  .ttab > div{ padding:4px 14px; border-bottom:1px solid var(--tcd-grey-25); font-family:var(--serif); font-size:33px; color:var(--tcd-ink); }
+  .ttab .h{ font-family:var(--sans); font-size:20px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--lens); align-self:end; }
+  .ttab .h i{ font-family:var(--serif); font-size:30px; letter-spacing:0; text-transform:none; font-weight:400; }
+  .ttab .f{ color:var(--lens); font-weight:700; }
+  .cs-recap{ list-style:none; margin:0; padding:0; } .cs-recap li{ font-size:29px; line-height:1.27; color:var(--tcd-black); padding:8px 0; border-bottom:1px solid var(--tcd-grey-25); }
+  .tfg .sph{ fill:none; stroke:var(--tcd-grey-75); stroke-width:2.5; }
+  .b-main:has(.ttab) .erow.nolb .tx{ font-size:36px; line-height:1.34; } .b-main:has(.ttab) .erow.nolb{ padding:15px 0; }
+  .b-main.mid .erow.nolb .tx{ font-size:36px; line-height:1.34; } .b-main.mid .erow.nolb{ padding:15px 0; }
+  /* slides that carry a figure or a table: rows one step down from the text-only size */
+  .b-main:has(.tfg) .erow.nolb .tx, .b-main:has(.wtab) .erow.nolb .tx, .b-main:has(.figtwo) .erow.nolb .tx{ font-size:36px; line-height:1.34; }
+  .b-main:has(.tfg) .erow.nolb, .b-main:has(.wtab) .erow.nolb{ padding:15px 0; }
+
+
+  /* ============ Week 12 additions ============ */
+  /* translation line under an object-language sentence on a question slide */
+  .convo .say .gl{ display:block; font-style:normal; font-family:var(--sans); font-size:30px; color:var(--tcd-grey-100); margin-top:6px; line-height:1.3; }
+  .convo.mid .say{ font-size:48px; } .convo.mid .cv{ padding:16px 0; }
+  .fourways.irl .fw .fl small .jd, .eg .ex .tr .jd{ font-style:normal; color:var(--lens); }
+  /* arrows, world lines and boxes in figures */
+  .tfg .arr{ stroke:var(--lens); stroke-width:4; fill:none; }
+  .tfg .arrk{ stroke:var(--tcd-ink); stroke-width:3; fill:none; }
+  .tfg .ah{ fill:var(--lens); } .tfg .ahk{ fill:var(--tcd-ink); }
+  .tfg .hb{ fill:#fff; stroke:var(--tcd-ink); stroke-width:3; }
+  .tfg .hbl{ fill:color-mix(in srgb, var(--lens) 10%, #fff); stroke:var(--lens); stroke-width:3; }
+  .tfg .hbd{ fill:#fff; stroke:var(--tcd-grey-75); stroke-width:3; stroke-dasharray:12 9; }
+  .tfg .lbc{ font-family:var(--serif); font-size:35px; fill:var(--tcd-ink); text-anchor:middle; }
+  .tfg .lbcl{ font-family:var(--serif); font-size:35px; fill:var(--lens); font-weight:700; text-anchor:middle; }
+  .tfg .lbcs{ font-family:var(--serif); font-size:30px; fill:var(--tcd-grey-100); text-anchor:middle; }
+  .tfg .lbci{ font-family:var(--serif); font-style:italic; font-size:35px; fill:var(--tcd-ink); text-anchor:middle; }
+  .tfg .band{ fill:color-mix(in srgb, var(--lens) 14%, #fff); stroke:var(--lens); stroke-width:3; stroke-dasharray:12 9; }
+  /* three name plates with a line of text each */
+  .trio{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:34px; margin-top:10px; }
+  .trio .tp{ background:#fff; border:1px solid var(--tcd-grey-25); border-radius:12px; padding:14px 14px 18px; box-shadow:0 12px 34px rgba(7,40,74,.12); }
+  .trio .mono{ height:200px; border-radius:7px; background:var(--tcd-ink); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:64px; font-weight:600; letter-spacing:.02em; }
+  .trio .ph{ width:200px; height:244px; object-fit:cover; display:block; margin:6px auto 0; border-radius:7px; }
+  .path{ display:flex; flex-wrap:wrap; gap:12px 14px; margin-top:6px; }
+  .path .pt{ font-family:var(--serif); font-size:32px; line-height:1.15; color:var(--tcd-ink); background:#fff; border:2px solid var(--tcd-ink); border-radius:9px; padding:9px 16px; }
+  .b-main .fourways.irl.w12.w12b .fw, .b-main.dense .fourways.irl.w12.w12b .fw{ grid-template-columns:600px 1fr; padding:9px 0; }
+  .fourways.irl.w12b .fw .fl{ font-size:34px; } .fourways.irl.w12b .fw .fl small{ font-size:30px; }
+  .fourways.irl.w12b .fw .ft2{ font-size:33px; }
+  .trio .nm{ font-family:var(--serif); font-size:38px; text-align:center; font-weight:600; color:var(--tcd-ink); margin:16px 6px 0; line-height:1.1; }
+  .trio .wk{ font-family:var(--serif); font-size:32px; line-height:1.3; color:var(--tcd-black); margin:12px 6px 0; }
+  .trio .wk b{ color:var(--lens); font-weight:700; }
+  /* binder table */
+  .wtab.er{ grid-template-columns:190px 1.3fr 1fr; margin-top:12px; }
+  .wtab.er > div:not(.h){ font-size:31px; padding:8px 12px; }
+  .wtab .rl{ font-family:var(--sans); font-size:21px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--lens); align-self:center; }
+  .wtab.tpo{ grid-template-columns:1fr 190px 190px 460px; align-items:center; margin-top:12px; }
+  .wtab.tpo > .h{ padding:4px 14px; }
+  .wtab.tpo .w{ text-wrap:balance !important; }
+  .wtab.er > div.rl{ font-size:21px; }
+  .wtab.tpo > div:not(.h){ font-size:32px; padding:6px 14px; }
+  .wtab.tpo .w{ font-style:italic; line-height:1.25; }
+  .wtab.tpo .w small{ display:block; margin:4px 0 0; }
+  .wtab.tpo .w .xr{ font-style:normal; margin-right:6px; }
+  .wtab.tpo > div.tl{ padding:4px 0; }
+  .tfg.mtl{ margin:0; }
+  .cq .cqb{ font-weight:700; } .cq .cqbg{ fill:#fff; }
+  .cq .cqb .sb{ font-weight:700; }
+  .wtab.fl{ grid-template-columns:190px 260px 1fr; margin-top:12px; }
+  .wtab.fl > div:not(.h){ font-size:31px; padding:6px 14px; }
+  .wtab.fl > div.gp{ font-family:var(--sans); font-size:21px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--lens); align-self:stretch; display:flex; align-items:center; border-right:2px solid var(--lens); }
+  .wtab.fl .fn{ font-weight:700; }
+  .wtab.fl .qm{ color:var(--lens); }
+  .wtab.fl .w{ font-style:italic; }
+  .wtab.fl .w .ob{ font-style:normal; font-weight:700; }
+  .tlx{ width:100%; margin:4px 0 0; }
+  .tlx .tlyr{ font-family:var(--sans); font-weight:700; font-size:23px; letter-spacing:.03em; }
+  .tlx .tlnm{ font-family:var(--serif); font-weight:700; font-size:21px; fill:var(--tcd-ink); }
+  .tlx .tlti{ font-family:var(--serif); font-style:italic; font-size:18px; fill:#4a5257; }
+  .tlx .tlin{ font-family:var(--sans); font-weight:700; font-size:19px; }
+  .tlkey{ display:flex; flex-wrap:wrap; gap:8px 30px; margin:6px 0 0; font-family:var(--sans); font-size:20px; color:var(--tcd-ink); }
+  .tlkey .tlk{ display:inline-flex; align-items:center; gap:10px; }
+  .tlkey i{ width:18px; height:18px; border-radius:50%; display:inline-block; }
+  .tfg .lbp{ font-family:var(--sans); font-size:27px; font-weight:700; letter-spacing:.04em; fill:var(--lens); }
+  .wtab.cmp{ grid-template-columns:150px 1fr; margin:4px 0 8px; }
+  .wtab.cmp > div{ font-size:29px; padding:6px 14px; }
+  .wtab.cmp .w{ font-family:var(--sans); font-weight:700; font-size:24px; color:var(--lens-for); }
+  .wtab.anc{ grid-template-columns:230px 470px 1fr; margin:8px 0 6px; }
+  .wtab.anc > div:not(.h){ font-size:31px; padding:7px 14px; }
+  .wtab.anc .w{ font-weight:700; } .wtab.anc .w em{ font-weight:700; }
+  .eg .ex .jg{ font-family:var(--sans); font-style:normal; font-size:22px; color:var(--tcd-grey-100); margin-left:28px; }
+  .qctx.kr{ font-size:31px; margin:0 0 10px; }
+  .parts.kr > div{ font-size:31px; }
+  .wtab.bind{ grid-template-columns:1.25fr 1fr 1fr .8fr; }
+  .wtab.bind > div:not(.h){ font-size:33px; padding:7px 14px; }
+  .egpanel .fx.sm3{ font-size:31px; }
+  .egpanel .fx.lft{ text-align:left; padding-left:24px; }
+  .b-main .fourways.irl.w12 .fw, .b-main.dense .fourways.irl.w12 .fw{ grid-template-columns:1020px 1fr; padding:7px 0; }
+  .fourways.irl.w12 .fw .fl small{ font-size:29px; margin-top:3px; } .fourways.irl.w12 .fw .fl small i{ font-size:23px; }
+  .lxr3 .rmb li{ padding-top:2px; padding-bottom:2px; font-size:22px; line-height:1.28; }
+  .lxr3 .rmb li::before{ top:11px; }
+  /* recap tables: observation, tools, analysis */
+  .rcp{ display:grid; grid-template-columns:1fr 1fr 1fr; column-gap:40px; margin-top:6px; }
+  .rcp .h{ font-family:var(--sans); font-size:20px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tcd-grey-75); padding-bottom:12px; border-bottom:2px solid var(--tcd-ink); }
+  .rcp .t{ grid-column:1 / -1; padding:18px 0 4px; border-top:1px solid var(--tcd-grey-25); }
+  .rcp .c{ padding:2px 0 16px; }
+  .rcp .t.f{ border-top:none; }
+  .rcp .t{ font-family:var(--serif); font-size:31px; font-weight:700; line-height:1.25; color:var(--tcd-ink); }
+  .b-main .erow .tx, .wtab > div, .rcp > div, .ntab .no1, .ntab .no2, .fourways .fw .ft2, .fourways .fw .fl, .wk{ text-wrap:pretty; }
+  .fourways .fw .ft2 .ct{ white-space:nowrap; }
+  .fourways.irl.w12b .fw .ft2 .ct{ display:block; margin-top:2px; }
+  .rcp .c{ font-family:var(--serif); font-size:28px; line-height:1.34; color:var(--tcd-black); }
+  /* Cinque's full hierarchy */
+  .cqw{ position:relative; margin:2px 0 0; }
+  .cq{ width:100%; height:auto; display:block; }
+  .cq .sp{ stroke:var(--tcd-ink); stroke-width:2.2; fill:none; }
+  .cq .br{ stroke:var(--tcd-grey-75); stroke-width:1.5; } .cq .brl{ stroke:var(--lens); stroke-width:2.6; }
+  .cq .hd{ font-family:var(--serif); font-size:15px; fill:var(--tcd-grey-100); text-anchor:end; }
+  .cq .hd .sb{ font-style:italic; } .cq .hd.vv{ text-anchor:start; font-size:22px; fill:var(--tcd-ink); font-style:italic; }
+  .cq .hd.hdl{ fill:var(--lens); font-weight:700; }
+  .cq .hd.cqT, .cq .hd.cqT .sb{ fill:#1f5fa8; } .cq .hd.cqM, .cq .hd.cqM .sb{ fill:#8a2f4a; } .cq .hd.cqD, .cq .hd.cqD .sb{ fill:#136f5c; }
+  .cq .dot{ fill:var(--lens); } .cq .ldr{ stroke:var(--lens); stroke-width:2; }
+  .cq .pill{ fill:color-mix(in srgb, var(--lens) 10%, #fff); stroke:var(--lens); stroke-width:2.5; }
+  .cq .pt{ font-family:var(--serif); font-size:23px; font-weight:700; fill:var(--lens); text-anchor:middle; }
+  .cqt{ position:absolute; left:0; bottom:0; width:575px; }
+  /* smaller type for three trees side by side; notes under a head */
+  .tfg .nt{ font-family:var(--serif); font-size:26px; fill:var(--lens); }
+  .tfg .lbs.s, .tfg .lbss{ font-family:var(--serif); font-size:30px; fill:var(--tcd-ink); }
+  .tfg .lbis{ font-family:var(--serif); font-style:italic; font-size:30px; fill:var(--tcd-ink); }
+  .tfg .lbls{ font-family:var(--serif); font-size:30px; fill:var(--lens); font-weight:700; }
+  /* stick-figure panels on question slides */
+  .convo.bal .say, .pnl figcaption{ text-wrap:balance; }
+  .convo.qtight{ margin:0; } .convo.qtight .cv{ padding:6px 0; }
+  .strips{ display:grid; grid-template-columns:repeat(4, 1fr); gap:26px; margin-top:14px; }
+  .strip{ margin:0; }
+  .strip img{ display:block; width:100%; height:auto; background:#fff; box-shadow:0 6px 18px rgba(7,40,74,.12); }
+  .strip img + img{ margin-top:8px; }
+  .strip figcaption{ font-family:var(--serif); font-style:italic; font-size:27px; line-height:1.24; color:var(--tcd-ink); margin-top:12px; text-wrap:balance; }
+  .strip figcaption b{ font-family:var(--mono); font-style:normal; font-weight:400; font-size:20px; color:var(--tcd-grey-75); margin-right:9px; }
+  .pgrid2{ display:grid; grid-template-columns:repeat(2, 500px); gap:40px; margin:26px 0 0 216px; }
+  .pnl{ margin:0; }
+  .pnl img{ display:block; width:100%; height:auto; background:#fff; box-shadow:0 8px 24px rgba(7,40,74,.12); }
+  .pnl figcaption{ font-family:var(--serif); font-style:italic; font-size:31px; line-height:1.25; color:var(--tcd-ink); margin-top:14px; }
+  .pnl figcaption b{ font-family:var(--mono); font-style:normal; font-weight:400; font-size:22px; color:var(--tcd-grey-75); margin-right:10px; }
+  /* judgement grid with the panels as thumbnails */
+  .jgrid{ display:grid; grid-template-columns:250px 500px 500px; gap:10px 34px; align-items:center; margin:0 0 8px; }
+  .jgrid .h{ font-family:var(--sans); font-size:22px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tcd-grey-75); padding-left:2px; }
+  .jgrid .h.l{ letter-spacing:.04em; text-transform:none; font-weight:400; font-family:var(--serif); font-style:italic; font-size:28px; color:var(--tcd-grey-100); }
+  .jgrid .rl{ font-family:var(--serif); font-size:32px; color:var(--lens); font-weight:700; }
+  .jgrid .jc{ display:grid; grid-template-columns:190px 58px auto; align-items:center; gap:18px; justify-content:start; }
+  .jgrid .jc img{ width:190px; height:auto; display:block; box-shadow:0 5px 16px rgba(7,40,74,.12); }
+  .jgrid .jm{ font-family:var(--serif); font-size:52px; line-height:1; text-align:center; }
+  .jgrid .jm.ok{ color:var(--lens); } .jgrid .jm.no{ color:var(--tcd-grey-100); }
+  .jgrid .xr{ font-family:var(--serif); font-size:31px; }
 </style>
 </head>
 <body class="pal-a" data-week="1">
 
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <symbol id="g-emp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 4v16M5.5 7.5l13 9M18.5 7.5l-13 9"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="g-his" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5l8-4 8 4M5.5 8.5v9M12 8.5v9M18.5 8.5v9M3.5 20.5h17M3.5 8.5h17"/></symbol>
+    <symbol id="g-for" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M9.5 4H8v16h1.5M15 4h4v16h-4M14.5 4H16v16h-1.5"/></symbol>
+    <symbol id="g-typ" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.3 4 5.4 4 8.5s-1.4 6.2-4 8.5c-2.6-2.3-4-5.4-4-8.5s1.4-6.2 4-8.5z"/></symbol>
+  </defs>
+</svg>
+
 <deck-stage width="1920" height="1080">
 
-<section class="slide" data-label="Title">
-  <div class="a-watermark" style="font-style:italic">⟦⟧</div>
+<section class="slide" data-label="Title" data-screen-label="01">
+  <div class="a-watermark">&#10214;&#10215;</div>
   <div class="a-title-wrap">
     <div class="tcd-lockup">
       <img class="crest" src="../../shared/tcd-crest.webp" alt="Trinity College Dublin crest" style="width:72px;height:84px;object-fit:contain;display:block">
       <div class="tcd-rule"></div>
-      <div class="tcd-names">
-        <div class="en">Trinity College Dublin</div>
-        <div class="ga">Coláiste na Tríonóide, Baile Átha Cliath</div>
-        <div class="uni">The University of Dublin</div>
-      </div>
+      <div class="tcd-names"><div class="en">Trinity College Dublin</div><div class="ga">Coláiste na Tríonóide, Baile Átha Cliath</div><div class="uni">The University of Dublin</div></div>
     </div>
     <div style="margin-top:74px">
-      <div class="a-course-code">LIU44010 · Semantics III</div>
+      <div class="a-course-code">LIU44010 · Semantics III · Lecture 1</div>
       <h1 class="a-course-title" style="font-size:118px;margin:18px 0 0">Week 1</h1>
       <div class="a-course-sub">Clause-Embedding Verbs and Intensional Semantics</div>
     </div>
-    <div class="a-meta">
-      <div class="who">Thomas Stephen</div>
-      <div>School of Linguistic, Speech &amp; Communication Sciences</div>
-      <div class="a-hairline"></div>
-      <div>Semester 2 · Hilary</div>
+    <div class="a-meta"><div class="who">Dr. Thomas Stephen</div><div>School of Linguistic, Speech &amp; Communication Sciences</div><div class="a-hairline"></div><div>Semester 2 · Hilary</div></div>
+  </div>
+</section>
+
+<section class="slide" data-label="That and whether, Q" data-screen-label="02">
+  <div class="b-slide pal-a " data-sec="o1">
+    <aside class="mrail"></aside>
+    <div class="b-main ">
+      <div class="qwrap">
+        <div class="convo  qtight">
+          <div class="cv anim" style="--d:0.05s"><div class="who">(1)</div><div class="say">Anna knows that Klara is in Stockholm.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(2)</div><div class="say">Anna knows whether Klara is in Stockholm.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(3)</div><div class="say">Anna believes that Klara is in Stockholm.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(4)</div><div class="say">Anna believes whether Klara is in Stockholm.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(5)</div><div class="say">Anna wonders that Klara is in Stockholm.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(6)</div><div class="say">Anna wonders whether Klara is in Stockholm.</div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-label="This week">
-  <div class="b-slide pal-a">
-    <div class="b-rail"></div>
-    <div class="b-main">
-      <div class="b-kick">Introduction</div>
+<section class="slide" data-label="Uppsala and Lund, Q" data-screen-label="03">
+  <div class="b-slide pal-a " data-sec="o7">
+    <aside class="mrail"></aside>
+    <div class="b-main ">
+      <div class="qwrap">
+        <div class="convo big qtight">
+          <div class="cv anim" style="--d:0.05s"><div class="who">(7)</div><div class="say">Anna believes that Uppsala is north of Stockholm.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(8)</div><div class="say">Anna believes that Lund is in Skåne.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Karlatornet, Q" data-screen-label="04">
+  <div class="b-slide pal-a " data-sec="o9">
+    <aside class="mrail"></aside>
+    <div class="b-main ">
+      <div class="qwrap">
+        <div class="convo  qtight">
+          <div class="cv anim" style="--d:0.05s"><div class="who">(9)</div><div class="say">Karlatornet is in Gothenburg.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(10)</div><div class="say">The tallest building in Sweden is in Gothenburg.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(11)</div><div class="say">Anna believes that Karlatornet is in Gothenburg.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(12)</div><div class="say">Anna believes that the tallest building in Sweden is in Gothenburg.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="This week" data-screen-label="05">
+  <div class="b-slide pal-a  dB" data-sec="tw">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="b-kick">This week</div>
       <h2 class="b-h">Clause-Embedding Verbs and Intensional Semantics</h2>
-      
-      
+      <div class="erow nolb" style="border-top:none" data-step="1"><div class="tx">A <strong class="ld">clause-embedding verb</strong> takes a clause as its complement. <em>Believe</em>, <em>know</em>, <em>wonder</em>, <em>hope</em> and <em>say</em> are clause-embedding verbs, and sentences built on them report what someone thinks, wants, asks or says.</div></div>
+      <div class="erow nolb" data-step="2"><div class="tx">The verbs differ in the clauses they take, as <span class="xr">(1)</span> to <span class="xr">(6)</span> show, and in what follows from them. Describing those differences needs a semantics in which a clause contributes more than its truth value.</div></div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-label="Concepts and skills">
-  <div class="b-slide pal-a">
-    <div class="b-rail"></div>
-    <div class="b-main">
-      <h2 class="b-h">Concepts and skills</h2>
-      <div class="todo-box"><b>Concepts and skills to add.</b> Agree the two lists with Thomas first. The same lists go on the last slide and in the handout's closing What you need to know block, word for word: copy the .cs-grid slides from weeks-semantics2/week-04/deck.html (docs/deck-style.md § 11).</div>
+<section class="slide" data-label="Today" data-screen-label="06">
+  <div class="b-slide pal-a  dB" data-sec="today">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <h2 class="b-h">Today</h2>
+      <ol class="kwalk">
+        <li data-step="1" style="--kc:var(--lens-emp)"><span class="kn">1</span><span class="kt">A clause-embedding verb takes a clause as its complement: a declarative, an interrogative, an infinitive or a gerund.</span></li>
+        <li data-step="2" style="--kc:var(--lens-his)"><span class="kn">2</span><span class="kt">Verbs differ in the clauses they take. <em>Know</em> takes declaratives and interrogatives, <em>believe</em> takes only declaratives and <em>wonder</em> takes only interrogatives.</span></li>
+        <li data-step="3" style="--kc:var(--lens-for)"><span class="kn">3</span><span class="kt">Replacing one true clause with another under <em>believe</em> can change the truth value of the whole sentence, so the verb is not combining with the truth value of its complement.</span></li>
+        <li data-step="4" style="--kc:var(--lens-for)"><span class="kn">4</span><span class="kt">The proposition a clause expresses is the set of possible worlds in which it is true, and a clause-embedding verb combines with that set.</span></li>
+        <li data-step="5" style="--kc:var(--lens-typ)"><span class="kn">5</span><span class="kt">Languages mark the type of a complement clause in different ways: with a complementiser, a particle or nominalisation.</span></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section class="slide" data-label="Key ideas">
-  <div class="b-slide pal-a">
-    <div class="b-rail"></div>
-    <div class="b-main">
-      <div class="b-kick">Core</div>
-      <h2 class="b-h">Key ideas</h2>
-      <div class="todo-box"><b>Content to add.</b> Expand into worked slides — mirror the worked deck in <b>weeks-pragmatics/week-02/deck.html</b> for callout cards (<b>.c-box</b>), worked examples and diagrams.</div>
+<section class="slide" data-label="Readings" data-screen-label="07">
+  <div class="b-slide pal-a  dB" data-sec="rd">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="b-kick">This week</div>
+      <h2 class="b-h">Readings</h2>
+      <div class="qref rsm">Frege (1892), “On sense and reference”. <span class="src">Classic</span></div>
+      <div class="qref rsm" style="margin-top:12px">von Fintel &amp; Heim, <em>Intensional Semantics</em>, ch. 1. <span class="src">Textbook</span></div>
+      <div class="qref rsm" style="margin-top:12px">Nelson, “Propositional Attitude Reports”. <span class="src">SEP</span></div>
+      <div class="qref rsm" style="margin-top:12px">Pearson (2021), “Attitude verbs”, in <em>The Wiley Blackwell Companion to Semantics</em>. <span class="src">Contemporary</span></div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-label="Concepts and skills">
-  <div class="b-slide pal-a">
-    <div class="b-rail"></div>
-    <div class="b-main">
-      <h2 class="b-h">Concepts and skills</h2>
-      <div class="todo-box"><b>Concepts and skills to add.</b> Agree the two lists with Thomas first. The same lists go on the last slide and in the handout's closing What you need to know block, word for word: copy the .cs-grid slides from weeks-semantics2/week-04/deck.html (docs/deck-style.md § 11).</div>
+<section class="slide" data-label="Housekeeping" data-screen-label="08">
+  <div class="b-slide pal-a  dB" data-sec="hk">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <h2 class="b-h">Housekeeping</h2>
+      <div class="erow nolb" style="border-top:none" data-step="1"><div class="tx tight">Lectures are on Thursday at 12:00 and Friday at 13:00. The rooms are to be confirmed.</div></div>
+      <div class="erow nolb" data-step="2"><div class="tx tight">Weeks 2 to 6, 8 and 9 each take a pair of clause-embedding verbs. Week 7 is reading week, and weeks 10 to 12 are student presentations on further pairs.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight">Assessment is by participation and discussion-leading (30%) and a research paper (70%), to be confirmed.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="§ Clause-embedding verbs" data-screen-label="§ Clause-embedding verbs">
+  <div class="lxd2 lens-empirical pal-a">
+    <div class="l"><div class="num">I</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-emp"/></svg></div></div>
+    <div class="r"><div class="ct">LIU44010 · Week 1 · Lecture 1</div><h2>Clause-embedding verbs</h2><div class="lx-rule"></div></div>
+    <div class="lxd2-foot"></div>
+  </div>
+</section>
+
+<section class="slide" data-label="Clause-embedding verbs ·Complement clauses" data-screen-label="09">
+  <div class="b-slide pal-a lens-empirical dB" data-sec="s1">
+    <aside class="mrail"></aside>
+    <div class="b-main dB dense">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Clause-embedding verbs</div>
+      <h2 class="b-h">Complement clauses</h2>
+      <div class="egpanel " data-step="1">
+        <div class="eg"><span class="no">(3)</span><div class="ex">Anna believes that Klara is in Stockholm.</div></div>
+        <div class="eg"><span class="no">(6)</span><div class="ex">Anna wonders whether Klara is in Stockholm.</div></div>
+        <div class="eg"><span class="no">(13)</span><div class="ex">Anna wonders who is in Stockholm.</div></div>
+        <div class="eg"><span class="no">(14)</span><div class="ex">Anna wants to be in Stockholm.</div></div>
+        <div class="eg"><span class="no">(15)</span><div class="ex">Anna regrets moving to Stockholm.</div></div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight">A <strong class="ld">complement clause</strong> is a clause that fills an argument position of a verb, as the noun phrase <em>the rumour</em> does in <em>Anna believes the rumour</em>. The verb that takes it is the <strong class="ld">embedding verb</strong>.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight">A <strong class="ld">declarative</strong> complement is introduced by <em>that</em>, as in <span class="xr">(3)</span>. An <strong class="ld">interrogative</strong> complement is introduced by <em>whether</em>, <em>if</em> or a <em>wh</em>-word, as in <span class="xr">(6)</span> and <span class="xr">(13)</span>. <span class="xr">(14)</span> has an <strong class="ld">infinitival</strong> complement and <span class="xr">(15)</span> a <strong class="ld">gerund</strong>.</div></div>
+      <div class="srcline">Huddleston &amp; Pullum (2002).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Clause-embedding verbs ·Frames" data-screen-label="10">
+  <div class="b-slide pal-a lens-empirical dB" data-sec="s2">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Clause-embedding verbs</div>
+      <h2 class="b-h">Frames</h2>
+      <div class="figblock" data-step="3"><table class="dtb c"><tr><th></th><th><em>that</em></th><th><em>whether</em></th><th><em>to</em></th><th>noun phrase</th></tr><tr><td><em>believe</em></td><td>✓</td><td>✗</td><td>✗</td><td>✓</td></tr><tr><td><em>know</em></td><td>✓</td><td>✓</td><td>✗</td><td>✓</td></tr><tr><td><em>wonder</em></td><td>✗</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><em>want</em></td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr><tr><td><em>hope</em></td><td>✓</td><td>✗</td><td>✓</td><td>✗</td></tr></table></div>
+      <div class="erow nolb" style="border-top:none" data-step="1"><div class="tx tight">The <strong class="ld">frame</strong> of a verb is the set of complements it takes. <em>Believe</em> takes a declarative and a noun phrase. <em>Want</em> takes an infinitive and a noun phrase.</div></div>
+      <div class="erow nolb" data-step="2"><div class="tx tight">Verbs close in meaning can differ in frame: <em>hope</em> takes a declarative and <em>want</em>, in most varieties of English, does not.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Clause-embedding verbs ·DACE" data-screen-label="11">
+  <div class="b-slide pal-a lens-empirical dB" data-sec="s3">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Clause-embedding verbs</div>
+      <h2 class="b-h">DACE</h2>
+      <div class="figblock" data-step="3"><table class="dtb c"><tr><th></th><th><em>that</em></th><th>interrogative</th><th>infinitive</th><th>noun phrase</th></tr><tr><td><em>believe</em></td><td>✓</td><td>✗</td><td>✗</td><td>✓</td></tr><tr><td><em>know</em></td><td>✓</td><td>✓</td><td>✗</td><td>✓</td></tr><tr><td><em>want</em></td><td>✓</td><td>✗</td><td>✓</td><td>✗</td></tr><tr><td><em>hope</em></td><td>✓</td><td>✗</td><td>✓</td><td>✗</td></tr></table></div>
+      <div class="erow nolb" style="border-top:none" data-step="1"><div class="tx tight"><strong class="ld">DACE</strong>, the Dictionary of Alternations in Clause Embedding, records the complements and alternations of about 950 English clause-embedding predicates.</div></div>
+      <div class="erow nolb" data-step="2"><div class="tx tight">Each column of an entry is the result of one test. The first four columns are the frames table.</div></div>
+      <div class="srcline">dace.tstephen.com.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Clause-embedding verbs ·MegaAcceptability" data-screen-label="12">
+  <div class="b-slide pal-a lens-empirical dB" data-sec="s4">
+    <aside class="mrail"></aside>
+    <div class="b-main dB dense">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Clause-embedding verbs</div>
+      <h2 class="b-h">MegaAcceptability</h2>
+      <div class="figblock" data-step="3"><svg class="chart" viewBox="0 0 1500 420" role="img" aria-label="Bar chart"><line class="grid" x1="110" y1="324.0" x2="1470" y2="324.0"/><text class="tick" x="98" y="332.0" text-anchor="end">-2</text><line class="grid" x1="110" y1="278.3" x2="1470" y2="278.3"/><text class="tick" x="98" y="286.3" text-anchor="end">-1</text><line class="grid" x1="110" y1="232.7" x2="1470" y2="232.7"/><text class="tick" x="98" y="240.7" text-anchor="end">0</text><line class="grid" x1="110" y1="187.0" x2="1470" y2="187.0"/><text class="tick" x="98" y="195.0" text-anchor="end">1</text><line class="grid" x1="110" y1="141.3" x2="1470" y2="141.3"/><text class="tick" x="98" y="149.3" text-anchor="end">2</text><line class="grid" x1="110" y1="95.7" x2="1470" y2="95.7"/><text class="tick" x="98" y="103.7" text-anchor="end">3</text><line class="grid" x1="110" y1="50.0" x2="1470" y2="50.0"/><text class="tick" x="98" y="58.0" text-anchor="end">4</text><line class="axis" x1="110" y1="50" x2="110" y2="324"/><line class="axis" x1="110" y1="232.7" x2="1470" y2="232.7"/><text class="ylab" transform="translate(34 187) rotate(-90)" text-anchor="middle">normalised acceptability</text><rect class="bar s0" x="154.0" y="72.8" width="80.0" height="159.8"/><text class="val" x="194.0" y="63.8" text-anchor="middle">3.5</text><text class="sub" x="194.0" y="352" text-anchor="middle">that</text><rect class="bar s1" x="240.0" y="158.7" width="80.0" height="74.0"/><text class="val" x="280.0" y="149.7" text-anchor="middle">1.6</text><text class="sub" x="280.0" y="352" text-anchor="middle">whether</text><rect class="bar s2" x="326.0" y="232.7" width="80.0" height="1.5"/><text class="val" x="366.0" y="223.7" text-anchor="middle">0.0</text><text class="sub" x="366.0" y="352" text-anchor="middle">to</text><text class="cat it" x="280.0" y="392" text-anchor="middle">believe</text><rect class="bar s0" x="494.0" y="170.6" width="80.0" height="62.1"/><text class="val" x="534.0" y="161.6" text-anchor="middle">1.4</text><text class="sub" x="534.0" y="352" text-anchor="middle">that</text><rect class="bar s1" x="580.0" y="71.5" width="80.0" height="161.2"/><text class="val" x="620.0" y="62.5" text-anchor="middle">3.5</text><text class="sub" x="620.0" y="352" text-anchor="middle">whether</text><rect class="bar s2" x="666.0" y="100.7" width="80.0" height="132.0"/><text class="val" x="706.0" y="91.7" text-anchor="middle">2.9</text><text class="sub" x="706.0" y="352" text-anchor="middle">to</text><text class="cat it" x="620.0" y="392" text-anchor="middle">know</text><rect class="bar s0" x="834.0" y="185.6" width="80.0" height="47.0"/><text class="val" x="874.0" y="176.6" text-anchor="middle">1.0</text><text class="sub" x="874.0" y="352" text-anchor="middle">that</text><rect class="bar s1" x="920.0" y="97.5" width="80.0" height="135.2"/><text class="val" x="960.0" y="88.5" text-anchor="middle">3.0</text><text class="sub" x="960.0" y="352" text-anchor="middle">whether</text><rect class="bar s2" x="1006.0" y="203.9" width="80.0" height="28.8"/><text class="val" x="1046.0" y="194.9" text-anchor="middle">0.6</text><text class="sub" x="1046.0" y="352" text-anchor="middle">to</text><text class="cat it" x="960.0" y="392" text-anchor="middle">wonder</text><rect class="bar s0" x="1174.0" y="210.7" width="80.0" height="21.9"/><text class="val" x="1214.0" y="201.7" text-anchor="middle">0.5</text><text class="sub" x="1214.0" y="352" text-anchor="middle">that</text><rect class="bar s1" x="1260.0" y="232.7" width="80.0" height="79.9"/><text class="val" x="1300.0" y="223.7" text-anchor="middle">−1.8</text><text class="sub" x="1300.0" y="352" text-anchor="middle">whether</text><rect class="bar s2" x="1346.0" y="103.0" width="80.0" height="129.7"/><text class="val" x="1386.0" y="94.0" text-anchor="middle">2.8</text><text class="sub" x="1386.0" y="352" text-anchor="middle">to</text><text class="cat it" x="1300.0" y="392" text-anchor="middle">want</text></svg></div>
+      <div class="erow nolb" style="border-top:none" data-step="1"><div class="tx tight"><strong class="ld">White &amp; Rawlins (2016)</strong>: acceptability judgements for 1,000 English clause-embedding verbs in 50 frames. Each item is a sentence with as little content as possible, such as <em>Someone knew that something happened</em>.</div></div>
+      <div class="erow nolb" data-step="2"><div class="tx tight">A frames table records two values, acceptable and unacceptable. Here each sentence was rated by five speakers on a scale of 1 to 7, so each verb has a degree of acceptability in each frame.</div></div>
+      <div class="srcline">megaattitude.io.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Clause-embedding verbs ·Families of clause-embedding verbs" data-screen-label="13">
+  <div class="b-slide pal-a lens-empirical dB" data-sec="s5">
+    <aside class="mrail"></aside>
+    <div class="b-main dB roomy">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Clause-embedding verbs</div>
+      <h2 class="b-h">Families of clause-embedding verbs</h2>
+      <div class="erow nolb" style="border-top:none" data-step="1"><div class="tx tight"><strong class="ld">Noonan (2007)</strong>: classes of complement-taking predicates found across languages, including verbs of utterance (<em>say</em>, <em>tell</em>), of propositional attitude (<em>believe</em>, <em>think</em>), of knowledge (<em>know</em>, <em>discover</em>), of desire (<em>want</em>, <em>hope</em>) and of emotional reaction (<em>regret</em>, <em>surprise</em>).</div></div>
+      <div class="erow nolb" data-step="2"><div class="tx tight">Verbs in one family tend to share a frame and a pattern of inference, and each family raises its own problem of analysis.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Clause-embedding verbs ·Attitude reports" data-screen-label="14">
+  <div class="b-slide pal-a lens-empirical dB" data-sec="s6">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-emp"/></svg></span>Clause-embedding verbs</div>
+      <h2 class="b-h">Attitude reports</h2>
+      <div class="egpanel " data-step="1">
+        <div class="eg"><span class="no">(3)</span><div class="ex">Anna believes that Klara is in Stockholm.</div></div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight">An <strong class="ld">attitude report</strong> is a sentence that ascribes a mental state to someone. The subject of <span class="xr">(3)</span> is the <strong class="ld">attitude holder</strong>, and the complement gives the content of her belief.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight"><span class="xr">(3)</span> can be true whether or not Klara is in Stockholm. An attitude report describes how things are according to the attitude holder.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="§ Selection" data-screen-label="§ Selection">
+  <div class="lxd2 lens-historical pal-a">
+    <div class="l"><div class="num">II</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-his"/></svg></div></div>
+    <div class="r"><div class="ct">LIU44010 · Week 1 · Lecture 1</div><h2>Selection</h2><div class="lx-rule"></div></div>
+    <div class="lxd2-foot"></div>
+  </div>
+</section>
+
+<section class="slide" data-label="Selection ·Declarative and interrogative complements" data-screen-label="15">
+  <div class="b-slide pal-a lens-historical dB" data-sec="s7">
+    <aside class="mrail"></aside>
+    <div class="b-main dB dense">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></span>Selection</div>
+      <h2 class="b-h">Declarative and interrogative complements</h2>
+      <div class="egpanel " data-step="1">
+        <div class="eg"><span class="no">(1)</span><div class="ex">Anna knows that Klara is in Stockholm.</div></div>
+        <div class="eg"><span class="no">(2)</span><div class="ex">Anna knows whether Klara is in Stockholm.</div></div>
+        <div class="eg"><span class="no">(3)</span><div class="ex">Anna believes that Klara is in Stockholm.</div></div>
+        <div class="eg"><span class="no">(4)</span><div class="ex"><span class="jm">*</span>Anna believes whether Klara is in Stockholm.</div></div>
+        <div class="eg"><span class="no">(5)</span><div class="ex"><span class="jm">*</span>Anna wonders that Klara is in Stockholm.</div></div>
+        <div class="eg"><span class="no">(6)</span><div class="ex">Anna wonders whether Klara is in Stockholm.</div></div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight"><em>Know</em> takes a declarative complement in <span class="xr">(1)</span> and an interrogative one in <span class="xr">(2)</span>. <em>Believe</em> takes only the declarative, so <span class="xr">(4)</span> is unacceptable. <em>Wonder</em> takes only the interrogative, so <span class="xr">(5)</span> is unacceptable.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight"><strong class="ld">Lahiri (2002)</strong>: verbs like <em>know</em> are <strong class="ld">responsive</strong>, verbs like <em>wonder</em> are <strong class="ld">rogative</strong> and verbs like <em>believe</em> are <strong class="ld">anti-rogative</strong>.</div></div>
+      <div class="srcline">Karttunen (1977); Lahiri (2002).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Semantic and syntactic selection, Q" data-screen-label="16">
+  <div class="b-slide pal-a lens-historical" data-sec="s8">
+    <aside class="mrail"></aside>
+    <div class="b-main ">
+      <div class="qwrap">
+        <div class="convo  qtight">
+          <div class="cv anim" style="--d:0.05s"><div class="who">(16)</div><div class="say">Anna asked what time it was.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(17)</div><div class="say">Anna asked the time.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(18)</div><div class="say">Anna wondered what time it was.</div></div>
+          <div class="cv anim" style="--d:0.05s"><div class="who">(19)</div><div class="say">Anna wondered the time.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Selection ·Semantic and syntactic selection" data-screen-label="17">
+  <div class="b-slide pal-a lens-historical dB" data-sec="s8">
+    <aside class="mrail"></aside>
+    <div class="b-main dB snug">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></span>Selection</div>
+      <h2 class="b-h">Semantic and syntactic selection</h2>
+      <div class="egpanel " data-step="1">
+        <div class="eg"><span class="no">(16)</span><div class="ex">Anna asked what time it was.</div></div>
+        <div class="eg"><span class="no">(17)</span><div class="ex">Anna asked the time.</div></div>
+        <div class="eg"><span class="no">(18)</span><div class="ex">Anna wondered what time it was.</div></div>
+        <div class="eg"><span class="no">(19)</span><div class="ex"><span class="jm">*</span>Anna wondered the time.</div></div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight"><strong class="ld">Grimshaw (1979)</strong>: <em>ask</em> and <em>wonder</em> both combine with questions. Only <em>ask</em> takes a noun phrase with the meaning of a question, a <strong class="ld">concealed question</strong> such as <em>the time</em> in <span class="xr">(17)</span>, so <span class="xr">(19)</span> is unacceptable.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight"><strong class="ld">Semantic selection</strong> is a verb’s requirement on the meaning of its complement. <strong class="ld">Syntactic selection</strong> is its requirement on the category of the complement. In Grimshaw’s analysis the entry of a verb lists both.</div></div>
+      <div class="srcline">Grimshaw (1979); Pesetsky (1982).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Selection ·Selection and meaning" data-screen-label="18">
+  <div class="b-slide pal-a lens-historical dB" data-sec="s9">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-his"/></svg></span>Selection</div>
+      <h2 class="b-h">Selection and meaning</h2>
+      <div class="egpanel " data-step="1">
+        <div class="eg"><span class="no">(4)</span><div class="ex"><span class="jm">*</span>Anna believes whether Klara is in Stockholm.</div></div>
+        <div class="eg"><span class="no">(5)</span><div class="ex"><span class="jm">*</span>Anna wonders that Klara is in Stockholm.</div></div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight">A central question in current research is how far the meaning of a verb determines the clauses it combines with.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight"><strong class="ld">Theiler, Roelofsen &amp; Aloni (2019)</strong>: <span class="xr">(4)</span> is unacceptable because the meaning of <em>believe</em>, combined with a question, gives a sentence that can never be informative.</div></div>
+      <div class="srcline">Theiler, Roelofsen &amp; Aloni (2019); Uegaki (2019).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="§ Intensions" data-screen-label="§ Intensions">
+  <div class="lxd2 lens-formal pal-a">
+    <div class="l"><div class="num">III</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-for"/></svg></div></div>
+    <div class="r"><div class="ct">LIU44010 · Week 1 · Lecture 1</div><h2>Intensions</h2><div class="lx-rule"></div></div>
+    <div class="lxd2-foot"></div>
+  </div>
+</section>
+
+<section class="slide" data-label="Intensions ·Truth values as complements" data-screen-label="19">
+  <div class="b-slide pal-a lens-formal dB" data-sec="s10">
+    <aside class="mrail"></aside>
+    <div class="b-main dB dense">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Intensions</div>
+      <h2 class="b-h">Truth values as complements</h2>
+      <div class="egpanel " data-step="1">
+        <div class="eg"><span class="no">(7)</span><div class="ex">Anna believes that Uppsala is north of Stockholm.</div></div>
+        <div class="eg"><span class="no">(8)</span><div class="ex">Anna believes that Lund is in Skåne.</div></div>
+      </div>
+      <div class="fig2 left">
+      <div class="f2fig"><svg class="tr" viewBox="0 0 699 452" role="img" aria-label="Tree"><line x1="213" y1="96" x2="74" y2="140"/><text class="tn" x="74" y="172" text-anchor="middle">Anna</text><text class="ta" x="74" y="211" text-anchor="middle"><tspan font-style="italic">e</tspan></text><line x1="213" y1="96" x2="352" y2="140"/><line x1="352" y1="226" x2="214" y2="270"/><text class="tn" x="214" y="302" text-anchor="middle">believes</text><text class="ta" x="214" y="341" text-anchor="middle">⟨t,⟨<tspan font-style="italic">e</tspan>,t⟩⟩</text><line x1="352" y1="226" x2="490" y2="270"/><text class="tn" x="490" y="302" text-anchor="middle">that Uppsala is north</text><text class="tn" x="490" y="340" text-anchor="middle">of Stockholm</text><text class="ta" x="490" y="379" text-anchor="middle">t</text><text class="ta" x="490" y="415" text-anchor="middle">true</text><text class="tc" x="352" y="172" text-anchor="middle">VP</text><text class="ta" x="352" y="211" text-anchor="middle">⟨<tspan font-style="italic">e</tspan>,t⟩</text><text class="tc" x="213" y="42" text-anchor="middle">S</text><text class="ta" x="213" y="81" text-anchor="middle">t</text></svg></div>
+      <div class="f2body">
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight">Uppsala is north of Stockholm and Lund is in Skåne, so both complements are true. <span class="xr">(7)</span> and <span class="xr">(8)</span> can still differ in truth value: Anna may know where Uppsala is and have no idea about Lund.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight">If a clause contributed only its truth value, <em>believe</em> would combine with one of two things, true or false, and <span class="xr">(7)</span> and <span class="xr">(8)</span> would have the same truth value. Anyone who believed one truth would believe every truth.</div></div>
+      </div>
+      </div>
+      <div class="srcline">von Fintel &amp; Heim, <em>Intensional Semantics</em>, ch. 1.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Intensions ·Substitution" data-screen-label="20">
+  <div class="b-slide pal-a lens-formal dB" data-sec="s11">
+    <aside class="mrail"></aside>
+    <div class="b-main dB snug">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Intensions</div>
+      <h2 class="b-h">Substitution</h2>
+      <div class="egpanel " data-step="1">
+        <div class="eg"><span class="no">(9)</span><div class="ex">Karlatornet is in Gothenburg.</div></div>
+        <div class="eg"><span class="no">(10)</span><div class="ex">The tallest building in Sweden is in Gothenburg.</div></div>
+        <div class="eg"><span class="no">(11)</span><div class="ex">Anna believes that Karlatornet is in Gothenburg.</div></div>
+        <div class="eg"><span class="no">(12)</span><div class="ex">Anna believes that the tallest building in Sweden is in Gothenburg.</div></div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight"><em>Karlatornet</em> and <em>the tallest building in Sweden</em> pick out the same building, so <span class="xr">(9)</span> and <span class="xr">(10)</span> have the same truth value. <span class="xr">(11)</span> and <span class="xr">(12)</span> can differ in truth value: Anna may not know which building is the tallest.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight"><strong class="ld">Substitution</strong> replaces an expression with another that picks out the same thing. In most sentences it preserves the truth value. In the complement of <em>believe</em> it does not.</div></div>
+      <div class="srcline">Frege (1892).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Intensions ·Gottlob Frege" data-screen-label="21">
+  <div class="b-slide pal-a lens-formal dB" data-sec="s12">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Intensions</div>
+      <h2 class="b-h">Gottlob Frege</h2>
+      <!-- Portrait: https://commons.wikimedia.org/wiki/File:Young_frege.jpg — public domain (about 1879, photographer unknown); local copy in images/ -->
+      <div class="figrow" style="align-items:flex-start">
+        <div class="portrait" data-step="1"><img src="images/frege.jpg" alt="Gottlob Frege" style="object-position:50% 18%"><div class="pc"><div class="nm">Gottlob Frege</div><div class="dt">1848 – 1925</div></div></div>
+        <div class="figbody">
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight"><strong class="ld">Frege (1892)</strong>, <em>Über Sinn und Bedeutung</em>: an expression has a <strong class="ld">reference</strong>, the thing it picks out, and a <strong class="ld">sense</strong>, the way that thing is presented. <em>Karlatornet</em> and <em>the tallest building in Sweden</em> have the same reference and different senses.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight">In the complement of a verb like <em>believe</em>, an expression contributes its sense. Frege’s example was the planet Venus, called <em>the morning star</em> and <em>the evening star</em>.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Intensions ·Possible worlds" data-screen-label="22">
+  <div class="b-slide pal-a lens-formal dB" data-sec="s13">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Intensions</div>
+      <h2 class="b-h">Possible worlds</h2>
+      <div class="fig2 left" style="--fw:50%">
+      <div class="f2fig"><svg class="wg" viewBox="0 0 760 526" role="img" aria-label="The Stockholm model: four worlds."><text class="wh" x="325" y="40" text-anchor="middle">Ed in Stockholm</text><text class="wh" x="595" y="40" text-anchor="middle">Ed not in Stockholm</text><text class="wh" x="168" y="189" text-anchor="end">Klara in</text><text class="wh" x="168" y="225" text-anchor="end">Stockholm</text><text class="wh" x="168" y="379" text-anchor="end">Klara not in</text><text class="wh" x="168" y="415" text-anchor="end">Stockholm</text><rect class="wc" x="198" y="108" width="254" height="174" rx="10"/><text class="wn" x="325" y="211" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">1</tspan></text><rect class="wc" x="468" y="108" width="254" height="174" rx="10"/><text class="wn" x="595" y="211" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">2</tspan></text><rect class="wc" x="198" y="298" width="254" height="174" rx="10"/><text class="wn" x="325" y="401" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">3</tspan></text><rect class="wc" x="468" y="298" width="254" height="174" rx="10"/><text class="wn" x="595" y="401" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">4</tspan></text></svg></div>
+      <div class="f2body">
+      <div class="erow nolb" style="border-top:none" data-step="1"><div class="tx tight">A <strong class="ld">possible world</strong> is a complete way things could be. The actual world is one of them. In other worlds Klara is in Stockholm and Ed is not, or neither of them is.</div></div>
+      <div class="erow nolb" data-step="2"><div class="tx tight">The figure has four worlds, one for each combination of Klara being in Stockholm and Ed being in Stockholm.</div></div>
+      </div>
+      </div>
+      <div class="srcline">Carnap (1947); Kripke (1963).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Intensions ·Propositions" data-screen-label="23">
+  <div class="b-slide pal-a lens-formal dB" data-sec="s14">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Intensions</div>
+      <h2 class="b-h">Propositions</h2>
+      <div class="fig2 left" style="--fw:50%">
+      <div class="f2fig"><svg class="wg" viewBox="0 0 760 526" role="img" aria-label="The Stockholm model: four worlds."><text class="wh" x="325" y="40" text-anchor="middle">Ed in Stockholm</text><text class="wh" x="595" y="40" text-anchor="middle">Ed not in Stockholm</text><text class="wh" x="168" y="189" text-anchor="end">Klara in</text><text class="wh" x="168" y="225" text-anchor="end">Stockholm</text><text class="wh" x="168" y="379" text-anchor="end">Klara not in</text><text class="wh" x="168" y="415" text-anchor="end">Stockholm</text><rect class="wc" x="198" y="108" width="254" height="174" rx="10"/><text class="wn" x="325" y="211" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">1</tspan></text><rect class="wc" x="468" y="108" width="254" height="174" rx="10"/><text class="wn" x="595" y="211" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">2</tspan></text><rect class="wc" x="198" y="298" width="254" height="174" rx="10"/><text class="wn" x="325" y="401" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">3</tspan></text><rect class="wc" x="468" y="298" width="254" height="174" rx="10"/><text class="wn" x="595" y="401" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">4</tspan></text><rect class="wo o0 fill" x="208" y="118" width="504" height="154" rx="26"/><text class="wl l0" x="460" y="96" text-anchor="middle">Klara is in Stockholm</text></svg></div>
+      <div class="f2body">
+      <div class="erow nolb" style="border-top:none" data-step="1"><div class="tx tight">The <strong class="ld">proposition</strong> expressed by a sentence is the set of possible worlds in which the sentence is true. <em>Klara is in Stockholm</em> is true in <i>w</i><sub>1</sub> and <i>w</i><sub>2</sub>, so it expresses the proposition {<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>}.</div></div>
+      <div class="erow nolb" data-step="2"><div class="tx tight">The complements of <span class="xr">(7)</span> and <span class="xr">(8)</span> are true in different sets of worlds, so <em>believe</em> combines with a different proposition in each.</div></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Intensions ·Extension and intension" data-screen-label="24">
+  <div class="b-slide pal-a lens-formal dB" data-sec="s15">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Intensions</div>
+      <h2 class="b-h">Extension and intension</h2>
+      <div class="figblock" data-step="3"><table class="dtb"><tr><th></th><th>the actual world</th><th>a world where Karlatornet was never built</th></tr><tr><td><em>Karlatornet</em></td><td>Karlatornet</td><td>Karlatornet</td></tr><tr><td><em>the tallest building in Sweden</em></td><td>Karlatornet</td><td>Turning Torso</td></tr></table></div>
+      <div class="erow nolb" style="border-top:none" data-step="1"><div class="tx tight"><strong class="ld">Carnap (1947)</strong>, <em>Meaning and Necessity</em>: the <strong class="ld">extension</strong> of an expression at a world is what it picks out there, an individual for a name and a truth value for a sentence. Its <strong class="ld">intension</strong> is the function from each world to its extension at that world.</div></div>
+      <div class="erow nolb" data-step="2"><div class="tx tight"><em>Karlatornet</em> and <em>the tallest building in Sweden</em> have the same extension at the actual world and different intensions. A clause-embedding verb combines with the intension of its complement, which is a proposition.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Intensions ·Entailment" data-screen-label="25">
+  <div class="b-slide pal-a lens-formal dB" data-sec="s16">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Intensions</div>
+      <h2 class="b-h">Entailment</h2>
+      <div class="egpanel " data-step="1">
+        <div class="eg"><span class="no">(20)</span><div class="ex">Klara is in Stockholm.</div></div>
+        <div class="eg"><span class="no">(21)</span><div class="ex">Someone is in Stockholm.</div></div>
+      </div>
+      <div class="fig2 left" style="--fw:50%">
+      <div class="f2fig"><svg class="wg" viewBox="0 0 760 526" role="img" aria-label="The Stockholm model: four worlds."><text class="wh" x="325" y="40" text-anchor="middle">Ed in Stockholm</text><text class="wh" x="595" y="40" text-anchor="middle">Ed not in Stockholm</text><text class="wh" x="168" y="189" text-anchor="end">Klara in</text><text class="wh" x="168" y="225" text-anchor="end">Stockholm</text><text class="wh" x="168" y="379" text-anchor="end">Klara not in</text><text class="wh" x="168" y="415" text-anchor="end">Stockholm</text><rect class="wc" x="198" y="108" width="254" height="174" rx="10"/><text class="wn" x="325" y="211" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">1</tspan></text><rect class="wc" x="468" y="108" width="254" height="174" rx="10"/><text class="wn" x="595" y="211" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">2</tspan></text><rect class="wc" x="198" y="298" width="254" height="174" rx="10"/><text class="wn" x="325" y="401" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">3</tspan></text><rect class="wc" x="468" y="298" width="254" height="174" rx="10"/><text class="wn" x="595" y="401" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">4</tspan></text><rect class="wo o0 fill" x="208" y="118" width="504" height="154" rx="26"/><text class="wl l0" x="460" y="96" text-anchor="middle">Klara is in Stockholm</text><polygon class="wo o1 solid" points="221,131 699,131 699,259 429,259 429,449 221,449"/><text class="wl l1" x="325" y="510" text-anchor="middle">someone is in Stockholm</text></svg></div>
+      <div class="f2body">
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight">A sentence <strong class="ld">entails</strong> another iff the second is true in every world in which the first is true. With propositions as sets, <span class="xr">(20)</span> entails <span class="xr">(21)</span> because {<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>} is a subset of {<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>, <i>w</i><sub>3</sub>}.</div></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Intensions ·Composition" data-screen-label="26">
+  <div class="b-slide pal-a lens-formal dB" data-sec="s17">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-for"/></svg></span>Intensions</div>
+      <h2 class="b-h">Composition</h2>
+      <div class="egpanel " data-step="1">
+        <div class="eg"><span class="no">(3)</span><div class="ex">Anna believes that Klara is in Stockholm.</div></div>
+      </div>
+      <div class="fig2 left">
+      <div class="f2fig"><svg class="tr" viewBox="0 0 626 476" role="img" aria-label="Tree"><line x1="218" y1="96" x2="74" y2="170"/><text class="tn" x="74" y="202" text-anchor="middle">Anna</text><text class="ta" x="74" y="241" text-anchor="middle"><tspan font-style="italic">e</tspan></text><line x1="218" y1="96" x2="361" y2="170"/><line x1="361" y1="256" x2="242" y2="330"/><text class="tn" x="242" y="362" text-anchor="middle">believes</text><text class="ta" x="242" y="401" text-anchor="middle">⟨⟨s,t⟩,⟨<tspan font-style="italic">e</tspan>,t⟩⟩</text><line x1="361" y1="256" x2="481" y2="330"/><text class="tn" x="481" y="362" text-anchor="middle">that Klara is</text><text class="tn" x="481" y="400" text-anchor="middle">in Stockholm</text><text class="ta" x="481" y="439" text-anchor="middle">⟨s,t⟩</text><text class="tc" x="361" y="202" text-anchor="middle">VP</text><text class="ta" x="361" y="241" text-anchor="middle">⟨<tspan font-style="italic">e</tspan>,t⟩</text><text class="tc" x="218" y="42" text-anchor="middle">S</text><text class="ta" x="218" y="81" text-anchor="middle">t</text></svg></div>
+      <div class="f2body">
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight"><strong class="ld">Type <span class="nt">s</span></strong> is the type of possible worlds, so a proposition has type <span class="nt">⟨s,t⟩</span>. <em>That</em> turns its clause into the proposition the clause expresses.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight"><em>Believes</em> takes a proposition and then an individual. The tree for <span class="xr">(3)</span> composes by Function Application at every node.</div></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="§ Complements across languages" data-screen-label="§ Complements across languages">
+  <div class="lxd2 lens-typological pal-a">
+    <div class="l"><div class="num">IV</div><div class="glyph"><svg viewBox="0 0 24 24" style="width:100%;height:100%"><use href="#g-typ"/></svg></div></div>
+    <div class="r"><div class="ct">LIU44010 · Week 1 · Lecture 1</div><h2>Complements across languages</h2><div class="lx-rule"></div></div>
+    <div class="lxd2-foot"></div>
+  </div>
+</section>
+
+<section class="slide" data-label="Complements across languages ·Swedish" data-screen-label="27">
+  <div class="b-slide pal-a lens-typological dB" data-sec="s18">
+    <aside class="mrail"></aside>
+    <div class="b-main dB snug">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></span>Complements across languages</div>
+      <h2 class="b-h">Swedish</h2>
+      <div class="egpanel c2" data-step="1">
+        <div class="eg"><span class="no">(22)</span><div class="ex">Anna tror att Klara är i Stockholm.<span class="gl">Anna believes that Klara is in Stockholm</span><span class="gl trl">‘Anna believes that Klara is in Stockholm.’</span></div></div>
+        <div class="eg"><span class="no">(23)</span><div class="ex">Anna undrar om Klara är i Stockholm.<span class="gl">Anna wonders if Klara is in Stockholm</span><span class="gl trl">‘Anna wonders whether Klara is in Stockholm.’</span></div></div>
+        <div class="eg"><span class="no">(24)</span><div class="ex">Anna vet att Klara är i Stockholm.<span class="gl">Anna knows that Klara is in Stockholm</span><span class="gl trl">‘Anna knows that Klara is in Stockholm.’</span></div></div>
+        <div class="eg"><span class="no">(25)</span><div class="ex">Anna vet om Klara är i Stockholm.<span class="gl">Anna knows if Klara is in Stockholm</span><span class="gl trl">‘Anna knows whether Klara is in Stockholm.’</span></div></div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight">Swedish introduces a declarative complement with <em>att</em> and a polar interrogative complement with <em>om</em>.</div></div>
+      <div class="erow nolb" data-step="3"><div class="tx tight">The three classes of verb are found in Swedish as in English. <em>Tro</em> ‘believe’ takes <em>att</em> only, <em>undra</em> ‘wonder’ takes <em>om</em> only and <em>veta</em> ‘know’ takes both.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Complements across languages ·Irish" data-screen-label="28">
+  <div class="b-slide pal-a lens-typological dB" data-sec="s19">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></span>Complements across languages</div>
+      <h2 class="b-h">Irish</h2>
+      <div class="egpanel " data-step="1">
+        <div class="eg"><span class="no">(26)</span><div class="ex">Creideann Anna go bhfuil Klara i Stócólm.<span class="gl">believes Anna that is Klara in Stockholm</span><span class="gl trl">‘Anna believes that Klara is in Stockholm.’</span></div></div>
+        <div class="eg"><span class="no">(27)</span><div class="ex">Níl a fhios ag Anna an bhfuil Klara i Stócólm.<span class="gl">is.not its knowledge at Anna Q is Klara in Stockholm</span><span class="gl trl">‘Anna doesn’t know whether Klara is in Stockholm.’</span></div></div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight">Irish introduces a declarative complement with <em>go</em> and an interrogative complement with <em>an</em>, the particle that also forms direct questions.</div></div>
+      <div class="srcline">McCloskey (2001).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Complements across languages ·Kinds of complement" data-screen-label="29">
+  <div class="b-slide pal-a lens-typological dB" data-sec="s20">
+    <aside class="mrail"></aside>
+    <div class="b-main dB roomy">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></span>Complements across languages</div>
+      <h2 class="b-h">Kinds of complement</h2>
+      <div class="erow nolb" style="border-top:none" data-step="1"><div class="tx tight"><strong class="ld">Noonan (2007)</strong>: languages build complements as full clauses in the indicative or the subjunctive, as infinitives, as nominalisations and as participles. English has several: <em>that Klara is in Stockholm</em>, <em>for Klara to be in Stockholm</em>, <em>Klara’s being in Stockholm</em>.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Complements across languages ·Nominalised complements" data-screen-label="30">
+  <div class="b-slide pal-a lens-typological dB" data-sec="s21">
+    <aside class="mrail"></aside>
+    <div class="b-main dB roomy">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></span>Complements across languages</div>
+      <h2 class="b-h">Nominalised complements</h2>
+      <div class="egpanel " data-step="1">
+        <div class="eg"><span class="no">(28)</span><div class="ex">Ali [Ayşe-nin git-tiğ-in-i] biliyor.<span class="gl">Ali Ayşe-GEN go-NMLZ-3SG-ACC knows</span><span class="gl trl">‘Ali knows that Ayşe left.’</span></div></div>
+      </div>
+      <div class="erow nolb" style="border-top:none" data-step="2"><div class="tx tight">The usual complement of Turkish <em>bil-</em> ‘know’ is a nominalised clause. Its subject is in the genitive, and the clause takes accusative case like any object.</div></div>
+      <div class="srcline">Kornfilt (1997).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Complements across languages ·MECORE" data-screen-label="31">
+  <div class="b-slide pal-a lens-typological dB" data-sec="s22">
+    <aside class="mrail"></aside>
+    <div class="b-main dB ">
+      <div class="lens-kick"><span class="ik"><svg viewBox="0 0 24 24"><use href="#g-typ"/></svg></span>Complements across languages</div>
+      <h2 class="b-h">MECORE</h2>
+      <div class="figblock" data-step="3"><table class="dtb sm"><tr><th>declarative, polar interrogative</th><th>‘know’</th><th>‘believe’</th><th>‘wonder’</th></tr><tr><td>English</td><td><em>know</em> ✓ ✓</td><td><em>believe</em> ✓ ?</td><td><em>wonder</em> ✗ ✓</td></tr><tr><td>Swedish</td><td><em>veta</em> ✓ ✓</td><td><em>tro</em> ✓ ✗</td><td><em>undra</em> ✗ ✓</td></tr><tr><td>Japanese</td><td><em>sitte iru</em> ✓ ✓</td><td><em>sinziru</em> ✓ ✓</td><td><em>husigi ni omou</em> ✓ ✓</td></tr><tr><td>Turkish</td><td><em>bil-</em> ✓ ✓</td><td><em>san-</em> ✓ ✗</td><td><em>merak et-</em> ✗ ✓</td></tr></table></div>
+      <div class="erow nolb" style="border-top:none" data-step="1"><div class="tx tight"><strong class="ld">Özyıldız, Qing, Roelofsen, Romero &amp; Uegaki (2023)</strong>: about 50 clause-embedding predicates in each of 16 languages, including Swedish. Each predicate is coded by a native speaker for the complements it takes and for semantic properties such as veridicality and neg-raising.</div></div>
+      <div class="erow nolb" data-step="2"><div class="tx tight">The classes rogative, responsive and anti-rogative can be looked up for each of the 16 languages.</div></div>
     </div>
   </div>
 </section>
@@ -100,15 +1239,70 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
 <script src="../../shared/deck-stage.js"></script>
 <script src="../../shared/sem3-meta.js"></script>
 <script src="../../shared/sem3-rail.js"></script>
-
-<template id="__bundler_thumbnail">
-  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <rect width="100" height="100" fill="#2a2056"/>
-    <rect x="8" y="10" width="84" height="3" rx="1.5" fill="#c8c2e3" opacity=".6"/>
-    <rect x="8" y="20" width="84" height="22" rx="3" fill="#382a72"/>
-    <rect x="8" y="48" width="84" height="44" rx="3" fill="#382a72" opacity=".7"/>
-    <text x="50" y="96" font-family="serif" font-size="7" fill="#9389c8" text-anchor="middle">LIU44010 · LECTURE DECK</text>
-  </svg>
-</template>
+<script>
+/* Fills the compact, lecture-aware sidebar (.mrail) on each content slide.
+   Same pattern as the Semantics II decks. */
+(function () {
+  var TITLES = {
+    o1:"That and whether", o7:"Uppsala and Lund", o9:"Karlatornet", tw:"This week", today:"Today", rd:"Readings", hk:"Housekeeping", s1:"Complement clauses", s2:"Frames", s3:"DACE", s4:"MegaAcceptability", s5:"Families of clause-embedding verbs", s6:"Attitude reports", s7:"Declarative and interrogative complements", s8:"Semantic and syntactic selection", s9:"Selection and meaning", s10:"Truth values as complements", s11:"Substitution", s12:"Gottlob Frege", s13:"Possible worlds", s14:"Propositions", s15:"Extension and intension", s16:"Entailment", s17:"Composition", s18:"Swedish", s19:"Irish", s20:"Kinds of complement", s21:"Nominalised complements", s22:"MECORE"
+  };
+  var GROUPS = [
+    { t:"Introduction", sc:null, keys:["o1","o7","o9","tw","today","rd","hk"] },
+    { t:"Clause-embedding verbs", sc:"--lens-emp", keys:["s1","s2","s3","s4","s5","s6"] },
+    { t:"Selection", sc:"--lens-his", keys:["s7","s8","s9"] },
+    { t:"Intensions", sc:"--lens-for", keys:["s10","s11","s12","s13","s14","s15","s16","s17"] },
+    { t:"Complements across languages", sc:"--lens-typ", keys:["s18","s19","s20","s21","s22"] }
+  ];
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  var idxOf = {};
+  function build(sec) {
+    var curG = -1;
+    GROUPS.forEach(function (g, gi) { if (g.keys.indexOf(sec) >= 0) curG = gi; });
+    return GROUPS.map(function (g, gi) {
+      var gc = g.sc ? "var(" + g.sc + ")" : "var(--tcd-blue)";
+      var active = gi === curG;
+      var gcls = active ? "active" : (gi < curG ? "done" : "");
+      var car = active ? "\u25be" : "\u25b8";
+      var first = idxOf[g.keys[0]] == null ? 0 : idxOf[g.keys[0]];
+      var head = '<a class="ghd" href="#' + (first + 1) + '"><span class="gcar">' + car + '</span><span class="gt">' + esc(g.t) + '</span></a>';
+      var items = "";
+      if (active) {
+        var pos = g.keys.indexOf(sec);
+        items = '<div class="gitems">' + g.keys.map(function (k, ki) {
+          var icls = k === sec ? "cur" : (ki < pos ? "done" : "");
+          var ix = idxOf[k] == null ? 0 : idxOf[k];
+          return '<a class="si2 ' + icls + '" href="#' + (ix + 1) + '"><span>' + esc(TITLES[k] || k) + '</span></a>';
+        }).join("") + '</div>';
+      }
+      return '<div class="grp ' + gcls + '" style="--gc:' + gc + '">' + head + items + '</div>';
+    }).join("");
+  }
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll("deck-stage > section.slide"), function (sl, i) {
+      var d = sl.querySelector("[data-sec]");
+      if (d) { var k = d.getAttribute("data-sec"); if (!(k in idxOf)) idxOf[k] = i; }
+    });
+    document.querySelectorAll(".b-slide[data-sec]").forEach(function (s) {
+      var rail = s.querySelector(".mrail");
+      if (!rail) return;
+      rail.innerHTML =
+        '<div class="mhd"><img src="../../shared/tcd-crest.webp" alt=""><div class="tt">LIU44010<br>Week 1</div></div>' +
+        '<div class="toc">' + build(s.getAttribute("data-sec")) + '</div>' +
+        '<div class="mft"><div class="wk">Week 1 · Lecture 1</div><div class="t2">Clause-Embedding Verbs and Intensional Semantics</div></div>';
+    });
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest && e.target.closest(".mrail a[href^='#']");
+      if (!a) return;
+      var m = a.getAttribute("href").match(/^#(\d+)$/);
+      if (!m) return;
+      e.preventDefault();
+      var st = document.querySelector("deck-stage");
+      if (st && st.goTo) st.goTo(parseInt(m[1], 10) - 1);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>

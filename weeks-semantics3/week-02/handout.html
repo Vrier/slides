@@ -1,37 +1,132 @@
 <!DOCTYPE html>
-<!--
-  CLASSIC HANDOUT SHEET — the house pattern for printed handouts.
-
-  READ docs/handout-style.md BEFORE FILLING THIS IN. In short:
-    · one numbered block per page, numbered from 0
-    · examples numbered continuously across the whole sheet, (1)…(N)
-    · every block opens with a DEFINITIONS strip; use Thomas's own wording
-      from the earlier version of the course wherever it exists
-    · the margin column takes BARE CITATIONS ONLY — no commentary, no
-      teaching voice, no forward-pointing to later weeks
-    · a Context line is the exception, not the default
-    · exercises run a procedure on data; cut anything that asks the student
-      to comment on how the account is put together
-    · recap only what this week needs; let later weeks build their own material
-    · plain names for titles; no em-dashes; Unicode not MathJax for inline notation
-
-  Worked reference: weeks-pragmatics2/week-01/handout.html
-  Styling lives in shared/handout-classic.css — do not re-declare it here.
-  The older lens-based sheet is templates/week/handout-lenses.html.
--->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LIU44010 · Week 2, Believing and Knowing · Handout</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
-<script>
-window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]], macros:{ sem:["{\\mathopen{⟦}#1\\mathclose{⟧}}",1] } }, svg:{fontCache:"global"}, startup:{typeset:true} };
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<title>LIU44010 · Week 2: Believing and Knowing · Handout</title>
 <link rel="stylesheet" href="../../shared/handout-classic.css" />
+<link rel="stylesheet" href="../../shared/font-latex.css" />
+<style>
+
+  /* Sections run on without a page break; small units still avoid splitting. */
+  @media print { .sec + .sec { break-before:auto; page-break-before:auto; } }
+  .sec + .sec { margin-top:14pt; }
+  .sec h2 { break-after:avoid; page-break-after:avoid; }
+  .body > h2 + p { break-after:avoid; page-break-after:avoid; break-inside:avoid; page-break-inside:avoid; }
+  .body p { orphans:3; widows:3; }
+  .body > p:has(> .runin) { break-after:avoid; page-break-after:avoid; }
+  @media print { .proc, .defs { break-inside:auto; page-break-inside:auto; } .proc li, .defs .d { break-inside:avoid; page-break-inside:avoid; } .defs .sc, .proc-head { break-after:avoid; page-break-after:avoid; } }
+  .defs + .defs { margin-top:0; border-top:none; }
+  .exs .o { font-style:italic; }
+  .exs .fr { float:right; font-style:normal; margin-left:14pt; }
+  .exs .tag { font-style:normal; font-size:9.6pt; margin-left:6pt; }
+  .tfig { width:86%; height:auto; display:block; margin:6pt auto 4pt; } .treebox { break-inside:avoid; page-break-inside:avoid; }
+  .tfig line, .tfig polyline { stroke:#222; stroke-width:1.6; fill:none; }
+  .tfig .tn { font-family:inherit; font-style:italic; font-size:38px; text-anchor:middle; fill:#111; }
+  .tfig .tc { font-family:inherit; font-style:normal; font-size:38px; text-anchor:middle; fill:#111; }
+  .tfig .roof { stroke:#222; stroke-width:1.6; fill:none; }
+  .wpic { width:100%; height:auto; display:block; margin:6pt 0 8pt; }
+  .wpic .wr { fill:none; stroke:#111; stroke-width:2; }
+  .wpic .wr.dash { stroke-dasharray:9 7; }
+  .wpic .wl { font-style:italic; font-size:30px; fill:#111; }
+  .wpic .wd { fill:#111; }
+  .wpic .wn { font-style:italic; font-size:30px; text-anchor:middle; fill:#111; }
+  .wpic .wn .sb { font-style:normal; font-size:20px; }
+  .wpic .wa { font-style:italic; font-size:26px; text-anchor:middle; fill:#111; }
+  .wpic .wt { font-style:normal; font-size:26px; fill:#111; }
+  .wpic .wh { font-style:italic; font-size:26px; fill:#111; }
+  .wpic .cp { font-style:normal; font-size:26px; text-anchor:middle; fill:#111; }
+  .wpic .dot { fill:none; stroke:#111; stroke-width:2; stroke-dasharray:4 5; }
+  @media print {
+    .proc { break-inside:avoid !important; page-break-inside:avoid !important; }
+    table.rec.anst { break-after:avoid; page-break-after:avoid; }
+    ol.exs { break-inside:avoid; page-break-inside:avoid; }
+    table.rec { break-inside:avoid; page-break-inside:avoid; }
+    .tasks .task { break-after:avoid; page-break-after:avoid; }
+    .tasks .task, .tasks .lines, .tasks .draw { break-inside:avoid; page-break-inside:avoid; }
+    .body > p:has(+ table.rec), .body > p:has(+ ol.exs), .body > p:has(+ .tasks), .body > p:has(+ .wpic) { break-after:avoid; page-break-after:avoid; }
+    .body > ol.exs:has(+ .tasks) { break-after:avoid; page-break-after:avoid; }
+    .sec + .sec { break-before:auto !important; page-break-before:auto !important; margin-top:14pt; }
+    .tfig { width:66% !important; }
+    .tfig.wide { width:84% !important; }
+    .wpic { break-inside:avoid; page-break-inside:avoid; }
+    .figrow, .cboxes, .exbox { break-inside:avoid; page-break-inside:avoid; }
+  }
+  .wcols { display:grid; grid-template-columns:1fr 1fr; gap:0 18pt; align-items:start; }
+  .wcols .proc { margin-top:0; }
+  .wyntk .steps li { font-size:9.4pt; line-height:1.24; margin-bottom:1pt; }
+  .wyntk h2 { margin-bottom:4pt; }
+  .sec.wyntk { margin-top:8pt !important; }
+  .wyntk .proc { margin-bottom:0; } .wyntk .wcols { margin-bottom:0; }
+  @media print { html, body { height:auto !important; } .sheet { padding-bottom:0 !important; } }
+  p.keep { break-inside:avoid; page-break-inside:avoid; }
+  .tasks ol.exs { margin:3pt 0 2pt 22pt; }
+  .tasks .task + ol.exs + .lines { margin-top:4pt; }
+  .tasks p.keep { margin-left:22pt; }
+  .tfig.wide { width:84%; }
+  .tfig.mid { width:74%; }
+  .body > p + .defs { margin-top:4pt; }
+  /* worked example box */
+  .exbox { margin:8pt 0 10pt; }
+  .exbox .sc { margin-bottom:3pt; }
+  .exbox ol { margin:0; padding-left:16pt; }
+  .exbox ol li { margin:0 0 2pt; }
+  /* two figures side by side */
+  .figrow { display:grid; grid-template-columns:1fr 1fr; gap:0 14pt; margin:6pt 0 8pt 22pt; }
+  .figrow .cap { text-align:center; font-size:9.6pt; margin:0 0 2pt; }
+  /* nested clause boxes (week 5, exercise 1c) */
+  .cboxes { display:grid; grid-template-columns:1fr 1fr; gap:0 14pt; margin:6pt 0 10pt 22pt; }
+  .cboxes .cap { text-align:center; font-size:9.6pt; margin:0 0 3pt; }
+  .cbox { border:.8pt solid #111; border-radius:5pt; padding:4pt 7pt 7pt; font-style:italic; font-size:10pt; line-height:1.3; position:relative; }
+  .cbox .cbox { margin-top:4pt; }
+  .cbox .mark { position:absolute; right:6pt; top:3pt; font-style:normal; font-family:var(--sans, sans-serif); font-size:8.2pt; color:#1f4e79; }
+  /* fill-in reference tables */
+  table.rec.fill td, table.rec.fill th { border-right:.5pt solid #000; text-align:center; }
+  table.rec.fill td:first-child, table.rec.fill th:first-child { text-align:left; }
+  table.rec.fill td:last-child, table.rec.fill th:last-child { border-right:none; }
+  table.rec.fill td { height:17pt; border-bottom:.5pt solid #000; }
+  table.rec.fill td.av { color:#1f4e79; font-family:var(--sans, sans-serif); font-size:9pt; white-space:nowrap; }
+  table.rec.fill td.av i { font-style:italic; }
+  table.rec.twin { width:100%; border-collapse:separate; border-spacing:0; }
+  .tabrow { display:grid; grid-template-columns:1fr 1fr; gap:0 18pt; align-items:start; }
+  table.rec.sup td:not(:first-child), table.rec.sup th:not(:first-child) { text-align:center; width:11%; }
+  table.rec.sup td { height:17pt; border-bottom:.5pt solid #000; }
+  table.rec.sup td.av { color:#1f4e79; font-size:11pt; }
+
+  /* blank node and denotation tables */
+  table.rec.fill.nodes { margin-left:22.5pt; width:298.5pt; }
+  table.rec.fill.nodes td { height:19.6pt; text-align:left; vertical-align:top; }
+  table.rec.fill.nodes td:first-child { width:81pt; }
+  table.rec.fill.nodes.tall td { height:30.2pt; }
+  table.rec.fill.nodes tr:first-child td { height:17pt; }
+</style>
+<style>
+  /* Semantics III sheets: the Stockholm model, trees and tables in black and white */
+  .nt { white-space:nowrap; } .nt i { font-style:italic; }
+  .fig { margin:6pt 0 6pt 22pt; break-inside:avoid; page-break-inside:avoid; }
+  .fig svg { display:block; height:auto; }
+  .fig.w50 svg { width:78%; } .fig.w60 svg { width:60%; } .fig.w70 svg { width:70%; } .fig.w80 svg { width:80%; } .fig.w100 svg { width:100%; }
+  .wg .wc { fill:#fff; stroke:#555; stroke-width:2; } .wg .wc.act { fill:#eee; }
+  .wg .wn { font-size:62px; fill:#111; } .wg .wa, .wg .wh { font-size:26px; fill:#222; }
+  .wg .wo { fill:none; stroke:#111; stroke-width:5; stroke-linejoin:round; } .wg .wo.dash { stroke-dasharray:16 11; } .wg .wo.fill { fill:rgba(0,0,0,.07); }
+  .wg .wl { font-size:26px; font-weight:700; fill:#111; paint-order:stroke; stroke:#fff; stroke-width:12px; }
+  .tr line { stroke:#222; stroke-width:2.2; } .tr .tn { font-style:italic; font-size:34px; fill:#111; } .tr .tc { font-size:34px; fill:#111; }
+  .tr .ta { font-size:30px; fill:#111; } .tr .wline { stroke:#777; stroke-width:1.6; stroke-dasharray:3 6; }
+  table.rec td, table.rec th { font-size:10pt; }
+  .dec .bx { fill:#fff; stroke:#111; stroke-width:2.6; } .dec .q { font-size:40px; fill:#111; } .dec .s { font-size:25px; fill:#333; }
+  .dec .ar { stroke:#111; stroke-width:2.6; } .dec .ah { fill:#111; } .dec .yn { font-size:26px; font-weight:700; fill:#111; }
+  .dec .out { fill:#fff; stroke:#111; stroke-width:3; } .dec .ov { font-size:50px; font-weight:700; fill:#111; }
+  .fig img { display:block; max-width:100%; height:auto; }
+  .fig.wide { width:138%; }
+  .defs > div.d.st { grid-template-columns:minmax(0, 1fr); row-gap:1pt; } .defs > div.d.st .g { padding-left:14pt; }
+  .keep { break-inside:avoid; page-break-inside:avoid; }
+  @media print { ol.exs { break-inside:auto !important; page-break-inside:auto !important; } .body > ol.exs:has(+ .tasks) { break-after:auto !important; page-break-after:auto !important; } ol.exs li { break-inside:avoid; page-break-inside:avoid; } }
+  .exbox ol { margin:2pt 0 0; padding-left:16pt; } .exbox li { margin:1.5pt 0; }
+  .exs .tag { font-style:normal; font-size:9.4pt; float:right; margin-left:10pt; }
+  .tasks .task { margin-top:4pt; }
+  p.model { margin:4pt 0; }
+  @media print { .fig, .exbox, table.rec, .defs .d { break-inside:avoid; page-break-inside:avoid; } }
+</style>
 </head>
 <body>
 
@@ -45,7 +140,7 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
     </div>
     <div class="right">
       <div class="sc code">LIU44010 · Semantics III</div>
-      <div>Thomas Stephen</div>
+      <div>Dr. Thomas Stephen</div>
       <div>Semester 2, Hilary</div>
     </div>
   </div>
@@ -54,76 +149,219 @@ window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]
   <div class="sc doc-kicker">Week 2 · Handout</div>
   <h1 class="doc-title">Believing and Knowing</h1>
 
-  <!-- ══ 0 ══ ─────────────────────────────────────────────────────────────
-       Block 0 below shows every component the sheet has. Delete what this
-       week does not use; a block of bare data with no instruction and no
-       answer lines is a legitimate block.
-  ────────────────────────────────────────────────────────────────────────── -->
+  <!-- ══ 0 ══ -->
   <div class="sec">
     <div class="num">0</div>
     <div class="body">
-      <h2>Block title, a plain name</h2>
-
-      <!-- Context line: leave it out unless it does work the definitions
-           cannot. Never use it to restate a definition row. -->
-      <p><span class="runin">Context.</span> One or two sentences, only if needed.</p>
-
+      <h2>Notation</h2>
       <div class="defs">
         <div class="sc">Definitions</div>
-        <div class="d"><span class="t">Term</span><span class="g">One line. Thomas's own wording where it exists.</span></div>
-        <div class="d"><span class="t">Term</span><span class="g">Prefer entailment-based glosses to informal ones.</span></div>
+        <div class="d"><span class="t"><span class="nt"><i>w</i></span></span><span class="g">A possible world.</span></div>
+        <div class="d"><span class="t">Proposition <span class="nt"><i>p</i></span></span><span class="g">A set of possible worlds.</span></div>
+        <div class="d"><span class="t"><span class="nt"><i>p</i>(<i>w</i>) = 1</span></span><span class="g"><span class="nt"><i>p</i></span> is true in <span class="nt"><i>w</i></span>: <span class="nt"><i>w</i> ∈ <i>p</i></span>.</span></div>
+        <div class="d"><span class="t"><span class="nt"><i>p</i> ⊆ <i>q</i></span></span><span class="g">Every <span class="nt"><i>p</i></span>-world is a <span class="nt"><i>q</i></span>-world: <span class="nt"><i>p</i></span> entails <span class="nt"><i>q</i></span>.</span></div>
+        <div class="d st"><span class="t"><span class="nt">⟦that <i>S</i>⟧<sup><i>w</i></sup> = λ<i>w</i>′. ⟦<i>S</i>⟧<sup><i>w</i>′</sup></span></span><span class="g">The proposition expressed by S.</span></div>
       </div>
-
-      <!-- A procedure, or a named set: diagnostics, a derivation template,
-           the environments, the tests. -->
-      <div class="proc">
-        <div class="sc proc-head">Procedure name</div>
-        <ol class="steps">
-          <li><b>Step.</b> What to do.</li>
-          <li><b>Step.</b> What to do.</li>
-        </ol>
-      </div>
-
-      <!-- Object-language data. .s is the sentence (italic); .ctx is a
-           bracketed context or a roman type label. Numbering runs on
-           across the whole sheet; do not restart it per block. -->
-      <ol class="exs">
-        <li><span>(1)</span><span class="s">A sentence.</span></li>
-        <li><span>(2)</span><span><span class="ctx">[a context]</span> &nbsp; <span class="s">A sentence.</span></span></li>
-      </ol>
-
-      <p><span class="runin">Exercise.</span></p>
-      <div class="tasks">
-        <div class="task"><span>(a)</span><span>Run a procedure on the data. Three lines is the usual answer space.</span></div>
-        <div class="lines"><span></span><span></span><span></span></div>
-        <div class="task"><span>(b)</span><span>Judge, classify, or derive. Never: comment on how the account is put together.</span></div>
-        <div class="lines"><span></span><span></span><span></span></div>
-      </div>
+      <p>The Stockholm model: Klara and Ed are in Stockholm in <span class="nt"><i>w</i><sub>1</sub></span>, only Klara in <span class="nt"><i>w</i><sub>2</sub></span>, only Ed in <span class="nt"><i>w</i><sub>3</sub></span>, and neither in <span class="nt"><i>w</i><sub>4</sub></span>.</p>
+      <div class="fig w50"><svg class="wg" viewBox="0 0 760 526" role="img" aria-label="The Stockholm model: four worlds."><text class="wh" x="325" y="40" text-anchor="middle">Ed in Stockholm</text><text class="wh" x="595" y="40" text-anchor="middle">Ed not in Stockholm</text><text class="wh" x="168" y="189" text-anchor="end">Klara in</text><text class="wh" x="168" y="225" text-anchor="end">Stockholm</text><text class="wh" x="168" y="379" text-anchor="end">Klara not in</text><text class="wh" x="168" y="415" text-anchor="end">Stockholm</text><rect class="wc" x="198" y="108" width="254" height="174" rx="10"/><text class="wn" x="325" y="211" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">1</tspan></text><rect class="wc" x="468" y="108" width="254" height="174" rx="10"/><text class="wn" x="595" y="211" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">2</tspan></text><rect class="wc" x="198" y="298" width="254" height="174" rx="10"/><text class="wn" x="325" y="401" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">3</tspan></text><rect class="wc" x="468" y="298" width="254" height="174" rx="10"/><text class="wn" x="595" y="401" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="64%">4</tspan></text></svg></div>
     </div>
-
-    <!-- BARE CITATIONS ONLY. Author, year, title, and where relevant
-         journal, volume and pages. An empty margin is fine. -->
     <div class="note">
-      <p><b>Author Year.</b> Title. <i>Journal</i> 00: 000–000.</p>
+
     </div>
   </div>
 
   <!-- ══ 1 ══ -->
-  <div class="sec">
+  <div class="sec flow">
     <div class="num">1</div>
     <div class="body">
-      <h2>Block title</h2>
+      <h2>Veridicality and neg-raising</h2>
+      <ol class="exs">
+        <li><span>(1)</span><span><span class="s">Anna knows that Klara is in Stockholm, but she isn’t.</span></span></li>
+        <li><span>(2)</span><span><span class="s">Anna doesn’t believe that Klara will leave Stockholm until Friday.</span></span></li>
+      </ol>
       <div class="defs">
         <div class="sc">Definitions</div>
-        <div class="d"><span class="t">Term</span><span class="g">Gloss.</span></div>
+        <div class="d"><span class="t">Entailment</span><span class="g">S entails S′ iff S′ is true in every world in which S is true.</span></div>
+        <div class="d"><span class="t">Veridical</span><span class="g"><i>x V that p</i> entails <i>p</i>. The <i>but</i>-sentence (1) is contradictory, so <i>know</i> is veridical.</span></div>
+        <div class="d"><span class="t">Neg-raising</span><span class="g"><i>x doesn’t V that p</i> is understood as <i>x V-s that not p</i>.</span></div>
+        <div class="d st"><span class="t">Strict negative polarity item</span><span class="g">An expression that needs a negation in its own clause, such as punctual <i>until</i>: <i>Klara didn’t leave until Friday</i>.</span></div>
       </div>
-      <p>Content to add.</p>
+      <p><span class="runin">Exercise 1.</span> For each verb below: <i>Method:</i> a contradictory <i>but</i>-sentence shows that the verb is veridical.</p>
+      <div class="tasks">
+        <div class="task"><span>(a)</span><span>Build <i>Anna V-s that Klara is in Stockholm, but she isn’t</i>. Say whether it is contradictory.</span></div>
+      </div>
+      <div class="tasks">
+        <div class="task"><span>(b)</span><span>Build <i>Anna doesn’t V that Klara will leave Stockholm until Friday</i>. Say whether it is acceptable.</span></div>
+      </div>
+      <div class="tasks">
+        <div class="task"><span>(c)</span><span>Record veridical and neg-raising in the table, and compare both with the DACE entry.</span></div>
+      </div>
+      <table class="rec fill"><tr><th></th><th>veridical</th><th>neg-raising</th><th>DACE</th></tr><tr><td><i>think</i></td><td></td><td></td><td></td></tr><tr><td><i>know</i></td><td></td><td></td><td></td></tr><tr><td><i>suspect</i></td><td></td><td></td><td></td></tr><tr><td><i>prove</i></td><td></td><td></td><td></td></tr><tr><td><i>expect</i></td><td></td><td></td><td></td></tr><tr><td><i>claim</i></td><td></td><td></td><td></td></tr><tr><td><i>be certain</i></td><td></td><td></td><td></td></tr><tr><td><i>realise</i></td><td></td><td></td><td></td></tr></table>
+    </div>
+    <div class="note">
+      <p><b>Egré 2008.</b> Question-embedding and factivity. <i>Grazer Philosophische Studien</i> 77: 85–125.</p>
+      <p><b>Horn 1978.</b> Remarks on neg-raising. <i>Syntax and Semantics</i> 9: 129–220.</p>
+      <p><b>Gajewski 2007.</b> Neg-raising and polarity. <i>Linguistics and Philosophy</i> 30: 289–328.</p>
+    </div>
+  </div>
+
+  <!-- ══ 2 ══ -->
+  <div class="sec flow">
+    <div class="num">2</div>
+    <div class="body">
+      <h2>Doxastic alternatives</h2>
+      <div class="defs">
+        <div class="sc">Definitions</div>
+        <div class="d"><span class="t">Attitude holder</span><span class="g">The individual whose attitude is reported: Anna in <i>Anna believes that Klara is in Stockholm</i>.</span></div>
+        <div class="d"><span class="t"><span class="nt">Dox<sub><i>x</i></sub>(<i>w</i>)</span></span><span class="g">The doxastic alternatives of <span class="nt"><i>x</i></span> in <span class="nt"><i>w</i></span>: the worlds compatible with everything <span class="nt"><i>x</i></span> believes in <span class="nt"><i>w</i></span>.</span></div>
+        <div class="d"><span class="t">Hintikka semantics</span><span class="g">An attitude verb quantifies over the alternatives of the attitude holder.</span></div>
+        <div class="d st"><span class="t"><span class="nt">⟦believe⟧<sup><i>w</i></sup> = λ<i>p</i>. λ<i>x</i>. Dox<sub><i>x</i></sub>(<i>w</i>) ⊆ <i>p</i></span></span><span class="g"><span class="nt"><i>x</i></span> believes <span class="nt"><i>p</i></span> in <span class="nt"><i>w</i></span> iff every doxastic alternative of <span class="nt"><i>x</i></span> in <span class="nt"><i>w</i></span> is a <span class="nt"><i>p</i></span>-world.</span></div>
+        <div class="d"><span class="t">Quantifier notation</span><span class="g"><span class="nt">∀<i>w</i>′[<i>w</i>′ ∈ Dox<sub><i>x</i></sub>(<i>w</i>) → <i>p</i>(<i>w</i>′) = 1]</span>.</span></div>
+      </div>
+      <div class="exbox">
+        <div class="sc">Example</div>
+        <ol>
+          <li>The actual world is <span class="nt"><i>w</i><sub>2</sub></span>. <span class="nt">Dox<sub><i>Anna</i></sub>(<i>w</i><sub>2</sub>) = {<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>}</span>.</li>
+          <li><i>Anna believes that Klara is in Stockholm</i>: <span class="nt">{<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>} ⊆ {<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>}</span>, so 1.</li>
+          <li><i>Anna believes that Ed is in Stockholm</i>: <span class="nt">{<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>} ⊆ {<i>w</i><sub>1</sub>, <i>w</i><sub>3</sub>}</span> fails, so 0.</li>
+        </ol>
+      </div>
+      <div class="fig w100"><svg class="tr" viewBox="0 0 683 486" role="img" aria-label="Tree"><line x1="237" y1="96" x2="67" y2="175"/><text class="tn" x="67" y="207" text-anchor="middle">Anna</text><text class="ta" x="67" y="246" text-anchor="middle">Anna</text><line x1="237" y1="96" x2="407" y2="175"/><line x1="407" y1="261" x2="270" y2="340"/><text class="tn" x="270" y="372" text-anchor="middle">believes</text><text class="ta" x="270" y="411" text-anchor="middle">λ<tspan font-style="italic">p</tspan>. λ<tspan font-style="italic">x</tspan>. Dox<tspan baseline-shift="sub" font-size="68%"><tspan font-style="italic">x</tspan></tspan>(<tspan font-style="italic">w</tspan>) ⊆ <tspan font-style="italic">p</tspan></text><line x1="407" y1="261" x2="545" y2="340"/><text class="tn" x="545" y="372" text-anchor="middle">that Klara is</text><text class="tn" x="545" y="410" text-anchor="middle">in Stockholm</text><text class="ta" x="545" y="449" text-anchor="middle">{<tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="68%">1</tspan>, <tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="68%">2</tspan>}</text><text class="tc" x="407" y="207" text-anchor="middle">VP</text><text class="ta" x="407" y="246" text-anchor="middle">λ<tspan font-style="italic">x</tspan>. Dox<tspan baseline-shift="sub" font-size="68%"><tspan font-style="italic">x</tspan></tspan>(<tspan font-style="italic">w</tspan>) ⊆ {<tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="68%">1</tspan>, <tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="68%">2</tspan>}</text><text class="tc" x="237" y="42" text-anchor="middle">S</text><text class="ta" x="237" y="81" text-anchor="middle">1 iff Dox<tspan baseline-shift="sub" font-size="68%"><tspan font-style="italic">Anna</tspan></tspan>(<tspan font-style="italic">w</tspan>) ⊆ {<tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="68%">1</tspan>, <tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="68%">2</tspan>}</text></svg></div>
+      <p><span class="runin">Exercise 2.</span> <span class="nt">Dox<sub><i>Alice</i></sub>(<i>w</i><sub>1</sub>) = Dox<sub><i>Alice</i></sub>(<i>w</i><sub>2</sub>) = {<i>w</i><sub>1</sub>, <i>w</i><sub>3</sub>}</span>.</p>
+      <div class="tasks">
+        <div class="task"><span>(a)</span><span>Give the value at <span class="nt"><i>w</i><sub>2</sub></span> of each sentence.</span></div>
+      </div>
+      <ol class="exs">
+        <li><span>(3)</span><span><span class="s">Alice believes that Ed is in Stockholm.</span> <span class="tag">(plain)</span></span></li>
+        <li><span>(4)</span><span><span class="s">Alice believes that Klara is in Stockholm.</span> <span class="tag">(plain)</span></span></li>
+        <li><span>(5)</span><span><span class="s">Alice believes that Klara isn’t in Stockholm.</span> <span class="tag">(negation in the complement)</span></span></li>
+        <li><span>(6)</span><span><span class="s">Alice doesn’t believe that Klara is in Stockholm.</span> <span class="tag">(negation of the report)</span></span></li>
+        <li><span>(7)</span><span><span class="s">Alice believes that Klara or Ed is in Stockholm.</span> <span class="tag">(disjunction)</span></span></li>
+        <li><span>(8)</span><span><span class="s">Anna believes that Alice believes that Ed is in Stockholm.</span> <span class="tag">(report inside a report)</span></span></li>
+      </ol>
+      <div class="keep">
+      <div class="tasks">
+        <div class="task"><span>(b)</span><span>Fill in the denotation of each node of the tree for <i>Alice believes that Klara isn’t in Stockholm</i>.</span></div>
+      </div>
+      <div class="fig w90"><svg class="tr" viewBox="0 0 862 569" role="img" aria-label="Tree"><line x1="362" y1="122" x2="157" y2="185"/><text class="tn" x="157" y="217" text-anchor="middle">Alice</text><line class="wline" x1="52" y1="267" x2="262" y2="267"/><line x1="362" y1="122" x2="568" y2="185"/><line x1="568" y1="297" x2="431" y2="360"/><text class="tn" x="431" y="392" text-anchor="middle">believes</text><line class="wline" x1="326" y1="442" x2="536" y2="442"/><line x1="568" y1="297" x2="705" y2="360"/><text class="tn" x="705" y="392" text-anchor="middle">that Klara</text><text class="tn" x="705" y="430" text-anchor="middle">isn't in</text><text class="tn" x="705" y="468" text-anchor="middle">Stockholm</text><line class="wline" x1="600" y1="518" x2="810" y2="518"/><text class="tc" x="568" y="217" text-anchor="middle">VP</text><line class="wline" x1="463" y1="267" x2="673" y2="267"/><text class="tc" x="362" y="42" text-anchor="middle">S</text><line class="wline" x1="258" y1="92" x2="468" y2="92"/></svg></div>
+      </div>
+    </div>
+    <div class="note">
+      <p><b>Hintikka 1962.</b> <i>Knowledge and Belief</i>. Cornell University Press.</p>
+      <p><b>Hintikka 1969.</b> Semantics for propositional attitudes. In <i>Philosophical Logic</i>, 21–45. Reidel.</p>
+    </div>
+  </div>
+
+  <!-- ══ 3 ══ -->
+  <div class="sec flow">
+    <div class="num">3</div>
+    <div class="body">
+      <h2>Knowledge</h2>
+      <div class="defs">
+        <div class="sc">Definitions</div>
+        <div class="d"><span class="t"><span class="nt">Epi<sub><i>x</i></sub>(<i>w</i>)</span></span><span class="g">The epistemic alternatives of <span class="nt"><i>x</i></span> in <span class="nt"><i>w</i></span>: the worlds compatible with everything <span class="nt"><i>x</i></span> knows in <span class="nt"><i>w</i></span>. <span class="nt"><i>w</i></span> is always one of them.</span></div>
+        <div class="d st"><span class="t">First entry: <span class="nt">⟦know⟧<sup><i>w</i></sup> = λ<i>p</i>. λ<i>x</i>. Epi<sub><i>x</i></sub>(<i>w</i>) ⊆ <i>p</i></span></span><span class="g"><span class="nt"><i>p</i></span> is true in every epistemic alternative of <span class="nt"><i>x</i></span>.</span></div>
+        <div class="d st"><span class="t">Second entry: <span class="nt">⟦know⟧<sup><i>w</i></sup> = λ<i>p</i>. λ<i>x</i>. <i>p</i>(<i>w</i>) = 1 ∧ Dox<sub><i>x</i></sub>(<i>w</i>) ⊆ <i>p</i></span></span><span class="g"><span class="nt"><i>p</i></span> is true in <span class="nt"><i>w</i></span>, and <span class="nt"><i>p</i></span> is true in every doxastic alternative of <span class="nt"><i>x</i></span>.</span></div>
+      </div>
+      <p><span class="nt">Epi<sub><i>Anna</i></sub>(<i>w</i><sub>2</sub>) = {<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>}</span>. Alice knows nothing about who is in Stockholm: <span class="nt">Epi<sub><i>Alice</i></sub>(<i>w</i><sub>2</sub>) = {<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>, <i>w</i><sub>3</sub>, <i>w</i><sub>4</sub>}</span>. The Dox sets are those of section 2.</p>
+      <div class="exbox">
+        <div class="sc">Example</div>
+        <ol>
+          <li><i>Anna knows that Klara is in Stockholm</i> at <span class="nt"><i>w</i><sub>2</sub></span>.</li>
+          <li>First entry: <span class="nt">{<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>} ⊆ {<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>}</span>, so 1.</li>
+          <li>Second entry: Klara is in Stockholm in <span class="nt"><i>w</i><sub>2</sub></span>, and <span class="nt">{<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>} ⊆ {<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>}</span>, so 1.</li>
+        </ol>
+      </div>
+      <p><span class="runin">Exercise 3.</span> </p>
+      <div class="tasks">
+        <div class="task"><span>(a)</span><span>Give the value at <span class="nt"><i>w</i><sub>2</sub></span> of each sentence on the first entry and on the second.</span></div>
+      </div>
+      <ol class="exs">
+        <li><span>(9)</span><span><span class="s">Alice knows that Ed is in Stockholm.</span></span></li>
+        <li><span>(10)</span><span><span class="s">Anna knows that Ed isn’t in Stockholm.</span></span></li>
+        <li><span>(11)</span><span><span class="s">Alice knows that Klara or Ed is in Stockholm.</span></span></li>
+      </ol>
+      <div class="tasks">
+        <div class="task"><span>(b)</span><span>Alice believes that Klara or Ed is in Stockholm only because she believes that Ed is. Which entry agrees with the judgement of the last sentence of (a)?</span></div>
+        <div class="lines"><span></span><span></span></div>
+      </div>
+      <div class="tasks">
+        <div class="task"><span>(c)</span><span>Show that the first entry makes <i>x knows that p</i> entail <i>p</i>, using the fact that <span class="nt"><i>w</i></span> is in <span class="nt">Epi<sub><i>x</i></sub>(<i>w</i>)</span>. Show the same for the second entry.</span></div>
+        <div class="lines"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="note">
+      <p><b>Gettier 1963.</b> Is justified true belief knowledge? <i>Analysis</i> 23: 121–123.</p>
+    </div>
+  </div>
+
+  <!-- ══ 4 ══ -->
+  <div class="sec flow">
+    <div class="num">4</div>
+    <div class="body">
+      <h2>De re and de dicto</h2>
+      <div class="defs">
+        <div class="sc">Definitions</div>
+        <div class="d"><span class="t">De dicto</span><span class="g">The description is part of what is believed.</span></div>
+        <div class="d"><span class="t">De re</span><span class="g">The description is the speaker’s way of picking out who or what the belief is about.</span></div>
+        <div class="d"><span class="t">Scope</span><span class="g">The part of a sentence over which a quantifier is interpreted: below the verb on the de dicto reading, above it on the de re reading.</span></div>
+      </div>
+      <div class="exbox">
+        <div class="sc">Example</div>
+        <ol>
+          <li>Suppose instead that <span class="nt">Dox<sub><i>Alice</i></sub>(<i>w</i><sub>2</sub>) = {<i>w</i><sub>2</sub>, <i>w</i><sub>3</sub>}</span>. <i>Alice believes that someone is in Stockholm.</i></li>
+          <li>De dicto: someone is in Stockholm in <span class="nt"><i>w</i><sub>2</sub></span> and someone is in Stockholm in <span class="nt"><i>w</i><sub>3</sub></span>, so 1.</li>
+          <li>De re: nobody is in Stockholm in both <span class="nt"><i>w</i><sub>2</sub></span> and <span class="nt"><i>w</i><sub>3</sub></span>, so 0.</li>
+        </ol>
+      </div>
+      <p><span class="runin">Exercise 4.</span> </p>
+      <div class="tasks">
+        <div class="task"><span>(a)</span><span>Give the value at <span class="nt"><i>w</i><sub>2</sub></span> of both readings of <i>Anna believes that someone is in Stockholm</i>, with <span class="nt">Dox<sub><i>Anna</i></sub>(<i>w</i><sub>2</sub>) = {<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>}</span>, and of <i>Alice believes that someone is in Stockholm</i>, with <span class="nt">Dox<sub><i>Alice</i></sub>(<i>w</i><sub>2</sub>) = {<i>w</i><sub>1</sub>, <i>w</i><sub>3</sub>}</span>.</span></div>
+        <div class="lines"><span></span><span></span></div>
+      </div>
+      <div class="tasks">
+        <div class="task"><span>(b)</span><span>For each sentence below, give a de dicto paraphrase and a de re paraphrase.</span></div>
+      </div>
+      <ol class="exs">
+        <li><span>(12)</span><span><span class="s">Anna believes that the winner of the Vasaloppet is Norwegian.</span> <span class="tag">(definite description)</span></span></li>
+        <li><span>(13)</span><span><span class="s">Ralph believes that a spy lives next door.</span> <span class="tag">(indefinite)</span></span></li>
+        <li><span>(14)</span><span><span class="s">Anna believes that every guest at the crayfish party is a linguist.</span> <span class="tag">(universal)</span></span></li>
+        <li><span>(15)</span><span><span class="s">Anna believes that the tallest building in Sweden is in Gothenburg.</span> <span class="tag">(definite description)</span></span></li>
+      </ol>
+    </div>
+    <div class="note">
+      <p><b>Quine 1956.</b> Quantifiers and propositional attitudes. <i>Journal of Philosophy</i> 53: 177–187.</p>
+    </div>
+  </div>
+
+  <!-- ══ 5 ══ -->
+  <div class="sec flow wyntk">
+    <div class="num">5</div>
+    <div class="body">
+      <h2>What you need to know</h2>
+      <div class="wcols">
+      <div class="proc">
+        <div class="sc proc-head">Concepts</div>
+        <ol class="steps">
+          <li>Veridicality.</li>
+          <li>Neg-raising.</li>
+          <li>Doxastic and epistemic alternatives.</li>
+          <li>De re and de dicto.</li>
+        </ol>
+      </div>
+      <div class="proc">
+        <div class="sc proc-head">Skills</div>
+        <ol class="steps">
+          <li>Test a verb for veridicality and for neg-raising.</li>
+          <li>Evaluate belief and knowledge reports in a model.</li>
+          <li>Annotate an attitude report with denotations.</li>
+          <li>Give the de re and de dicto readings of a report.</li>
+        </ol>
+      </div>
+      </div>
     </div>
     <div class="note"></div>
   </div>
-
 </div>
-
-<template id="__bundler_thumbnail"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#eceaf6"/><rect x="30" y="20" width="40" height="56" rx="3" fill="#fff" stroke="#4b3c9a" stroke-width="2"/><line x1="36" y1="32" x2="64" y2="32" stroke="#4b3c9a" stroke-width="2.5"/><line x1="36" y1="42" x2="58" y2="42" stroke="#c8c2e3" stroke-width="2"/><line x1="36" y1="50" x2="62" y2="50" stroke="#c8c2e3" stroke-width="2"/><text x="50" y="92" font-family="serif" font-size="7" fill="#4b3c9a" text-anchor="middle">LIU44010</text></svg></template>
 </body>
 </html>

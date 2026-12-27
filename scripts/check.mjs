@@ -190,7 +190,7 @@ for (const f of htmlFiles) {
 }
 
 // ---- 7: Concepts and skills ------------------------------------------------------
-// docs/deck-style.md § 11. Every built deck in the current modules carries the
+// docs/deck-style.md § 11 and § 12. A one-deck week carries the
 // week's Concepts and skills slide twice: within the first five slides (after
 // "This week") and as the last slide. The two must list the same items, and when
 // the week's handout has a closing What you need to know block (.wyntk), its two
@@ -216,6 +216,34 @@ for (const f of htmlFiles.filter((f) => path.basename(f) === "deck.html")) {
   if (/class="todo-box/.test(html)) continue; // scaffold
   const slides = html.split(/<section class="slide/).slice(1);
   const cs = slides.map((s, i) => [i, s]).filter(([, s]) => /data-label="Concepts and skills"/.test(s));
+  // Two-lecture weeks (December 2026): a week with a deck-2.html has the lists once on
+  // slides, as the last slide of Lecture 2, three or four items a column, and deck.html
+  // has no such slide. The handout's What you need to know block must match.
+  const d2 = path.join(path.dirname(f), "deck-2.html");
+  if (fs.existsSync(d2)) {
+    const r2 = rel(d2);
+    if (cs.length) fail(`${r}: a two-lecture week keeps Concepts and skills off Lecture 1 (found ${cs.length})`);
+    const s2 = fs.readFileSync(d2, "utf8").split(/<section class="slide/).slice(1);
+    const c2 = s2.map((s, i) => [i, s]).filter(([, s]) => /data-label="Concepts and skills"/.test(s));
+    if (c2.length !== 1 || c2[0][0] !== s2.length - 1) { fail(`${r2}: needs one Concepts and skills slide, as the last slide`); continue; }
+    const L = [...c2[0][1].matchAll(/<ol class="cs-list">([\s\S]*?)<\/ol>/g)].map((m) => listItems(m[1]));
+    if (L.length !== 2) { fail(`${r2}: the Concepts and skills slide needs two ol.cs-list lists (Concepts, Skills)`); continue; }
+    ["Concepts", "Skills"].forEach((name, j) => {
+      if (L[j].length < 2 || L[j].length > 4) fail(`${r2}: ${name} has ${L[j].length} items; three or four are wanted, never more than four`);
+    });
+    const ho2 = path.join(path.dirname(f), "handout.html");
+    const h2 = fs.existsSync(ho2) ? fs.readFileSync(ho2, "utf8") : "";
+    const k2 = h2.indexOf('class="sec flow wyntk"') !== -1 ? h2.indexOf('class="sec flow wyntk"') : h2.indexOf('class="sec wyntk"');
+    if (k2 === -1) fail(`${r2}: handout.html has no What you need to know block to match`);
+    else {
+      const HL = [...h2.slice(k2).matchAll(/<ol class="steps">([\s\S]*?)<\/ol>/g)].slice(0, 2).map((m) => listItems(m[1]));
+      ["Concepts", "Skills"].forEach((name, j) => {
+        if (JSON.stringify(HL[j] || []) !== JSON.stringify(L[j]))
+          fail(`${r2}: ${name} differ from the What you need to know block in handout.html`);
+      });
+    }
+    continue;
+  }
   if (CS_BASELINE.has(r)) {
     if (cs.length) fail(`${r}: has Concepts and skills slides now; remove it from CS_BASELINE in scripts/check.mjs`);
     continue;

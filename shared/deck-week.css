@@ -1,0 +1,187 @@
+/* ============================================================
+   shared/deck-week.css — patterns for the two-lecture weeks
+   (Semantics III, Hilary 2027). Linked after font-latex.css.
+   Kept apart from deck-slides.css so that older decks, and the
+   PDFs made from them, are unchanged.
+   Today walkthrough · short Concepts and skills · notation in
+   rows · question slides with many items · figure layouts ·
+   the Stockholm model · trees · tables · charts · Lecture 2
+   definitions tables and exercise slides.
+   ============================================================ */
+
+/* ---- notation set in the text face ---- */
+.nt { font-family: var(--serif); font-style: normal; white-space: nowrap; }
+.nt i { font-style: italic; }
+.eg .ex .nt, .convo .say .nt { font-style: normal; }
+.eg .ex .up, .convo .say .up { font-style: normal; }
+.eg .ex .jm { font-style: normal; font-weight: 600; color: var(--lens, var(--tcd-blue)); margin-right: .22em; }
+.eg .ex .gl.trl { font-family: var(--serif); color: var(--tcd-ink); }
+.eg .ex .ctx2 { font-family: var(--serif); }
+
+/* ---- question slides ---- */
+.convo.q8 .say { font-size: 37px; } .convo.q8 .cv { padding: 8px 0; grid-template-columns: 120px 1fr; }
+.convo .cv { grid-template-columns: 130px 1fr; }
+.convo .say .cx { display: block; font-style: normal; font-size: .72em; color: var(--tcd-grey-100); margin-bottom: 2px; }
+
+/* ---- Today: four or five ideas in lecture order ---- */
+ol.kwalk { list-style: none; margin: 14px 0 0; padding: 0; }
+ol.kwalk li { display: grid; grid-template-columns: 76px 1fr; gap: 0 22px; align-items: baseline; padding: 21px 0; border-top: 1px solid var(--tcd-grey-25); }
+ol.kwalk li:first-child { border-top: none; }
+ol.kwalk .kn { font-family: var(--serif); font-size: 54px; font-weight: 700; color: var(--kc, var(--tcd-blue)); line-height: 1; text-align: right; }
+ol.kwalk .kt { font-size: 35px; line-height: 1.32; color: var(--tcd-black); text-wrap: pretty; }
+ol.kwalk.four .kt { font-size: 38px; } ol.kwalk.four li { padding: 26px 0; }
+
+/* ---- Concepts and skills, three or four items a column ---- */
+.cs-grid.roomy { margin-top: 34px; gap: 84px; }
+.cs-grid.roomy .cs-head { font-size: 24px; }
+.cs-grid.roomy .cs-list li { font-size: 40px; line-height: 1.28; padding: 30px 0; }
+
+/* ---- figure layouts ---- */
+.figblock { margin: 6px 0 4px; }
+.fig2 { display: grid; grid-template-columns: var(--fw, 46%) 1fr; gap: 0 52px; align-items: center; margin-top: 4px; }
+.fig2.right { grid-template-columns: 1fr var(--fw, 46%); }
+.fig2 .f2body .erow:first-child { border-top: none; }
+.fig2 .f2fig svg, .figblock svg { display: block; width: 100%; height: auto; }
+.figblock.narrow svg { width: 72%; margin: 0 auto; }
+
+/* ---- the Stockholm model ---- */
+.wg .wc { fill: #fff; stroke: var(--tcd-grey-50, #9aa3ad); stroke-width: 2; }
+.wg .wc.act { fill: color-mix(in srgb, var(--lens, var(--tcd-blue)) 9%, #fff); }
+.wg .wn { font-family: var(--serif); font-size: 62px; fill: var(--tcd-ink); }
+.wg .wa { font-family: var(--sans); font-size: 24px; fill: var(--tcd-grey-100); }
+.wg .wh { font-family: var(--sans); font-size: 27px; fill: var(--tcd-grey-100); }
+.wg .wo { fill: none; stroke: var(--lens, var(--tcd-blue)); stroke-width: 5; stroke-linejoin: round; }
+.wg .wo.o1 { stroke: var(--tcd-ink); }
+.wg .wo.dash { stroke-dasharray: 16 11; }
+.wg .wo.fill { fill: color-mix(in srgb, var(--lens, var(--tcd-blue)) 14%, transparent); }
+.wg .wl { font-family: var(--sans); font-size: 26px; font-weight: 700; fill: var(--lens, var(--tcd-blue)); }
+.wg .wl.l1 { fill: var(--tcd-ink); }
+
+/* ---- trees ---- */
+.tr line { stroke: var(--tcd-ink); stroke-width: 2.4; }
+.tr .tn { font-family: var(--serif); font-style: italic; font-size: 34px; fill: var(--tcd-ink); }
+.tr .tc { font-family: var(--serif); font-size: 34px; fill: var(--tcd-ink); }
+.tr .ta { font-family: var(--serif); font-size: 30px; fill: var(--lens, var(--tcd-blue)); }
+.tr .wline { stroke: var(--tcd-grey-50, #9aa3ad); stroke-width: 1.6; stroke-dasharray: 3 6; }
+
+/* ---- data tables ---- */
+table.dtb { width: 100%; border-collapse: collapse; margin: 4px 0 6px; border-top: 3px solid var(--lens, var(--tcd-blue)); }
+table.dtb th { font-family: var(--sans); font-size: 22px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--lens, var(--tcd-blue)); text-align: left; padding: 13px 14px 11px; border-bottom: 1px solid var(--tcd-grey-25); }
+table.dtb td { font-family: var(--serif); font-size: 33px; line-height: 1.25; color: var(--tcd-ink); padding: 12px 14px; border-bottom: 1px solid var(--tcd-grey-25); vertical-align: baseline; }
+table.dtb th em { text-transform: none; letter-spacing: 0; font-size: 27px; font-weight: 600; }
+table.dtb.c td:not(:first-child), table.dtb.c th:not(:first-child) { text-align: center; }
+table.dtb.sm td { font-size: 29px; padding: 9px 14px; } table.dtb.sm th { font-size: 20px; padding: 10px 14px 8px; }
+table.dtb.xs td { font-size: 26px; padding: 7px 12px; } table.dtb.xs th { font-size: 18px; padding: 8px 12px 7px; }
+table.dtb td .no { color: var(--tcd-grey-75); }
+
+/* ---- charts: clean, as in a journal article ---- */
+.chart .grid { stroke: var(--tcd-grey-25); stroke-width: 1; }
+.chart .axis { stroke: var(--tcd-ink); stroke-width: 1.6; }
+.chart .tick, .chart .ylab, .chart .leg { font-family: var(--serif); font-size: 24px; fill: var(--tcd-ink); }
+.chart .cat { font-family: var(--serif); font-size: 30px; fill: var(--tcd-ink); } .chart .cat.it { font-style: italic; }
+.chart .sub { font-family: var(--serif); font-size: 20px; fill: var(--tcd-grey-100); font-style: italic; }
+.chart .val { font-family: var(--serif); font-size: 22px; fill: var(--tcd-ink); }
+.chart .bar.s0 { fill: var(--lens, var(--tcd-blue)); }
+.chart .bar.s1 { fill: color-mix(in srgb, var(--lens, var(--tcd-blue)) 38%, #fff); }
+.chart .bar.s2 { fill: var(--tcd-grey-50, #9aa3ad); }
+
+/* ---- Lecture 2: the handout's definitions and exercises ---- */
+.dtab { margin-top: 4px; border-top: 3px solid var(--tcd-blue); }
+.dtab .dr { display: grid; grid-template-columns: var(--dw, 430px) 1fr; gap: 0 36px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--tcd-grey-25); }
+.dtab .dr:first-child { border-top: none; }
+.dtab .dt1 { font-family: var(--serif); font-size: 33px; font-weight: 700; color: var(--tcd-ink); }
+.dtab .dt2 { font-family: var(--serif); font-size: 31px; line-height: 1.3; color: var(--tcd-black); text-wrap: pretty; }
+.b-main.dense .dtab .dt1 { font-size: 29px; } .b-main.dense .dtab .dt2 { font-size: 27px; } .b-main.dense .dtab .dr { padding: 9px 0; }
+.b-main.snug .dtab .dr { padding: 8px 0; }
+.xlead { font-size: 36px; line-height: 1.3; color: var(--tcd-black); margin: 4px 0 6px; }
+ul.xtasks { list-style: none; margin: 4px 0 8px; padding: 0; }
+ul.xtasks li { display: grid; grid-template-columns: 62px 1fr; font-size: 33px; line-height: 1.3; padding: 7px 0; color: var(--tcd-black); }
+ul.xtasks li > span:first-child { color: var(--tcd-grey-75); }
+ol.xlist { list-style: none; margin: 8px 0 0; padding: 14px 26px; columns: var(--xc, 1); column-gap: 56px; background: color-mix(in srgb, var(--tcd-blue) 5%, #fff); border-radius: 10px; }
+ol.xlist li { font-family: var(--serif); font-style: italic; font-size: 32px; line-height: 1.3; padding: 6px 0; break-inside: avoid; color: var(--tcd-ink); }
+ol.xlist li .tag { font-style: normal; font-family: var(--sans); font-size: 21px; color: var(--tcd-grey-100); margin-left: 12px; }
+ol.xlist li .xn { font-style: normal; color: var(--tcd-grey-75); margin-right: 12px; }
+.b-main.dense ul.xtasks li { font-size: 29px; padding: 5px 0; } .b-main.dense ol.xlist li { font-size: 28px; padding: 4px 0; } .b-main.dense .xlead { font-size: 32px; }
+.exbox2 { background: color-mix(in srgb, var(--tcd-blue) 5%, #fff); border-left: 5px solid var(--tcd-blue); border-radius: 0 10px 10px 0; padding: 14px 26px; margin: 8px 0; }
+.exbox2 .xh { font-family: var(--sans); font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--tcd-blue); margin-bottom: 6px; }
+.exbox2 ol { margin: 0; padding-left: 40px; } .exbox2 li { font-size: 32px; line-height: 1.34; padding: 4px 0; color: var(--tcd-black); }
+.b-main.dense .exbox2 li { font-size: 28px; }
+
+/* ---- fit ladder: roomy for sparse slides; snug, dense and xs for full ones ---- */
+.b-main.roomy .erow.nolb .tx, .b-main.roomy .erow.nolb .tx.tight { font-size: 44px; line-height: 1.34; }
+.b-main.roomy .erow.nolb { padding: 28px 0; }
+.b-main.roomy .eg .ex { font-size: 44px; } .b-main.roomy .eg { padding: 16px 0; }
+.b-main.xs .erow.nolb .tx, .b-main.xs .erow.nolb .tx.tight { font-size: 28.5px; line-height: 1.3; }
+.b-main.xs .erow.nolb { padding: 10px 0; }
+.b-main.xs .eg .ex { font-size: 29px; } .b-main.xs .eg .ex .gl { font-size: 23px; margin-top: 2px; } .b-main.xs .eg { padding: 6px 0; } .b-main.xs .eg .no { font-size: 23px; }
+.b-main.xs table.dtb td { font-size: 27px; padding: 7px 12px; } .b-main.xs table.dtb th { font-size: 19px; padding: 8px 12px 6px; }
+.b-main.dense table.dtb td { font-size: 30px; padding: 9px 14px; }
+.b-main.xs .b-h, .b-main.dense .b-h { margin-bottom: 10px; }
+.b-main.dense .erow.nolb .tx.tight { font-size: 32px; } .b-main.dense .erow.nolb { padding: 13px 0; }
+.b-main.snug .erow.nolb .tx.tight { font-size: 35px; } .b-main.snug .erow.nolb { padding: 14px 0; }
+.b-main.snug .eg { padding: 9px 0; } .b-main.snug .eg .ex { font-size: 37px; }
+.wg .wl { paint-order: stroke; stroke: #fff; stroke-width: 12px; stroke-linejoin: round; }
+.egpanel.c2 { columns: 2; column-gap: 44px; } .egpanel.c2 .eg { break-inside: avoid; } .egpanel.c2 .eg + .eg { border-top: none; }
+.b-main.xs .dtab .dt1 { font-size: 26px; } .b-main.xs .dtab .dt2 { font-size: 24.5px; line-height: 1.26; } .b-main.xs .dtab .dr { padding: 6px 0; }
+.b-main.xs ul.xtasks li { font-size: 26px; padding: 3px 0; } .b-main.xs ol.xlist li { font-size: 25px; padding: 3px 0; } .b-main.xs .xlead { font-size: 28px; } .b-main.xs .exbox2 li { font-size: 25px; }
+.b-main.snug .dtab .dt1 { font-size: 31px; } .b-main.snug .dtab .dt2 { font-size: 29px; }
+.b-main.snug ul.xtasks li { font-size: 31px; } .b-main.snug ol.xlist li { font-size: 30px; padding: 5px 0; }
+.b-main.roomy .dtab .dt1 { font-size: 38px; } .b-main.roomy .dtab .dt2 { font-size: 36px; } .b-main.roomy .dtab .dr { padding: 20px 0; }
+.figblock svg { margin: 0 auto; max-width: 100%; }
+.figblock svg.chart { width: 100%; }
+.figblock.narrow svg { width: auto; max-height: 470px; }
+.figblock.narrow.nw svg { max-height: 330px; }
+.figblock.tall svg { width: auto; max-height: 640px; }
+.b-main.xs .figblock.narrow svg { max-height: 400px; } .b-main.xs .figblock.narrow.nw svg { max-height: 300px; }
+.two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0 60px; align-items: end; }
+.two svg { display: block; width: 100%; height: auto; max-height: 430px; }
+.two .cap { font-family: var(--sans); font-size: 24px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--lens, var(--tcd-blue)); margin-bottom: 6px; }
+.b-main.snug ol.kwalk .kt { font-size: 32.5px; } .b-main.snug ol.kwalk li { padding: 17px 0; }
+.b-main.dense ol.kwalk .kt { font-size: 30px; } .b-main.dense ol.kwalk li { padding: 14px 0; } .b-main.dense ol.kwalk .kn { font-size: 46px; }
+.b-main.xs ol.kwalk .kt { font-size: 28px; } .b-main.xs ol.kwalk li { padding: 11px 0; } .b-main.xs ol.kwalk .kn { font-size: 42px; }
+.b-main.roomy ol.kwalk .kt { font-size: 40px; } .b-main.roomy ol.kwalk li { padding: 28px 0; }
+.b-main.dense .two svg { max-height: 360px; } .b-main.xs .two svg { max-height: 300px; }
+.chart .cat.sm { font-size: 24px; }
+/* decision diagram */
+.dec .bx { fill: #fff; stroke: var(--tcd-ink); stroke-width: 2.6; }
+.dec .q { font-family: var(--serif); font-size: 40px; fill: var(--tcd-ink); }
+.dec .s { font-family: var(--sans); font-size: 25px; fill: var(--tcd-grey-100); }
+.dec .ar { stroke: var(--tcd-ink); stroke-width: 2.6; } .dec .ah { fill: var(--tcd-ink); }
+.dec .yn { font-family: var(--sans); font-size: 26px; font-weight: 700; fill: var(--lens, var(--tcd-blue)); }
+.dec .out { fill: color-mix(in srgb, var(--lens, var(--tcd-blue)) 12%, #fff); stroke: var(--lens, var(--tcd-blue)); stroke-width: 3; }
+.dec .ov { font-family: var(--serif); font-size: 50px; font-weight: 700; fill: var(--tcd-ink); }
+/* lexical entries with labelled parts */
+.entries { display: grid; gap: 30px 0; margin: 18px 0 10px; }
+.entry { display: flex; align-items: flex-start; gap: 0 14px; font-family: var(--serif); font-size: 44px; color: var(--tcd-ink); white-space: nowrap; }
+.entry .pt { display: inline-flex; flex-direction: column; align-items: center; }
+.entry .pt .pl { font-family: var(--sans); font-size: 23px; color: var(--tcd-grey-100); border-top: 2px solid currentColor; margin-top: 6px; padding-top: 6px; white-space: normal; text-align: center; max-width: 420px; line-height: 1.2; }
+.entry .hl { color: var(--lens-typ, #8f4d50); font-weight: 700; }
+.entry .en { font-family: var(--sans); font-size: 24px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tcd-blue); width: 250px; flex: none; padding-top: 12px; white-space: normal; }
+.figblock img, .fig2 .f2fig img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.figblock.narrow img { max-height: 400px; width: auto; }
+.figblock.narrow.nw img { max-height: 300px; }
+table.dtb.l1 td:first-child { text-align: left; white-space: normal; }
+.b-main.roomy .exbox2 { padding: 26px 40px; margin-top: 22px; }
+.b-main.roomy .exbox2 .xh { font-size: 24px; margin-bottom: 12px; }
+.b-main.roomy .exbox2 ol { padding-left: 56px; } .b-main.roomy .exbox2 li { font-size: 44px; line-height: 1.36; padding: 12px 0; }
+.b-main.roomy .dtab .dt1 { font-size: 42px; } .b-main.roomy .dtab .dt2 { font-size: 40px; } .b-main.roomy .dtab .dr { padding: 28px 0; }
+.fig2.xfig { align-items: start; } .fig2.xfig .f2fig svg { max-height: 700px; width: auto; max-width: 100%; margin: 0 auto; }
+.fig2 .f2fig svg { max-height: 540px; width: auto; max-width: 100%; margin: 0 auto; }
+/* tight: between dense and xs */
+.b-main.tight .erow.nolb .tx, .b-main.tight .erow.nolb .tx.tight { font-size: 30px; line-height: 1.3; }
+.b-main.tight .erow.nolb { padding: 11px 0; }
+.b-main.tight .eg .ex { font-size: 31px; } .b-main.tight .eg .ex .gl { font-size: 24px; margin-top: 2px; } .b-main.tight .eg { padding: 7px 0; } .b-main.tight .eg .no { font-size: 24px; }
+.b-main.tight table.dtb td { font-size: 28.5px; padding: 8px 13px; } .b-main.tight table.dtb th { font-size: 20px; padding: 8px 13px 6px; }
+.b-main.tight .b-h { margin-bottom: 10px; }
+.b-main.tight ol.kwalk .kt { font-size: 29px; } .b-main.tight ol.kwalk li { padding: 12px 0; } .b-main.tight ol.kwalk .kn { font-size: 44px; }
+.b-main.tight .dtab .dt1 { font-size: 28px; } .b-main.tight .dtab .dt2 { font-size: 26.5px; line-height: 1.28; } .b-main.tight .dtab .dr { padding: 8px 0; }
+.b-main.tight ul.xtasks li { font-size: 28px; padding: 4px 0; } .b-main.tight ol.xlist li { font-size: 27px; padding: 4px 0; } .b-main.tight .xlead { font-size: 30px; } .b-main.tight .exbox2 li { font-size: 27px; }
+/* charts and paired trees give way before the text does */
+.b-main.snug .figblock svg.chart { max-height: 400px; width: auto; max-width: 100%; }
+.b-main.dense .figblock svg.chart { max-height: 370px; width: auto; max-width: 100%; }
+.b-main.tight .figblock svg.chart { max-height: 345px; width: auto; max-width: 100%; }
+.b-main.xs .figblock svg.chart { max-height: 320px; width: auto; max-width: 100%; }
+.b-main.snug .two svg { max-height: 410px; } .b-main.dense .two svg { max-height: 385px; } .b-main.tight .two svg { max-height: 360px; } .b-main.xs .two svg { max-height: 330px; }
+.two.eq { display: flex; justify-content: space-between; align-items: flex-start; gap: 0 60px; }
+.two.eq svg { width: 100%; height: auto; max-height: none !important; }
+.b-main.snug .two.eq { --k: .95; } .b-main.dense .two.eq { --k: .9; } .b-main.tight .two.eq { --k: .84; } .b-main.xs .two.eq { --k: .78; }

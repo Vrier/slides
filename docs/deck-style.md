@@ -292,3 +292,40 @@ Semantics II, Semantics III, LI7862 or Pragmatics II that lacks either slide,
 whose two slides differ, or whose lists differ from the handout's closing block.
 Scaffolds are skipped, and decks built before 13 October 2026 are baselined in
 `CS_BASELINE`; retrofitting one means taking it off that list.
+
+## 12. Two-lecture weeks (December 2026)
+
+A week can have two decks: `deck.html` for Lecture 1 and `deck-2.html` for
+Lecture 2. Semantics III weeks 1 to 3 are the worked examples. Where this
+section differs from § 2 and § 11, this section holds for a two-lecture week.
+One-deck weeks built before December 2026 keep their format.
+
+**Lecture 1 (`deck.html`).** Title, the opening observation, This week, Today,
+Readings, then the sections behind dividers. The opening observation is a
+question slide (data only, numbered from (1)); its answer slide comes in the
+section it belongs to, under the same numbers. Today is `ol.kwalk`: four or
+five full-sentence ideas in the order of the sections, each numeral in its
+section's lens colour. There is no roadmap and no Concepts and skills slide.
+
+**Lecture 2 (`deck-2.html`).** Title, Today, the handout's sections in the
+handout's order, then Concepts and skills as the last slide. No dividers: the
+kicker above each title is "Section n · Title", and the sidebar lists the
+sections by number. Definitions go on slides as `.dtab` rows worded as on the
+sheet, each Example gets a slide, and each exercise gets a slide titled
+"Exercise n" that shows the sheet's lead, tasks (`ul.xtasks`), sentences
+(`ol.xlist`) and empty table or tree. Examples are numbered as on the sheet.
+
+**Concepts and skills.** Three or four items a column, once on slides (the
+last slide of Lecture 2, `.cs-grid.roomy`) and once in the handout's closing
+What you need to know block. `npm test` (check 7) fails a two-lecture week
+whose Lecture 1 has the slide, whose Lecture 2 does not end on it, whose
+columns hold more than four items, or whose lists differ from the handout's.
+
+**Styles.** `shared/deck-week.css` holds what these decks add to the shell
+copied from `weeks-semantics2/week-12/deck.html`: the Stockholm model
+(`.wg`), trees (`.tr`), data tables (`table.dtb`), charts (`.chart`), the
+decision diagram (`.dec`), labelled entries (`.entry`), and the fit ladder on
+`.b-main` (`roomy` for sparse slides, then `snug`, `dense`, `tight`, `xs`).
+
+**Hub.** `CARD_ROWS.sem3` in `index.html` has rows for Lecture 1 and
+Lecture 2 (`deck2`, optional).
